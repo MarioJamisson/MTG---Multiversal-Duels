@@ -16,7 +16,8 @@
     first: 'random',
     unlockAll: true,
     collabFilter: 'ALL',
-    colorFilter: 'ALL'
+    colorFilter: 'ALL',
+    pickingSide: 'p1'
   };
 
   const commanderState = {
@@ -235,7 +236,7 @@
     nav.innerHTML =
       '<button class="btn ' + (currentRoute === 'home' ? 'nav-active' : '') + '" data-nav="home">' + ic('castle') + 'INÍCIO</button>' +
       '<button class="btn ' + ((currentRoute === 'campaign' || (currentRoute === 'deck-picker' && deckPickerState.returnRoute === 'campaign')) ? 'nav-active' : '') + '" data-nav="campaign">' + ic('treasure-map') + 'HISTÓRIA</button>' +
-      '<button class="btn ' + (currentRoute === 'skirmish' ? 'nav-active' : '') + '" data-nav="skirmish">' + ic('crossed-swords') + 'JOGO LIVRE</button>' +
+      '<button class="btn ' + ((currentRoute === 'skirmish' || (currentRoute === 'deck-picker' && deckPickerState.returnRoute === 'skirmish')) ? 'nav-active' : '') + '" data-nav="skirmish">' + ic('crossed-swords') + 'JOGO LIVRE</button>' +
       '<button class="btn ' + (currentRoute === 'commander' ? 'nav-active' : '') + '" data-nav="commander">' + ic('crown') + 'COMMANDER</button>' +
       '<button class="btn ' + (currentRoute === 'collabs' ? 'nav-active' : '') + '" data-nav="collabs">' + ic('crystal-shine') + 'COLLABS</button>' +
       '<button class="btn ' + (currentRoute === 'decks' ? 'nav-active' : '') + '" data-nav="decks">' + ic('blacksmith') + 'DECKS</button>' +
@@ -453,7 +454,107 @@
       });
     });
 
-    // Free Play (Skirmish)
+    // Free Play (Versus Screen — Marvel vs Capcom × Magic 2015)
+    root.querySelectorAll('[data-sk-focus-side]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const side = el.getAttribute('data-sk-focus-side');
+        if (side && skirmishState.pickingSide !== side) {
+          MtgGame.SFX.click();
+          skirmishState.pickingSide = side;
+          renderScreen();
+        }
+      });
+    });
+    root.querySelectorAll('[data-sk-roster]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const did = el.getAttribute('data-sk-roster');
+        if (!did) return;
+        MtgGame.SFX.click();
+        if (skirmishState.pickingSide === 'cpu') {
+          skirmishState.botDeckId = did;
+        } else {
+          skirmishState.playerDeckId = did;
+        }
+        renderScreen();
+      });
+      el.addEventListener('contextmenu', function (ev) {
+        ev.preventDefault();
+        const did = el.getAttribute('data-sk-roster');
+        if (!did) return;
+        MtgGame.SFX.click();
+        skirmishState.botDeckId = did;
+        renderScreen();
+      });
+    });
+    root.querySelectorAll('[data-sk-cycle]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const parts = (el.getAttribute('data-sk-cycle') || '').split(':');
+        const side = parts[0];
+        const dir = parseInt(parts[1], 10) || 1;
+        const pool = side === 'cpu'
+          ? MtgGame.DECKS
+          : MtgGame.Storage.getStandardDecks(profile).filter(function (d) {
+              return skirmishState.unlockAll || d.unlockedByDefault || d.id === 'deck-custom-std' || profile.unlockedDecks.indexOf(d.id) !== -1;
+            });
+        if (!pool.length) return;
+        const curId = side === 'cpu' ? skirmishState.botDeckId : skirmishState.playerDeckId;
+        const idx = Math.max(0, pool.findIndex(function (d) { return d.id === curId; }));
+        const next = pool[(idx + dir + pool.length) % pool.length];
+        MtgGame.SFX.hover();
+        if (side === 'cpu') skirmishState.botDeckId = next.id;
+        else skirmishState.playerDeckId = next.id;
+        renderScreen();
+      });
+    });
+    root.querySelectorAll('[data-sk-random]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const which = el.getAttribute('data-sk-random');
+        const pPool = MtgGame.Storage.getStandardDecks(profile).filter(function (d) {
+          return skirmishState.unlockAll || d.unlockedByDefault || d.id === 'deck-custom-std' || profile.unlockedDecks.indexOf(d.id) !== -1;
+        });
+        const bPool = MtgGame.DECKS;
+        MtgGame.SFX.click();
+        if ((which === 'p1' || which === 'both') && pPool.length) {
+          skirmishState.playerDeckId = pPool[Math.floor(Math.random() * pPool.length)].id;
+        }
+        if ((which === 'cpu' || which === 'both') && bPool.length) {
+          let pick = bPool[Math.floor(Math.random() * bPool.length)];
+          if (bPool.length > 1 && pick.id === skirmishState.playerDeckId) {
+            pick = bPool[(bPool.indexOf(pick) + 1) % bPool.length];
+          }
+          skirmishState.botDeckId = pick.id;
+        }
+        renderScreen();
+      });
+    });
+    root.querySelectorAll('[data-sk-swap]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        MtgGame.SFX.click();
+        const prevP = skirmishState.playerDeckId;
+        const bExistsInP = MtgGame.Storage.getStandardDecks(profile).some(function (d) { return d.id === skirmishState.botDeckId; });
+        const pExistsInB = MtgGame.DECKS.some(function (d) { return d.id === prevP; });
+        if (bExistsInP && pExistsInB) {
+          skirmishState.playerDeckId = skirmishState.botDeckId;
+          skirmishState.botDeckId = prevP;
+          renderScreen();
+        }
+      });
+    });
+    root.querySelectorAll('[data-sk-open-picker]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        MtgGame.SFX.click();
+        const isBot = el.getAttribute('data-sk-open-picker') === 'bot';
+        app.openDeckPicker({
+          returnRoute: 'skirmish',
+          returnLabel: 'VOLTAR À TELA VERSUS',
+          targetSlot: isBot ? 'skirmish-bot' : 'skirmish-player',
+          mode: 'standard',
+          unlockAll: isBot ? true : skirmishState.unlockAll,
+          heading: isBot ? 'ESCOLHA O OPONENTE CPU (POR COLLAB & COR)' : 'ESCOLHA SEU CAMPEÃO 1P (POR COLLAB & COR)',
+          currentDeckId: isBot ? skirmishState.botDeckId : skirmishState.playerDeckId
+        });
+      });
+    });
     root.querySelectorAll('[data-sk-collab]').forEach(function (el) {
       el.addEventListener('click', function () { MtgGame.SFX.click(); skirmishState.collabFilter = el.getAttribute('data-sk-collab'); renderScreen(); });
     });

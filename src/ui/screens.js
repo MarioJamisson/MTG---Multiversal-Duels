@@ -432,7 +432,7 @@
     return 'MULTI';
   }
 
-  function renderColorPillarDeckCard(d, selectedId, unlocked, isCmd) {
+  function renderColorPillarDeckCard(d, selectedId, unlocked, isCmd, equipLabel) {
     const bucket = getDeckColorBucket(d);
     const meta = MANA_PILLAR_META[bucket] || MANA_PILLAR_META.MULTI;
     const isEquipped = d.id === selectedId;
@@ -494,7 +494,7 @@
             (unlocked
               ? '<button class="btn ' + (isEquipped ? 'btn-gold' : 'btn-primary') + ' dp-equip-btn" data-dp-equip="' + d.id + '">' +
                   ic(isEquipped ? 'laurel-crown' : 'crossed-swords') +
-                  (isEquipped ? ' EQUIPADO · VOLTAR' : ' EQUIPAR ESTE GRIMÓRIO') +
+                  (isEquipped ? ' SELECIONADO · VOLTAR' : (' ' + (equipLabel || 'EQUIPAR ESTE GRIMÓRIO'))) +
                 '</button>'
               : '<button class="btn dp-equip-btn" disabled>' + ic('padlock') + ' BLOQUEADO NA HISTÓRIA</button>') +
           '</div>' +
@@ -568,6 +568,10 @@
       .sort(function (a, b) { return (colorOrder[getDeckColorBucket(a)] || 9) - (colorOrder[getDeckColorBucket(b)] || 9); });
     const multiDecks = visibleDecks.filter(function (d) { return getDeckColorBucket(d) === 'MULTI'; });
 
+    const equipBtnText = dpState.targetSlot === 'skirmish-bot'
+      ? 'DEFINIR COMO OPONENTE'
+      : 'EQUIPAR ESTE GRIMÓRIO';
+
     const returnLabel = dpState.returnLabel || 'VOLTAR AO CAPÍTULO';
 
     // Left Rail: Collab Selector Cards
@@ -630,7 +634,7 @@
               '<span class="dp-sec-sub">1 deck dedicado para cada identidade elemental (Branco · Azul · Preto · Vermelho · Verde)</span>' +
             '</div>' +
             '<div class="dp-pillars-grid">' +
-              monoDecks.map(function (d) { return renderColorPillarDeckCard(d, selectedId, isDeckUnlocked(d), isCmd); }).join('') +
+              monoDecks.map(function (d) { return renderColorPillarDeckCard(d, selectedId, isDeckUnlocked(d), isCmd, equipBtnText); }).join('') +
             '</div>' +
           '</div>';
       }
@@ -642,7 +646,7 @@
               '<span class="dp-sec-sub">Decks assinatura que combinam múltiplas cores de mana</span>' +
             '</div>' +
             '<div class="dp-pillars-grid multi-grid">' +
-              multiDecks.map(function (d) { return renderColorPillarDeckCard(d, selectedId, isDeckUnlocked(d), isCmd); }).join('') +
+              multiDecks.map(function (d) { return renderColorPillarDeckCard(d, selectedId, isDeckUnlocked(d), isCmd, equipBtnText); }).join('') +
             '</div>' +
           '</div>';
       }
@@ -708,130 +712,298 @@
     );
   }
 
+  function shortRosterName(d) {
+    const raw = d.name || '';
+    const m = raw.match(/^([^:]+):\s*(Branco|Azul|Preto|Vermelho|Verde)/i);
+    if (m) {
+      const colAbbr = {
+        'Final Fantasy': 'FF',
+        'Spider-Man': 'SPM',
+        'Senhor dos Anéis': 'LOTR',
+        'Fallout': 'PIP',
+        "Assassin's Creed": 'ACR',
+        'Warhammer 40K': '40K'
+      }[m[1].trim()] || m[1].trim().slice(0, 6);
+      return colAbbr + ' · ' + m[2];
+    }
+    return raw.split('(')[0].trim();
+  }
+
   /**
-   * JOGO LIVRE (FREE PLAY — 20 PV)
+   * JOGO LIVRE — TELA VERSUS (ESTILO MARVEL VS CAPCOM × MAGIC 2015 · 20 PV)
    */
   function renderSkirmish(app, sk) {
     const profile = app.getProfile();
     const allDecks = MtgGame.Storage.getStandardDecks(profile);
+    const botPool = MtgGame.DECKS;
     const collabFilter = sk.collabFilter || 'ALL';
     const colorFilter = sk.colorFilter || 'ALL';
+    const pickingSide = sk.pickingSide === 'cpu' ? 'cpu' : 'p1';
     const collabList = ['ALL', 'Final Fantasy', 'Spider-Man', 'Lord of the Rings', 'Fallout', "Assassin's Creed", 'Warhammer 40K', 'Magic 2015'];
 
-    const matchDeck = function (d) {
-      if (collabFilter !== 'ALL' && d.collab !== collabFilter) return false;
-      if (colorFilter !== 'ALL' && (!d.colors || d.colors.indexOf(colorFilter) === -1)) return false;
-      return true;
+    const isUnlocked = function (d) {
+      return sk.unlockAll || d.unlockedByDefault || d.id === 'deck-custom-std' || profile.unlockedDecks.indexOf(d.id) !== -1;
     };
 
-    const diffCards = Object.keys(MtgGame.DIFFICULTIES).map(function (k) {
-      const d = MtgGame.DIFFICULTIES[k];
-      return (
-        '<button class="m15-choice' + (sk.difficulty === k ? ' selected' : '') + '" data-sk-diff="' + k + '">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
-            '<strong style="color:' + d.color + ';">' + esc(d.name) + '</strong>' +
-            '<span class="pill" style="color:' + d.color + ';">' + esc(d.badge) + '</span>' +
-          '</div>' +
-          '<div class="choice-sub">' + esc(d.description) + '</div>' +
-        '</button>'
-      );
-    }).join('');
+    const pDeck = allDecks.find(function (d) { return d.id === sk.playerDeckId; }) || allDecks[0];
+    const bDeck = botPool.find(function (d) { return d.id === sk.botDeckId; }) || botPool[1] || botPool[0];
 
-    const filteredPlayer = allDecks.filter(matchDeck);
-    const playerDecks = (filteredPlayer.length ? filteredPlayer : allDecks).map(function (d) {
-      const unlocked = sk.unlockAll || d.unlockedByDefault || d.id === 'deck-custom-std' || profile.unlockedDecks.indexOf(d.id) !== -1;
-      const art = cardArt(d.heroCardId || 'cloud-ex-soldier');
-      return (
-        '<button class="m15-choice deck-art-choice' + (sk.playerDeckId === d.id ? ' selected' : '') + (unlocked ? '' : ' disabled') + '" data-sk-pdeck="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '" ' + (unlocked ? '' : 'disabled') + '>' +
-          '<div class="deck-thumb" style="background-image:url(\'' + art + '\');"></div>' +
-          '<div>' +
-            '<div class="choice-title">' + esc(d.name) + '</div>' +
-            '<div class="choice-sub" style="color:var(--t-accent);font-weight:600;">' + esc(d.archetype) + '</div>' +
-            '<div class="choice-sub">' + esc(unlocked ? d.description : (d.unlockHint || 'Bloqueado')) + '</div>' +
-          '</div>' +
-        '</button>'
-      );
-    }).join('');
+    const pHeroId = deckHeroId(pDeck);
+    const bHeroId = deckHeroId(bDeck);
+    const pHeroCard = MtgGame.CARDS_BY_ID[pHeroId];
+    const bHeroCard = MtgGame.CARDS_BY_ID[bHeroId];
+    const pTheme = MtgGame.themeIdForDeck(pDeck);
+    const bTheme = MtgGame.themeIdForDeck(bDeck);
+    const pKeys = deckSignatureCards(pDeck, pHeroId, 3);
+    const bKeys = deckSignatureCards(bDeck, bHeroId, 3);
+    const pPips = (pDeck.colors || []).map(function (c) { return MtgGame.manaImg(c, 'inline'); }).join('');
+    const bPips = (bDeck.colors || []).map(function (c) { return MtgGame.manaImg(c, 'inline'); }).join('');
 
-    const filteredBot = MtgGame.DECKS.filter(matchDeck);
-    const botDecks = (filteredBot.length ? filteredBot : MtgGame.DECKS).map(function (d) {
-      const art = cardArt(d.heroCardId || 'garruk-apex-predator');
-      return (
-        '<button class="m15-choice deck-art-choice' + (sk.botDeckId === d.id ? ' selected' : '') + '" data-sk-bdeck="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '">' +
-          '<div class="deck-thumb" style="background-image:url(\'' + art + '\');"></div>' +
-          '<div>' +
-            '<div class="choice-title">' + esc(d.name) + '</div>' +
-            '<div class="choice-sub" style="color:#ef4444;">' + esc(d.archetype) + '</div>' +
-          '</div>' +
-        '</button>'
-      );
-    }).join('');
+    const activeDiff = MtgGame.DIFFICULTIES[sk.difficulty] || MtgGame.DIFFICULTIES.mage;
 
     const personalities = [
       { id: 'balanced', name: 'Equilibrado' },
       { id: 'aggro', name: 'Agressivo' },
-      { id: 'control', name: 'Controlador' },
+      { id: 'control', name: 'Controle' },
       { id: 'midrange', name: 'Midrange' },
-      { id: 'boss', name: 'Chefe Implacável' }
+      { id: 'boss', name: 'Chefe' }
     ];
 
-    const filterHtml =
-      '<div class="m15-panel" style="margin-bottom:16px;">' +
-        '<div class="zone-mini-label"><span>FILTRAR DECKS POR COLLAB &amp; COR (' + allDecks.length + ' DECKS DISPONÍVEIS)</span></div>' +
-        '<div class="filter-bar" style="margin-top:8px;">' +
-          collabList.map(function (c) {
-            return '<button class="btn btn-sm ' + (collabFilter === c ? 'btn-primary' : '') + '" data-sk-collab="' + esc(c) + '">' + (c === 'ALL' ? 'Todas Collabs' : esc(c)) + '</button>';
-          }).join('') +
-        '</div>' +
-        '<div class="filter-bar" style="margin-top:6px;">' +
-          '<button class="btn btn-sm ' + (colorFilter === 'ALL' ? 'btn-gold' : '') + '" data-sk-color="ALL">Todas Cores</button>' +
-          ['W', 'U', 'B', 'R', 'G'].map(function (m) {
-            const label = MtgGame.MANA_COLORS[m] ? MtgGame.MANA_COLORS[m].name : m;
-            return '<button class="btn btn-sm ' + (colorFilter === m ? 'btn-gold' : '') + '" data-sk-color="' + m + '">' + MtgGame.manaImg(m, 'inline') + ' ' + label + '</button>';
-          }).join('') +
-        '</div>' +
-      '</div>';
+    const diffPillsHtml = Object.keys(MtgGame.DIFFICULTIES).map(function (k, idx) {
+      const d = MtgGame.DIFFICULTIES[k];
+      const active = sk.difficulty === k;
+      return (
+        '<button class="vs-rank-btn' + (active ? ' active' : '') + '" data-sk-diff="' + k + '" style="--rk-c:' + d.color + ';" title="' + esc(d.description) + '">' +
+          '<span class="rk-lvl">NV.' + (idx + 1) + '</span>' +
+          '<strong>' + esc(d.name.split('/')[0].trim()) + '</strong>' +
+        '</button>'
+      );
+    }).join('');
+
+    // Roster filtering
+    const rosterPool = pickingSide === 'cpu' ? botPool : allDecks;
+    const filteredRoster = rosterPool.filter(function (d) {
+      if (collabFilter !== 'ALL' && (d.collab || 'Magic 2015') !== collabFilter) return false;
+      if (colorFilter !== 'ALL' && (!d.colors || d.colors.indexOf(colorFilter) === -1)) return false;
+      return true;
+    });
+
+    const rosterTilesHtml = filteredRoster.map(function (d) {
+      const heroId = deckHeroId(d);
+      const art = cardArt(heroId);
+      const isP1 = pDeck.id === d.id;
+      const isCpu = bDeck.id === d.id;
+      const unlocked = pickingSide === 'cpu' ? true : isUnlocked(d);
+      const pips = (d.colors || []).slice(0, 3).map(function (c) { return MtgGame.manaImg(c, 'inline'); }).join('');
+
+      let tagHtml = '';
+      if (isP1 && isCpu) tagHtml = '<span class="vs-rt-tag both">1P · CPU</span>';
+      else if (isP1) tagHtml = '<span class="vs-rt-tag p1">1P</span>';
+      else if (isCpu) tagHtml = '<span class="vs-rt-tag cpu">CPU</span>';
+
+      return (
+        '<button class="vs-roster-tile' + (isP1 ? ' is-p1' : '') + (isCpu ? ' is-cpu' : '') + (!unlocked ? ' is-locked' : '') + '" ' +
+          'data-sk-roster="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '" ' +
+          (unlocked ? '' : 'disabled ') +
+          'title="' + esc(d.name + ' — ' + d.archetype + ' (Clique: ' + (pickingSide === 'cpu' ? 'CPU' : '1P') + ' | Botão direito: CPU)') + '">' +
+          '<div class="vs-rt-art" style="background-image:url(\'' + art + '\');"></div>' +
+          '<div class="vs-rt-scrim"></div>' +
+          tagHtml +
+          '<div class="vs-rt-pips">' + pips + '</div>' +
+          '<div class="vs-rt-name">' + esc(shortRosterName(d)) + '</div>' +
+        '</button>'
+      );
+    }).join('');
+
+    const renderKeyStrip = function (cards) {
+      return cards.map(function (c) {
+        return (
+          '<div class="stage-mini-card" data-zoom-card="' + c.id + '" data-inspect-card="' + c.id + '" title="' + esc(c.name) + '">' +
+            '<img src="' + c.img + '" alt="' + esc(c.name) + '" loading="lazy"/>' +
+            '<span>' + esc(c.name) + '</span>' +
+          '</div>'
+        );
+      }).join('');
+    };
 
     return (
-      '<div class="container">' +
-        '<div class="m15-page-kicker">DUELO CONSTRUÍDO · 20 PONTOS DE VIDA · ' + allDecks.length + ' DECKS</div>' +
-        '<h2 class="section-title">JOGO LIVRE CONTRA IA</h2>' +
-        '<p class="section-sub">Confrontos entre Final Fantasy, Spider-Man, Senhor dos Anéis, Fallout, Assassin\'s Creed, Warhammer 40K e Magic 2015 — incluindo 1 deck de cada cor para cada collab!</p>' +
-
-        '<div class="m15-panel" style="margin-bottom:16px;">' +
-          '<div class="zone-mini-label"><span>1. DIFICULDADE DO PLANESWALKER BOT</span><span>4 NÍVEIS</span></div>' +
-          '<div class="diff-grid">' + diffCards + '</div>' +
-        '</div>' +
-
-        filterHtml +
-
-        '<div class="setup-grid">' +
-          '<div class="m15-panel">' +
-            '<div class="zone-mini-label"><span>2. SEU DECK</span><label style="cursor:pointer;color:var(--t-accent);"><input type="checkbox" id="sk-unlock-all" ' + (sk.unlockAll ? 'checked' : '') + '> Liberar todos</label></div>' +
-            '<div class="deck-stack-list deck-scroll-box">' + playerDecks + '</div>' +
+      '<div class="container vs-screen-wrap">' +
+        /* ---- TOPBAR ARCADE VERSUS ---- */
+        '<div class="vs-arcade-head">' +
+          '<div class="vs-head-titles">' +
+            '<div class="m15-page-kicker">' + ic('crossed-swords') + ' ARENA PLANAR · JOGO LIVRE · 20 PONTOS DE VIDA</div>' +
+            '<h2 class="section-title">SELEÇÃO DE CONFRONTO: 1P VS CPU</h2>' +
           '</div>' +
-
-          '<div class="m15-panel">' +
-            '<div class="zone-mini-label"><span>3. DECK &amp; ESTILO DO OPONENTE</span></div>' +
-            '<div class="deck-stack-list deck-scroll-box">' + botDecks + '</div>' +
-            '<div class="zone-mini-label" style="margin-top:14px;"><span>PERSONALIDADE DA IA</span></div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">' +
-              personalities.map(function (p) {
-                return '<button class="btn btn-sm ' + (sk.personality === p.id ? 'btn-primary' : '') + '" data-sk-pers="' + p.id + '">' + esc(p.name) + '</button>';
-              }).join('') +
-            '</div>' +
-            '<div class="zone-mini-label" style="margin-top:14px;"><span>QUEM COMEÇA?</span></div>' +
-            '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">' +
-              '<button class="btn btn-sm ' + (sk.first === 'random' ? 'btn-gold' : '') + '" data-sk-first="random">Sorteio (d20)</button>' +
-              '<button class="btn btn-sm ' + (sk.first === '0' ? 'btn-gold' : '') + '" data-sk-first="0">Você começa</button>' +
-              '<button class="btn btn-sm ' + (sk.first === '1' ? 'btn-gold' : '') + '" data-sk-first="1">Bot começa</button>' +
-            '</div>' +
+          '<div class="vs-head-actions">' +
+            '<label class="vs-unlock-pill" title="Desbloquear todos os decks para o Jogo Livre">' +
+              '<input type="checkbox" id="sk-unlock-all" ' + (sk.unlockAll ? 'checked' : '') + '/>' +
+              '<span>Liberar ' + allDecks.length + ' Decks</span>' +
+            '</label>' +
+            '<button class="btn btn-sm" data-sk-swap="1" title="Inverter grimórios entre Você e a CPU">' + ic('back-forth') + ' INVERTER LADOS</button>' +
+            '<button class="btn btn-sm btn-gold" data-sk-random="both" title="Sortear confronto aleatório entre universos">' + ic('cycle') + ' DUELO ALEATÓRIO</button>' +
           '</div>' +
         '</div>' +
 
-        '<div style="display:flex;justify-content:flex-end;">' +
-          '<button class="btn btn-primary btn-lg" data-start-skirmish="1">' + ic('crossed-swords') + ' INICIAR DUELO NA ARENA</button>' +
-        '</div>' +
+        /* ---- PALCO DE CONFRONTO (1P WING  ⚡ VS CONSOLE ⚡  CPU WING) ---- */
+        '<section class="vs-clash-theater">' +
+
+          /* === ALA 1P: SEU CAMPEÃO === */
+          '<div class="vs-fighter-wing p1-wing' + (pickingSide === 'p1' ? ' cursor-focused' : '') + '" data-theme="' + pTheme + '">' +
+            '<div class="vs-wing-art" style="background-image:url(\'' + cardArt(pHeroId) + '\');"></div>' +
+            '<div class="vs-wing-pattern"></div>' +
+            '<div class="vs-wing-corner tl"></div><div class="vs-wing-corner bl"></div>' +
+            '<div class="vs-wing-watermark">' + ic(COLLAB_ICONS[pDeck.collab] || 'magic-portal') + '</div>' +
+
+            '<div class="vs-wing-top">' +
+              '<button class="vs-player-tag p1' + (pickingSide === 'p1' ? ' active' : '') + '" data-sk-focus-side="p1" title="Apontar seletor rápido para 1P">' +
+                '<span class="tag-dot"></span> 1P · VOCÊ' +
+              '</button>' +
+              '<div class="vs-quick-cycle">' +
+                '<span class="vs-wing-pips">' + pPips + '</span>' +
+                '<button class="vs-cyc-btn" data-sk-cycle="p1:-1" title="Deck anterior">‹</button>' +
+                '<button class="vs-cyc-btn" data-sk-random="p1" title="Sortear seu deck">' + ic('cycle') + '</button>' +
+                '<button class="vs-cyc-btn" data-sk-cycle="p1:1" title="Próximo deck">›</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="vs-fighter-body">' +
+              '<div class="vs-hero-card p1-tilt" data-zoom-card="' + pHeroId + '" data-inspect-card="' + pHeroId + '" title="Ampliar ' + esc(pHeroCard ? pHeroCard.name : pDeck.name) + ' em 3D">' +
+                (pHeroCard ? '<img src="' + pHeroCard.img + '" alt="' + esc(pHeroCard.name) + '"/>' : '') +
+                '<div class="pedestal-zoom-chip">' + ic('magnifying-glass') + ' 3D</div>' +
+              '</div>' +
+              '<div class="vs-fighter-info">' +
+                '<div class="vs-collab-kicker">' + ic(COLLAB_ICONS[pDeck.collab] || 'magic-portal') + ' ' + esc(pDeck.collab || 'Multiverso') + '</div>' +
+                '<h3 class="vs-fighter-name">' + esc(pDeck.name) + '</h3>' +
+                '<div class="vs-fighter-arch">' + esc(pDeck.archetype) + '</div>' +
+                '<p class="vs-fighter-desc">' + esc(pDeck.description || '') + '</p>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="vs-wing-Arsenal">' +
+              '<div class="sig-cards-label">' + ic('star-formation') + ' CARTAS-CHAVE DO SEU GRIMÓRIO</div>' +
+              '<div class="vs-keys-grid">' + renderKeyStrip(pKeys) + '</div>' +
+              '<button class="btn btn-gold vs-picker-btn" data-sk-open-picker="player">' +
+                ic('card-draw') + ' CÂMARA DE DECKS · COLLAB &amp; COR (1P) →' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+
+          /* === NÚCLEO CENTRAL: EMBLEMA VS + CONSOLE TÁTICO + LUTAR! === */
+          '<div class="vs-center-console">' +
+            '<div class="vs-emblem-wrap" aria-hidden="true">' +
+              '<div class="vs-energy-beam"></div>' +
+              '<div class="vs-clash-crest">' +
+                '<span class="vs-swords">' + ic('crossed-swords') + '</span>' +
+                '<strong>VS</strong>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="vs-console-box">' +
+              '<div class="vs-ctrl-group">' +
+                '<div class="vs-ctrl-label"><span>NÍVEL DA IA</span><em style="color:' + activeDiff.color + ';">' + esc(activeDiff.badge) + '</em></div>' +
+                '<div class="vs-rank-grid">' + diffPillsHtml + '</div>' +
+                '<div class="vs-diff-hint">' + esc(activeDiff.description) + '</div>' +
+              '</div>' +
+
+              '<div class="vs-ctrl-group">' +
+                '<div class="vs-ctrl-label"><span>ESTILO DE COMBATE DA CPU</span></div>' +
+                '<div class="vs-mini-pills">' +
+                  personalities.map(function (p) {
+                    return '<button class="vs-mini-pill' + (sk.personality === p.id ? ' active' : '') + '" data-sk-pers="' + p.id + '">' + esc(p.name) + '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              '<div class="vs-ctrl-group">' +
+                '<div class="vs-ctrl-label"><span>INICIATIVA (1º TURNO)</span></div>' +
+                '<div class="vs-mini-pills three-col">' +
+                  '<button class="vs-mini-pill' + (sk.first === 'random' ? ' active' : '') + '" data-sk-first="random">d20 Sorteio</button>' +
+                  '<button class="vs-mini-pill' + (sk.first === '0' ? ' active' : '') + '" data-sk-first="0">1P Começa</button>' +
+                  '<button class="vs-mini-pill' + (sk.first === '1' ? ' active' : '') + '" data-sk-first="1">CPU Começa</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<button class="btn btn-primary btn-lg vs-fight-cta" data-start-skirmish="1">' +
+                ic('crossed-swords') + ' LUTAR! · INICIAR DUELO' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+
+          /* === ALA CPU: RIVAL OPONENTE (SIMETRIA ESPELHADA DE JOGO DE LUTA) === */
+          '<div class="vs-fighter-wing cpu-wing' + (pickingSide === 'cpu' ? ' cursor-focused' : '') + '" data-theme="' + bTheme + '">' +
+            '<div class="vs-wing-art" style="background-image:url(\'' + cardArt(bHeroId) + '\');"></div>' +
+            '<div class="vs-wing-pattern"></div>' +
+            '<div class="vs-wing-corner tr"></div><div class="vs-wing-corner br"></div>' +
+            '<div class="vs-wing-watermark right">' + ic(COLLAB_ICONS[bDeck.collab] || 'magic-portal') + '</div>' +
+
+            '<div class="vs-wing-top mirrored">' +
+              '<div class="vs-quick-cycle">' +
+                '<button class="vs-cyc-btn" data-sk-cycle="cpu:-1" title="Oponente anterior">‹</button>' +
+                '<button class="vs-cyc-btn" data-sk-random="cpu" title="Sortear oponente">' + ic('cycle') + '</button>' +
+                '<button class="vs-cyc-btn" data-sk-cycle="cpu:1" title="Próximo oponente">›</button>' +
+                '<span class="vs-wing-pips">' + bPips + '</span>' +
+              '</div>' +
+              '<button class="vs-player-tag cpu' + (pickingSide === 'cpu' ? ' active' : '') + '" data-sk-focus-side="cpu" title="Apontar seletor rápido para CPU">' +
+                'CPU · RIVAL <span class="tag-dot"></span>' +
+              '</button>' +
+            '</div>' +
+
+            '<div class="vs-fighter-body mirrored">' +
+              '<div class="vs-fighter-info align-right">' +
+                '<div class="vs-collab-kicker justify-end">' + esc(bDeck.collab || 'Multiverso') + ' ' + ic(COLLAB_ICONS[bDeck.collab] || 'magic-portal') + '</div>' +
+                '<h3 class="vs-fighter-name">' + esc(bDeck.name) + '</h3>' +
+                '<div class="vs-fighter-arch">' + esc(bDeck.archetype) + '</div>' +
+                '<p class="vs-fighter-desc">' + esc(bDeck.description || '') + '</p>' +
+              '</div>' +
+              '<div class="vs-hero-card cpu-tilt" data-zoom-card="' + bHeroId + '" data-inspect-card="' + bHeroId + '" title="Ampliar ' + esc(bHeroCard ? bHeroCard.name : bDeck.name) + ' em 3D">' +
+                (bHeroCard ? '<img src="' + bHeroCard.img + '" alt="' + esc(bHeroCard.name) + '"/>' : '') +
+                '<div class="pedestal-zoom-chip">' + ic('magnifying-glass') + ' 3D</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="vs-wing-Arsenal">' +
+              '<div class="sig-cards-label justify-end">AMEAÇAS DO OPONENTE ' + ic('eye-target') + '</div>' +
+              '<div class="vs-keys-grid">' + renderKeyStrip(bKeys) + '</div>' +
+              '<button class="btn vs-picker-btn cpu-picker-btn" data-sk-open-picker="bot">' +
+                ic('skull-crossed-bones') + ' CÂMARA DE DECKS · COLLAB &amp; COR (CPU) →' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+
+        '</section>' +
+
+        /* ---- ROSTER RÁPIDO ESTILO MARVEL VS CAPCOM (1 CLIQUE = SELECIONA CAMPEÃO!) ---- */
+        '<section class="vs-roster-dock m15-panel">' +
+          '<div class="vs-roster-toolbar">' +
+            '<div class="vs-cursor-switch">' +
+              '<span class="vcs-lbl">SELETOR RÁPIDO:</span>' +
+              '<button class="vcs-btn p1' + (pickingSide === 'p1' ? ' active' : '') + '" data-sk-focus-side="p1">1P · VOCÊ</button>' +
+              '<button class="vcs-btn cpu' + (pickingSide === 'cpu' ? ' active' : '') + '" data-sk-focus-side="cpu">CPU · OPONENTE</button>' +
+              '<span class="vcs-hint">Dica: botão direito escolhe direto a CPU</span>' +
+            '</div>' +
+
+            '<div class="vs-roster-filters">' +
+              '<div class="vs-collab-chips">' +
+                collabList.map(function (c) {
+                  const lbl = c === 'ALL' ? 'Todas' : (c === 'Lord of the Rings' ? 'LOTR' : (c === "Assassin's Creed" ? 'Creed' : (c === 'Warhammer 40K' ? '40K' : (c === 'Final Fantasy' ? 'FF' : c))));
+                  return (
+                    '<button class="vs-c-chip' + (collabFilter === c ? ' active' : '') + '" data-sk-collab="' + esc(c) + '" title="' + esc(c === 'ALL' ? 'Todas as Collabs' : c) + '">' +
+                      ic(COLLAB_ICONS[c] || 'magic-portal') + '<span>' + esc(lbl) + '</span>' +
+                    '</button>'
+                  );
+                }).join('') +
+              '</div>' +
+              '<div class="vs-mana-dots">' +
+                '<button class="vs-m-dot' + (colorFilter === 'ALL' ? ' active' : '') + '" data-sk-color="ALL" title="Todas as cores">ALL</button>' +
+                ['W', 'U', 'B', 'R', 'G'].map(function (m) {
+                  return '<button class="vs-m-dot' + (colorFilter === m ? ' active' : '') + '" data-sk-color="' + m + '" title="' + esc(MtgGame.MANA_COLORS[m].name) + '">' + MtgGame.manaImg(m, 'inline') + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="vs-roster-grid">' + rosterTilesHtml + '</div>' +
+        '</section>' +
       '</div>'
     );
   }
