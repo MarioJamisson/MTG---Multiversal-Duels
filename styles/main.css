@@ -743,7 +743,7 @@ body.in-match { overflow: hidden; }
 .card-tag.kw { color: #fde68a; border-color: var(--t-accent); }
 .cmd-crown { position: absolute; z-index: 6; top: 4px; left: 4px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #fde047, #b45309); color: #1c1002; box-shadow: 0 2px 6px #000; }
 .cmd-crown .ico { width: 14px; height: 14px; }
-.equip-badge { position: absolute; z-index: 6; left: 4px; bottom: 4px; max-width: 62%; display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 700; background: rgba(12, 36, 56, .92); border: 1px solid #38bdf8; color: #e0f2fe; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.equip-badge { position: absolute; z-index: 6; left: 4px; bottom: 4px; max-width: calc(100% - 48px); display: inline-flex; align-items: center; gap: 3px; padding: 2px 5px; border-radius: 4px; font-size: 9px; font-weight: 700; background: rgba(12, 36, 56, .92); border: 1px solid #38bdf8; color: #e0f2fe; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .equip-badge .ico { width: 11px; height: 11px; }
 .dmg-chip { position: absolute; z-index: 6; left: 4px; top: 28px; padding: 1px 6px; font-weight: 800; font-size: 11px; color: #fff; background: #dc2626; border-radius: 10px; }
 
@@ -883,7 +883,7 @@ body.in-match { overflow: hidden; }
 .card-touch-zoom-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.86); z-index: 140; display: flex; align-items: center; justify-content: center; padding: 16px; }
 .card-touch-zoom-inner { width: min(340px, 92vw); background: #101116; border: 2px solid var(--zoom-accent, var(--t-accent)); border-radius: 10px; padding: 10px; }
 
-.m15-modal-backdrop { position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5,6,10,.86); backdrop-filter: blur(6px); animation: inspIn .22s; }
+.m15-modal-backdrop { position: fixed; inset: 0; z-index: 250; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5,6,10,.86); backdrop-filter: blur(6px); animation: inspIn .22s; }
 .m15-modal-box { position: relative; max-width: 1020px; width: 100%; text-align: center; padding: 24px 28px; border-radius: 12px; background: rgba(15,16,22,.96); border: 1.5px solid var(--t-accent); box-shadow: 0 28px 72px #000, 0 0 50px -12px var(--t-glow); }
 .m15-modal-kicker { font-size: 11px; font-weight: 700; letter-spacing: 3.5px; color: var(--t-accent); }
 .m15-modal-title { font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 32px); font-weight: 900; letter-spacing: 2px; margin: 8px 0; display: flex; justify-content: center; align-items: center; gap: 10px; }
@@ -914,6 +914,46 @@ body.in-match { overflow: hidden; }
   padding: 2px 8px; border-radius: 10px; background: var(--t-accent); color: #110c05;
   font-size: 10px; font-weight: 800; letter-spacing: 0.6px; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,.85);
 }
+
+/* ---------- Modal Spell Choice Overlay & Crisp Token Cards ---------- */
+.modal-choice-box { max-width: 560px; max-height: 90dvh; overflow-y: auto; }
+.modal-mode-list { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 18px; text-align: left; }
+.modal-mode-btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px;
+  border-radius: 8px; border: 1.5px solid var(--t-line); background: rgba(12,13,19,0.88);
+  color: #f1f5f9; font-family: var(--font-ui); font-size: 13.5px; font-weight: 500;
+  text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .12s;
+}
+.modal-mode-btn:hover:not(:disabled) { border-color: var(--t-accent); transform: translateX(2px); }
+.modal-mode-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.modal-mode-btn.picked {
+  border-color: var(--t-accent);
+  background: color-mix(in srgb, var(--t-accent) 22%, #0c0d13);
+  box-shadow: 0 0 18px -4px var(--t-glow);
+}
+.modal-mode-btn .mode-num {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 900; font-size: 12px;
+  background: rgba(255,255,255,.08); border: 1px solid var(--t-line); color: var(--t-accent);
+}
+.modal-mode-btn.picked .mode-num { background: var(--t-accent); color: #110c05; border-color: var(--t-accent); }
+.modal-mode-btn .mode-lbl { flex: 1; line-height: 1.35; }
+
+.token-card-face {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px;
+  padding: 6px 5px 24px; text-align: center;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--tok-col, #eab308) 28%, #16141a), #0b0a0f 90%);
+  border: 2px solid var(--tok-col, #eab308);
+  box-shadow: inset 0 0 16px color-mix(in srgb, var(--tok-col, #eab308) 22%, transparent);
+}
+.tok-kicker {
+  font-size: 7.5px; font-weight: 800; letter-spacing: 1.2px; color: var(--tok-col, #eab308);
+  padding: 1px 6px; border-radius: 8px; background: rgba(0,0,0,.55); border: 1px solid color-mix(in srgb, var(--tok-col, #eab308) 55%, transparent);
+}
+.tok-icon { color: var(--tok-col, #eab308); margin: 1px 0; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--tok-col, #eab308) 60%, transparent)); }
+.tok-icon .ico { width: 24px; height: 24px; }
+.tok-name { font-family: var(--font-display); font-size: 10px; font-weight: 800; color: #fff; line-height: 1.12; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.tok-sub { font-size: 8px; color: #cbd5e1; line-height: 1.15; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- Drag-to-Play Ghost & Drop Zone Feedback ---------- */
 .dragging-source { opacity: 0.3 !important; transform: scale(0.92) !important; }

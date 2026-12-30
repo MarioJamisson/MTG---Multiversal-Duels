@@ -3,128 +3,127 @@
 
   const MtgGame = (global.MtgGame = global.MtgGame || {});
 
-  const MANA_COLORS = {
-  "W": {
-    "id": "W",
-    "name": "Branco",
-    "symbol": "☀",
-    "hex": "#f8e7b9",
-    "glow": "rgba(248, 231, 185, 0.55)"
-  },
-  "U": {
-    "id": "U",
-    "name": "Azul",
-    "symbol": "💧",
-    "hex": "#38bdf8",
-    "glow": "rgba(56, 189, 248, 0.55)"
-  },
-  "B": {
-    "id": "B",
-    "name": "Preto",
-    "symbol": "💀",
-    "hex": "#a78bfa",
-    "glow": "rgba(167, 139, 250, 0.55)"
-  },
-  "R": {
-    "id": "R",
-    "name": "Vermelho",
-    "symbol": "🔥",
-    "hex": "#f97316",
-    "glow": "rgba(249, 115, 22, 0.55)"
-  },
-  "G": {
-    "id": "G",
-    "name": "Verde",
-    "symbol": "🌲",
-    "hex": "#22c55e",
-    "glow": "rgba(34, 197, 94, 0.55)"
-  },
-  "C": {
-    "id": "C",
-    "name": "Incolor",
-    "symbol": "◇",
-    "hex": "#cbd5e1",
-    "glow": "rgba(203, 213, 225, 0.45)"
-  }
+  MtgGame.MANA_COLORS = {
+    "W": {
+        "id": "W",
+        "name": "Branco",
+        "symbol": "☀",
+        "hex": "#f8e7b9",
+        "glow": "rgba(248, 231, 185, 0.55)"
+    },
+    "U": {
+        "id": "U",
+        "name": "Azul",
+        "symbol": "💧",
+        "hex": "#38bdf8",
+        "glow": "rgba(56, 189, 248, 0.55)"
+    },
+    "B": {
+        "id": "B",
+        "name": "Preto",
+        "symbol": "💀",
+        "hex": "#a78bfa",
+        "glow": "rgba(167, 139, 250, 0.55)"
+    },
+    "R": {
+        "id": "R",
+        "name": "Vermelho",
+        "symbol": "🔥",
+        "hex": "#f97316",
+        "glow": "rgba(249, 115, 22, 0.55)"
+    },
+    "G": {
+        "id": "G",
+        "name": "Verde",
+        "symbol": "🌲",
+        "hex": "#22c55e",
+        "glow": "rgba(34, 197, 94, 0.55)"
+    },
+    "C": {
+        "id": "C",
+        "name": "Incolor",
+        "symbol": "◇",
+        "hex": "#cbd5e1",
+        "glow": "rgba(203, 213, 225, 0.45)"
+    }
 };
 
-  const COLLABS = [
-  {
-    "id": "Final Fantasy",
-    "label": "Final Fantasy",
-    "badge": "FIN / FIC",
-    "color": "#38bdf8"
-  },
-  {
-    "id": "Spider-Man",
-    "label": "Marvel's Spider-Man",
-    "badge": "SPM / SPE",
-    "color": "#ef4444"
-  },
-  {
-    "id": "Lord of the Rings",
-    "label": "O Senhor dos Anéis",
-    "badge": "LTR",
-    "color": "#eab308"
-  },
-  {
-    "id": "Fallout",
-    "label": "Fallout",
-    "badge": "PIP",
-    "color": "#22c55e"
-  },
-  {
-    "id": "Assassin's Creed",
-    "label": "Assassin's Creed",
-    "badge": "ACR",
-    "color": "#f43f5e"
-  },
-  {
-    "id": "Warhammer 40K",
-    "label": "Warhammer 40K",
-    "badge": "40K",
-    "color": "#a855f7"
-  },
-  {
-    "id": "Doctor Who",
-    "label": "Doctor Who",
-    "badge": "WHO",
-    "color": "#60a5fa"
-  },
-  {
-    "id": "Magic 2015",
-    "label": "Magic 2015 Clássico",
-    "badge": "M15",
-    "color": "#f59e0b"
-  },
-  {
-    "id": "Multiverse Staples",
-    "label": "Staples do Multiverso",
-    "badge": "MTG",
-    "color": "#94a3b8"
-  }
+  MtgGame.COLLABS = [
+    {
+        "id": "Final Fantasy",
+        "label": "Final Fantasy",
+        "badge": "FIN / FIC",
+        "color": "#38bdf8"
+    },
+    {
+        "id": "Spider-Man",
+        "label": "Marvel's Spider-Man",
+        "badge": "SPM / SPE",
+        "color": "#ef4444"
+    },
+    {
+        "id": "Lord of the Rings",
+        "label": "O Senhor dos Anéis",
+        "badge": "LTR",
+        "color": "#eab308"
+    },
+    {
+        "id": "Fallout",
+        "label": "Fallout",
+        "badge": "PIP",
+        "color": "#22c55e"
+    },
+    {
+        "id": "Assassin's Creed",
+        "label": "Assassin's Creed",
+        "badge": "ACR",
+        "color": "#f43f5e"
+    },
+    {
+        "id": "Warhammer 40K",
+        "label": "Warhammer 40K",
+        "badge": "40K",
+        "color": "#a855f7"
+    },
+    {
+        "id": "Doctor Who",
+        "label": "Doctor Who",
+        "badge": "WHO",
+        "color": "#60a5fa"
+    },
+    {
+        "id": "Magic 2015",
+        "label": "Magic 2015 Clássico",
+        "badge": "M15",
+        "color": "#f59e0b"
+    },
+    {
+        "id": "Multiverse Staples",
+        "label": "Staples do Multiverso",
+        "badge": "MTG",
+        "color": "#94a3b8"
+    }
 ];
 
-  const KEYWORDS_PT = {
-  "Flying": "Voar",
-  "Reach": "Alcance",
-  "First strike": "Iniciativa",
-  "Double strike": "Golpe Duplo",
-  "Trample": "Atropelar",
-  "Lifelink": "Vínculo com a Vida",
-  "Deathtouch": "Toque Mortífero",
-  "Vigilance": "Vigilância",
-  "Haste": "Ímpeto",
-  "Menace": "Ameaçar",
-  "Indestructible": "Indestrutível",
-  "Hexproof": "Resistência à Magia",
-  "Flash": "Lampejo",
-  "Defender": "Defensor",
-  "Ward": "Salvaguarda"
+  MtgGame.KEYWORDS_PT = {
+    "Flying": "Voar",
+    "Reach": "Alcance",
+    "First strike": "Iniciativa",
+    "Double strike": "Golpe Duplo",
+    "Trample": "Atropelar",
+    "Lifelink": "Vínculo com a Vida",
+    "Deathtouch": "Toque Mortífero",
+    "Vigilance": "Vigilância",
+    "Haste": "Ímpeto",
+    "Menace": "Ameaçar",
+    "Indestructible": "Indestrutível",
+    "Hexproof": "Resistência à Magia",
+    "Flash": "Lampejo",
+    "Defender": "Defensor",
+    "Ward": "Salvaguarda"
 };
 
-  // 249 Real MTG Cards from Scryfall API + PT-BR Official Translations
-  const CARDS = [
+  MtgGame.CARDS = [
   {
     "id": "treasure-vault",
     "scryfallId": "3b8a9a88-d4b5-4c2a-86fa-22475ce919ca",
@@ -858,6 +857,16 @@
       "kind": "land",
       "produces": [
         "ANY"
+      ],
+      "activated": [
+        {
+          "label": "{T}, Sacrificar: Busca 1 terreno(s)",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": true,
+          "oncePerTurn": false,
+          "ramp": 1
+        }
       ]
     },
     "typeLinePt": "Terreno",
@@ -904,7 +913,17 @@
     "img": "https://cards.scryfall.io/normal/front/f/8/f8aa19c1-4e87-4f42-814c-490e75565f6e.jpg?1783910974",
     "art": "https://cards.scryfall.io/art_crop/front/f/8/f8aa19c1-4e87-4f42-814c-490e75565f6e.jpg?1783910974",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "draw": 1,
+        "onlyNoncreature": true
+      },
+      "onCombatDamage": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino",
     "keywordsPt": [],
@@ -996,7 +1015,20 @@
     "img": "https://cards.scryfall.io/normal/front/6/2/62f1ff84-d363-4aa2-b884-e9640cf62537.jpg?1783910982",
     "art": "https://cards.scryfall.io/art_crop/front/6/2/62f1ff84-d363-4aa2-b884-e9640cf62537.jpg?1783910982",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "draw": 1
+      },
+      "activated": [
+        {
+          "label": "{1}, {T}: Compra 1 carta(s)",
+          "cost": 1,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino",
     "keywordsPt": [],
@@ -1154,7 +1186,18 @@
     "effect": {
       "kind": "creature",
       "onAttack": {
-        "damageOpp": 2
+        "token": {
+          "name": "Assassino",
+          "power": 2,
+          "toughness": 2,
+          "keywords": [
+            "Haste",
+            "Menace"
+          ],
+          "count": 1,
+          "color": "#dc2626"
+        },
+        "damageOpp": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino",
@@ -1208,6 +1251,9 @@
       "kind": "creature",
       "onAttack": {
         "damageOpp": 2
+      },
+      "onTeamCombatDamage": {
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino Guerreiro",
@@ -1254,7 +1300,17 @@
     "img": "https://cards.scryfall.io/normal/front/2/8/283d04a5-3639-42de-b940-ffa7e609e527.jpg?1783910982",
     "art": "https://cards.scryfall.io/art_crop/front/2/8/283d04a5-3639-42de-b940-ffa7e609e527.jpg?1783910982",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "token": {
+          "name": "Cópia de Leonardo da Vi",
+          "power": 3,
+          "toughness": 3,
+          "count": 1,
+          "keywords": [],
+          "color": "#38bdf8"
+        }
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Artífice",
     "keywordsPt": [],
@@ -1348,7 +1404,10 @@
     "img": "https://cards.scryfall.io/normal/front/7/3/73468f53-7de5-4a64-8f83-c0376f1d1f3f.jpg?1783910971",
     "art": "https://cards.scryfall.io/art_crop/front/7/3/73468f53-7de5-4a64-8f83-c0376f1d1f3f.jpg?1783910971",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "exileOpp": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Cavaleiro",
     "keywordsPt": [],
@@ -1491,7 +1550,13 @@
     "img": "https://cards.scryfall.io/normal/front/9/4/9472be1e-388c-45fe-a18d-35b2cb12dc5f.jpg?1783910971",
     "art": "https://cards.scryfall.io/art_crop/front/9/4/9472be1e-388c-45fe-a18d-35b2cb12dc5f.jpg?1783910971",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onUpkeep": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino Pirata",
     "keywordsPt": [],
@@ -1598,6 +1663,9 @@
       "onAttack": {
         "drain": 2,
         "draw": 1
+      },
+      "onCombatDamage": {
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino",
@@ -1646,7 +1714,11 @@
     "img": "https://cards.scryfall.io/normal/front/b/e/be38985c-f7a9-4885-9035-09390b4b754a.jpg?1783910891",
     "art": "https://cards.scryfall.io/art_crop/front/b/e/be38985c-f7a9-4885-9035-09390b4b754a.jpg?1783910891",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "damageOpp": 3,
+        "onlyArtifact": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Giant Deus Guerreiro",
     "keywordsPt": [
@@ -1749,7 +1821,17 @@
     "img": "https://cards.scryfall.io/normal/front/b/2/b2e46695-7bd3-448c-a5ea-6d544943ec5f.jpg?1783914668",
     "art": "https://cards.scryfall.io/art_crop/front/b/2/b2e46695-7bd3-448c-a5ea-6d544943ec5f.jpg?1783914668",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{2}, {T}: Imbloqueável neste turno",
+          "cost": 2,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "unblockableSelf": true
+        }
+      ]
     },
     "typeLinePt": "Criatura Artefato Lendária — Robô Cão",
     "keywordsPt": [],
@@ -1793,7 +1875,19 @@
     "img": "https://cards.scryfall.io/normal/front/4/c/4cda3aa2-5fac-4188-bdad-dc369a089d00.jpg?1783914683",
     "art": "https://cards.scryfall.io/art_crop/front/4/c/4cda3aa2-5fac-4188-bdad-dc369a089d00.jpg?1783914683",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "token": {
+          "tokenKind": "food",
+          "count": 1
+        }
+      },
+      "onAttack": {
+        "token": {
+          "tokenKind": "food",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano",
     "keywordsPt": [],
@@ -1839,7 +1933,13 @@
     "img": "https://cards.scryfall.io/normal/front/0/d/0dc4ec90-1650-4b98-9350-66341394cf0b.jpg?1783914685",
     "art": "https://cards.scryfall.io/art_crop/front/0/d/0dc4ec90-1650-4b98-9350-66341394cf0b.jpg?1783914685",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Senhor do Tempo Doutor",
     "keywordsPt": [],
@@ -1883,7 +1983,13 @@
     "img": "https://cards.scryfall.io/normal/front/b/f/bf5e0a50-304c-4b3f-b5f7-1ca1213c0282.jpg?1783914672",
     "art": "https://cards.scryfall.io/art_crop/front/b/f/bf5e0a50-304c-4b3f-b5f7-1ca1213c0282.jpg?1783914672",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado Conselheiro",
     "keywordsPt": [],
@@ -1929,7 +2035,24 @@
     "img": "https://cards.scryfall.io/normal/front/0/8/0861a74a-a4d5-4b9f-8c62-74cdfcc67825.jpg?1783914650",
     "art": "https://cards.scryfall.io/art_crop/front/0/8/0861a74a-a4d5-4b9f-8c62-74cdfcc67825.jpg?1783914650",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "tempBuffSelf": [
+          1,
+          0
+        ]
+      },
+      "onCastSpell": {
+        "token": {
+          "name": "Alienígena Guerreiro",
+          "power": 2,
+          "toughness": 2,
+          "count": 1,
+          "tapped": false,
+          "keywords": [],
+          "color": "#ef4444"
+        }
+      }
     },
     "typeLinePt": "Criatura Lendária — Alien Guerreiro",
     "keywordsPt": [
@@ -1977,7 +2100,10 @@
     "img": "https://cards.scryfall.io/normal/front/5/6/568c2687-4381-4954-9cab-f669d1fe6306.jpg?1783914623",
     "art": "https://cards.scryfall.io/art_crop/front/5/6/568c2687-4381-4954-9cab-f669d1fe6306.jpg?1783914623",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onUpkeep": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Senhor do Tempo Doutor",
     "keywordsPt": [],
@@ -2113,7 +2239,11 @@
     "img": "https://cards.scryfall.io/normal/front/0/d/0d2251ce-2d5b-4d0d-8dc9-44f6b40aa7cf.jpg?1783912387",
     "art": "https://cards.scryfall.io/art_crop/front/0/d/0d2251ce-2d5b-4d0d-8dc9-44f6b40aa7cf.jpg?1783912387",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "unblockableSelf": true,
+        "heal": 2
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Conselheiro",
     "keywordsPt": [],
@@ -2209,6 +2339,12 @@
       "etb": {
         "draw": 1,
         "heal": 2
+      },
+      "onAttack": {
+        "token": {
+          "tokenKind": "junk",
+          "count": 1
+        }
       }
     },
     "typeLinePt": "Criatura Lendária — Cão",
@@ -2258,7 +2394,13 @@
     "img": "https://cards.scryfall.io/normal/front/f/2/f2b22b32-be24-48e3-aa81-9256190df02c.jpg?1783912387",
     "art": "https://cards.scryfall.io/art_crop/front/f/2/f2b22b32-be24-48e3-aa81-9256190df02c.jpg?1783912387",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Mercenário",
     "keywordsPt": [
@@ -2309,7 +2451,18 @@
     "img": "https://cards.scryfall.io/normal/front/2/3/23eb3cf7-c90d-4bfa-b125-4fbcb5614468.jpg?1783912421",
     "art": "https://cards.scryfall.io/art_crop/front/2/3/23eb3cf7-c90d-4bfa-b125-4fbcb5614468.jpg?1783912421",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "token": {
+          "name": "Robô",
+          "power": 3,
+          "toughness": 3,
+          "count": 1,
+          "tapped": false,
+          "keywords": [],
+          "color": "#cbd5e1"
+        }
+      }
     },
     "typeLinePt": "Criatura Artefato Lendária — Humano",
     "keywordsPt": [],
@@ -2448,16 +2601,19 @@
     "art": "https://cards.scryfall.io/art_crop/front/2/4/246a7176-98bc-4f54-aa61-38747420f178.jpg?1783912422",
     "effect": {
       "kind": "creature",
-      "onAttack": {
+      "onTeamAttack": {
         "token": {
-          "name": "Legionario",
+          "name": "Soldado",
           "power": 1,
           "toughness": 1,
           "keywords": [
             "Haste"
-          ]
+          ],
+          "count": 2,
+          "color": "#ef4444"
         },
-        "damageOpp": 2
+        "damageOpp": 2,
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado",
@@ -2504,7 +2660,13 @@
     "img": "https://cards.scryfall.io/normal/front/f/8/f803a510-99fe-467a-be3b-9301497ec7ec.jpg?1783912401",
     "art": "https://cards.scryfall.io/art_crop/front/f/8/f803a510-99fe-467a-be3b-9301497ec7ec.jpg?1783912401",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "token": {
+          "tokenKind": "junk",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Criatura Artefato Lendária — Robô",
     "keywordsPt": [
@@ -2674,7 +2836,17 @@
       "kind": "creature",
       "onAttack": {
         "damageOpp": 3
-      }
+      },
+      "activated": [
+        {
+          "label": "{2}, {T}: Compra 1 carta(s)",
+          "cost": 2,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura Artefato Lendária — Robô",
     "keywordsPt": [
@@ -2728,11 +2900,17 @@
     "effect": {
       "kind": "creature",
       "etb": {
+        "ramp": 1
+      },
+      "onUpkeep": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        },
         "buffTeam": [
           1,
           1
-        ],
-        "ramp": 1
+        ]
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado",
@@ -2879,7 +3057,19 @@
     "img": "https://cards.scryfall.io/normal/front/f/2/f21f9161-5945-40da-8da0-446f6a4a1c23.jpg?1783906640",
     "art": "https://cards.scryfall.io/art_crop/front/f/2/f21f9161-5945-40da-8da0-446f6a4a1c23.jpg?1783906640",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{1}: Ganha Indestructible",
+          "cost": 1,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "grantKeywordsSelf": [
+            "Indestructible"
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado",
     "keywordsPt": [],
@@ -2925,7 +3115,10 @@
     "img": "https://cards.scryfall.io/normal/front/9/9/99155fae-507a-4eab-918a-bdee021e2262.jpg?1783906352",
     "art": "https://cards.scryfall.io/art_crop/front/9/9/99155fae-507a-4eab-918a-bdee021e2262.jpg?1783906352",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onUpkeep": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Xamã",
     "keywordsPt": [
@@ -3068,7 +3261,11 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "draw": 1
+        "draw": 1,
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        }
       }
     },
     "typeLinePt": "Criatura Lendária — Anão Conselheiro",
@@ -3290,6 +3487,9 @@
       "onAttack": {
         "drain": 2,
         "weakenOpp": 1
+      },
+      "onOtherDies": {
+        "drain": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Avatar Soldado",
@@ -3400,6 +3600,9 @@
           1
         ],
         "draw": 1
+      },
+      "onTeamCombatDamage": {
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Guerreiro",
@@ -3446,7 +3649,20 @@
     "img": "https://cards.scryfall.io/normal/front/2/6/2625c00d-0a51-4481-bf36-cf13a2546242.jpg?1783906647",
     "art": "https://cards.scryfall.io/art_crop/front/2/6/2625c00d-0a51-4481-bf36-cf13a2546242.jpg?1783906647",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "draw": 1
+      },
+      "activated": [
+        {
+          "label": "{7}, {T}: Exila criatura inimiga",
+          "cost": 7,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "exileOpp": true
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Ancião Mago",
     "keywordsPt": [
@@ -3495,12 +3711,16 @@
     "art": "https://cards.scryfall.io/art_crop/front/e/c/ecc1027a-8c07-44a0-bdde-fa2844cff694.jpg?1783906561",
     "effect": {
       "kind": "creature",
-      "onAttack": {
-        "damageOpp": 2,
+      "onCastSpell": {
+        "onlyNoncreature": true,
+        "damageOpp": 1,
         "buffSelf": [
           1,
           1
         ]
+      },
+      "onAttack": {
+        "damageOpp": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Mago",
@@ -3550,7 +3770,11 @@
     "img": "https://cards.scryfall.io/normal/front/f/e/fe86e41b-b0f6-4aa1-8827-c095c721f304.jpg?1783906575",
     "art": "https://cards.scryfall.io/art_crop/front/f/e/fe86e41b-b0f6-4aa1-8827-c095c721f304.jpg?1783906575",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "damageOpp": 2,
+        "onlyNoncreature": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Mago",
     "keywordsPt": [
@@ -3750,7 +3974,10 @@
     "effect": {
       "kind": "creature",
       "onAttack": {
-        "drain": 2
+        "drain": 2,
+        "grantKeywordsSelf": [
+          "Double strike"
+        ]
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Cavaleiro Mercenário",
@@ -3805,6 +4032,14 @@
       "etb": {
         "draw": 1,
         "drain": 2
+      },
+      "onUpkeep": {
+        "draw": 1
+      },
+      "onCastSpell": {
+        "heal": 2,
+        "damageOpp": 2,
+        "onlyNoncreature": true
       }
     },
     "typeLinePt": "Criatura Lendária — Felino Bruxo",
@@ -3858,12 +4093,21 @@
     "art": "https://cards.scryfall.io/art_crop/front/0/7/07b4e4f8-6a31-4533-be51-668ce3ddc84f.jpg?1783906375",
     "effect": {
       "kind": "creature",
+      "etb": {
+        "autoEquipSelf": true
+      },
       "onAttack": {
-        "buffSelf": [
+        "tempBuffSelf": [
           2,
           0
         ],
         "draw": 1
+      },
+      "onCombatDamage": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 2
+        }
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado Mercenário",
@@ -4065,6 +4309,9 @@
       "etb": {
         "draw": 1,
         "drain": 2
+      },
+      "onUpkeep": {
+        "exileOpp": true
       }
     },
     "typeLinePt": "Criatura Lendária — Felino Druida",
@@ -4155,7 +4402,13 @@
     "img": "https://cards.scryfall.io/normal/front/a/1/a1b6f13e-63d0-46bf-aa57-23c2dbdf62dd.jpg?1783916249",
     "art": "https://cards.scryfall.io/art_crop/front/a/1/a1b6f13e-63d0-46bf-aa57-23c2dbdf62dd.jpg?1783916249",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOtherCreatureEtb": {
+        "token": {
+          "tokenKind": "food",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Criatura Lendária — Pequenino Camponês",
     "keywordsPt": [],
@@ -4319,6 +4572,22 @@
             "Vigilance"
           ]
         }
+      },
+      "onCastSpell": {
+        "token": {
+          "name": "Humano Soldado",
+          "power": 1,
+          "toughness": 1,
+          "count": 1,
+          "tapped": false,
+          "keywords": [],
+          "color": "#f8e7b9"
+        },
+        "damageOpp": 3,
+        "tempBuffSelf": [
+          4,
+          4
+        ]
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Noble",
@@ -4422,11 +4691,12 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "draw": 1,
-        "buffTeam": [
-          1,
-          1
-        ]
+        "draw": 1
+      },
+      "onCastSpell": {
+        "onlyInstantSorcery": true,
+        "damageOpp": 2,
+        "tapOpp": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Avatar Mago",
@@ -4601,6 +4871,9 @@
       "kind": "creature",
       "etb": {
         "damageOpp": 3
+      },
+      "onDies": {
+        "destroyOpp": true
       }
     },
     "typeLinePt": "Criatura Lendária — Avatar Demônio",
@@ -4686,7 +4959,13 @@
     "img": "https://cards.scryfall.io/normal/front/a/6/a636d2ae-f823-47c5-9ef6-c80d8b14f87a.jpg?1783905159",
     "art": "https://cards.scryfall.io/art_crop/front/a/6/a636d2ae-f823-47c5-9ef6-c80d8b14f87a.jpg?1783905159",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Artefato Lendária — Tóptero",
     "keywordsPt": [
@@ -4733,7 +5012,29 @@
     "img": "https://cards.scryfall.io/normal/front/5/6/5650587a-27a5-4d68-97e2-5745627bd094.jpg?1789776685",
     "art": "https://cards.scryfall.io/art_crop/front/5/6/5650587a-27a5-4d68-97e2-5745627bd094.jpg?1789776685",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "onlyArtifact": true,
+        "token": {
+          "name": "Tóptero",
+          "power": 1,
+          "toughness": 1,
+          "keywords": [
+            "Flying"
+          ],
+          "count": 1,
+          "color": "#38bdf8"
+        }
+      },
+      "activated": [
+        {
+          "label": "{2}: Comprar 1 carta",
+          "cost": 2,
+          "tap": true,
+          "sacSelf": false,
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Artífice",
     "keywordsPt": [],
@@ -4780,6 +5081,9 @@
       "kind": "creature",
       "etb": {
         "heal": 2
+      },
+      "onOtherCreatureEtb": {
+        "heal": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Cidadão",
@@ -4932,6 +5236,12 @@
           1
         ],
         "damageOpp": 1
+      },
+      "etb": {
+        "buffSelf": [
+          1,
+          1
+        ]
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Cidadão Herói",
@@ -4997,6 +5307,9 @@
             "Haste"
           ]
         }
+      },
+      "onCombatDamage": {
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Cientista Vilão",
@@ -5111,7 +5424,19 @@
     "img": "https://cards.scryfall.io/normal/front/3/2/32bff506-efc0-42ef-8286-ed939bf853d7.jpg?1783905360",
     "art": "https://cards.scryfall.io/art_crop/front/3/2/32bff506-efc0-42ef-8286-ed939bf853d7.jpg?1783905360",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{1}: Ganha Flying",
+          "cost": 1,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "grantKeywordsSelf": [
+            "Flying"
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [
@@ -5159,7 +5484,11 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "heal": 2
+        "heal": 2,
+        "token": {
+          "tokenKind": "food",
+          "count": 1
+        }
       }
     },
     "typeLinePt": "Criatura Lendária — Aranha Javali Herói",
@@ -5352,7 +5681,18 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "heal": 2
+        "heal": 2,
+        "token": {
+          "name": "Aranha",
+          "power": 2,
+          "toughness": 1,
+          "count": 2,
+          "tapped": false,
+          "keywords": [
+            "Reach"
+          ],
+          "color": "#22c55e"
+        }
       }
     },
     "typeLinePt": "Criatura Lendária — Aranha Herói",
@@ -5400,7 +5740,10 @@
     "img": "https://cards.scryfall.io/normal/front/f/5/f5f80d82-d64c-466f-8874-9cfb00469f02.jpg?1783905348",
     "art": "https://cards.scryfall.io/art_crop/front/f/5/f5f80d82-d64c-466f-8874-9cfb00469f02.jpg?1783905348",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOtherDies": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Simbionte Soldado Herói",
     "keywordsPt": [
@@ -5449,7 +5792,13 @@
     "img": "https://cards.scryfall.io/normal/front/b/0/b02bfa0e-f761-45e1-b35c-f44ff7c5d0e8.jpg?1783905320",
     "art": "https://cards.scryfall.io/art_crop/front/b/0/b02bfa0e-f761-45e1-b35c-f44ff7c5d0e8.jpg?1783905320",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onTeamAttack": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
@@ -5558,6 +5907,10 @@
       "kind": "creature",
       "etb": {
         "damageOpp": 2
+      },
+      "onCastSpell": {
+        "bonusMana": 1,
+        "onlyInstantSorcery": true
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Vilão",
@@ -5608,7 +5961,20 @@
           1,
           1
         ]
-      }
+      },
+      "activated": [
+        {
+          "label": "{T}: +1/+1 marcador",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "buffSelf": [
+            1,
+            1
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura Artefato Lendária — Aranha Herói",
     "keywordsPt": [
@@ -5654,7 +6020,13 @@
     "img": "https://cards.scryfall.io/normal/front/9/e/9ee905d6-b647-4eb1-a8d9-89add9bafc31.jpg?1783905336",
     "art": "https://cards.scryfall.io/art_crop/front/9/e/9ee905d6-b647-4eb1-a8d9-89add9bafc31.jpg?1783905336",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Cidadão",
     "keywordsPt": [],
@@ -5842,7 +6214,10 @@
     "img": "https://cards.scryfall.io/normal/front/7/a/7a938fa9-cba2-4773-9be9-db1e37aa001f.jpg?1783905366",
     "art": "https://cards.scryfall.io/art_crop/front/7/a/7a938fa9-cba2-4773-9be9-db1e37aa001f.jpg?1783905366",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "tapOpp": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
@@ -5886,7 +6261,18 @@
     "img": "https://cards.scryfall.io/normal/front/c/f/cf0d4116-acee-4d9a-985c-396d10e03838.jpg?1783905363",
     "art": "https://cards.scryfall.io/art_crop/front/c/f/cf0d4116-acee-4d9a-985c-396d10e03838.jpg?1783905363",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      },
+      "onAttack": {
+        "grantKeywordsSelf": [
+          "Lifelink"
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Mercenário Herói",
     "keywordsPt": [],
@@ -6417,7 +6803,18 @@
     "img": "https://cards.scryfall.io/normal/front/f/a/facbd96f-c088-4377-b740-5e0fe99102bb.jpg?1783905353",
     "art": "https://cards.scryfall.io/art_crop/front/f/a/facbd96f-c088-4377-b740-5e0fe99102bb.jpg?1783905353",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "token": {
+          "name": "Ilusão Villain",
+          "power": 3,
+          "toughness": 3,
+          "count": 1,
+          "tapped": false,
+          "keywords": [],
+          "color": "#38bdf8"
+        }
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Vilão",
     "keywordsPt": [],
@@ -6461,7 +6858,11 @@
     "img": "https://cards.scryfall.io/normal/front/6/b/6beb4548-1fab-4b9e-bf24-f7b9aadecc87.jpg?1783905359",
     "art": "https://cards.scryfall.io/art_crop/front/6/b/6beb4548-1fab-4b9e-bf24-f7b9aadecc87.jpg?1783905359",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onUpkeep": {
+        "draw": 1,
+        "heal": 2
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
@@ -6565,7 +6966,17 @@
           1,
           1
         ]
-      }
+      },
+      "activated": [
+        {
+          "label": "{3}: Exila criatura inimiga",
+          "cost": 3,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "exileOpp": true
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Simbionte Vilão",
     "keywordsPt": [
@@ -6614,7 +7025,8 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "heal": 4
+        "heal": 4,
+        "reanimate": true
       }
     },
     "typeLinePt": "Criatura Lendária — Simbionte Herói",
@@ -6723,6 +7135,15 @@
         "buffTeam": [
           1,
           1
+        ]
+      },
+      "onUpkeep": {
+        "grantKeywordsSelf": [
+          "First strike",
+          "Flying",
+          "Lifelink",
+          "Trample",
+          "Haste"
         ]
       }
     },
@@ -6888,7 +7309,16 @@
     "img": "https://cards.scryfall.io/normal/front/c/4/c47c1d83-e76d-4939-9ed6-05a9e709dea1.jpg?1783905311",
     "art": "https://cards.scryfall.io/art_crop/front/c/4/c47c1d83-e76d-4939-9ed6-05a9e709dea1.jpg?1783905311",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      },
+      "onCombatDamage": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura Artefato Lendária — Aranha Herói",
     "keywordsPt": [
@@ -6934,7 +7364,13 @@
     "img": "https://cards.scryfall.io/normal/front/e/c/eca05fe2-f203-4e7c-ae90-41f1f2ae94cb.jpg?1783905373",
     "art": "https://cards.scryfall.io/art_crop/front/e/c/eca05fe2-f203-4e7c-ae90-41f1f2ae94cb.jpg?1783905373",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "bounceOpp": true
+      },
+      "onTeamCombatDamage": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
@@ -6980,7 +7416,13 @@
     "img": "https://cards.scryfall.io/normal/front/6/5/65b8af30-559b-43a9-8526-62c28c378339.jpg?1783905310",
     "art": "https://cards.scryfall.io/art_crop/front/6/5/65b8af30-559b-43a9-8526-62c28c378339.jpg?1783905310",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
@@ -7026,7 +7468,13 @@
     "img": "https://cards.scryfall.io/normal/front/b/c/bc64366c-2691-48cd-bb4b-a4b088c6f16b.jpg?1783905339",
     "art": "https://cards.scryfall.io/art_crop/front/b/c/bc64366c-2691-48cd-bb4b-a4b088c6f16b.jpg?1783905339",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [
@@ -7072,7 +7520,10 @@
     "img": "https://cards.scryfall.io/normal/front/e/1/e19929bc-cbe1-4970-952d-8e9d0193ddce.jpg?1783905323",
     "art": "https://cards.scryfall.io/art_crop/front/e/1/e19929bc-cbe1-4970-952d-8e9d0193ddce.jpg?1783905323",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "ramp": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
@@ -7170,7 +7621,19 @@
     "img": "https://cards.scryfall.io/normal/front/6/1/61c17573-437e-4ffb-811f-8390d388d5a7.jpg?1783905368",
     "art": "https://cards.scryfall.io/art_crop/front/6/1/61c17573-437e-4ffb-811f-8390d388d5a7.jpg?1783905368",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "buffTeam": [
+          1,
+          1
+        ]
+      },
+      "onAttack": {
+        "buffTeam": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [
@@ -7276,6 +7739,12 @@
         "drain": 2
       },
       "onAttack": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      },
+      "onOtherDies": {
         "buffSelf": [
           1,
           1
@@ -7426,7 +7895,21 @@
     "img": "https://cards.scryfall.io/normal/front/9/4/94ba8b76-8de7-46da-b641-2503903f0f8a.jpg?1783920859",
     "art": "https://cards.scryfall.io/art_crop/front/9/4/94ba8b76-8de7-46da-b641-2503903f0f8a.jpg?1783920859",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "damageOpp": 2
+      },
+      "activated": [
+        {
+          "label": "{2}: Compra 1 carta(s) · Ganha +2 PV",
+          "cost": 2,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "draw": 1,
+          "heal": 2
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado",
     "keywordsPt": [],
@@ -7564,7 +8047,34 @@
     "img": "https://cards.scryfall.io/normal/front/2/8/286ff901-1faf-4a02-a37a-fa165989112f.jpg?1783920952",
     "art": "https://cards.scryfall.io/art_crop/front/2/8/286ff901-1faf-4a02-a37a-fa165989112f.jpg?1783920952",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "token": {
+          "name": "Guerreiro Necron",
+          "power": 2,
+          "toughness": 2,
+          "count": 2,
+          "color": "#22c55e"
+        }
+      },
+      "onOtherDies": {
+        "token": {
+          "name": "Guerreiro Necron",
+          "power": 2,
+          "toughness": 2,
+          "count": 1,
+          "color": "#22c55e"
+        }
+      },
+      "onUpkeep": {
+        "tempBuffTeam": [
+          2,
+          2
+        ],
+        "grantKeywordsTeam": [
+          "Menace"
+        ]
+      }
     },
     "typeLinePt": "Criatura Artefato Lendária — Necron",
     "keywordsPt": [],
@@ -7707,14 +8217,18 @@
     "art": "https://cards.scryfall.io/art_crop/front/6/3/63050aa0-a7ea-4fe7-8746-7a11407ea0e4.jpg?1783920843",
     "effect": {
       "kind": "creature",
-      "etb": {
+      "onCombatDamage": {
         "token": {
           "name": "Spawn do Caos",
           "power": 3,
           "toughness": 3,
-          "keywords": []
-        },
-        "damageOpp": 2
+          "count": 1,
+          "color": "#a855f7"
+        }
+      },
+      "onCastSpell": {
+        "onlyInstantSorcery": true,
+        "damageOpp": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Demônio Primarch",
@@ -7775,10 +8289,33 @@
           "toughness": 2,
           "keywords": [
             "Vigilance"
-          ]
-        },
+          ],
+          "count": 2,
+          "color": "#38bdf8"
+        }
+      },
+      "onTokenCreated": {
         "draw": 1
-      }
+      },
+      "activated": [
+        {
+          "label": "{6}: Cria 2 fichas Astartes 2/2 com Vigilância",
+          "cost": 6,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "token": {
+            "name": "Astartes",
+            "power": 2,
+            "toughness": 2,
+            "keywords": [
+              "Vigilance"
+            ],
+            "count": 2,
+            "color": "#38bdf8"
+          }
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Astartes Guerreiro",
     "keywordsPt": [
@@ -7824,7 +8361,21 @@
     "img": "https://cards.scryfall.io/normal/front/3/c/3ce4e330-d878-48f3-b9fe-3158d69f2da2.jpg?1783910982",
     "art": "https://cards.scryfall.io/art_crop/front/3/c/3ce4e330-d878-48f3-b9fe-3158d69f2da2.jpg?1783910982",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{1}: Ganha Flying, Lifelink, Deathtouch",
+          "cost": 1,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "grantKeywordsSelf": [
+            "Flying",
+            "Lifelink",
+            "Deathtouch"
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura — Humano Assassino",
     "keywordsPt": [],
@@ -8010,7 +8561,20 @@
     "img": "https://cards.scryfall.io/normal/front/b/1/b16fba05-25d7-4495-a9f6-cec6b3aabbbd.jpg?1783910892",
     "art": "https://cards.scryfall.io/art_crop/front/b/1/b16fba05-25d7-4495-a9f6-cec6b3aabbbd.jpg?1783910892",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{2}: +1/+0 (turno)",
+          "cost": 2,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "tempBuffSelf": [
+            1,
+            0
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura — Humano Soldado",
     "keywordsPt": [],
@@ -8283,8 +8847,21 @@
     "effect": {
       "kind": "equipment",
       "equipCost": 2,
-      "power": 2,
-      "toughness": 2
+      "power": 1,
+      "toughness": 0,
+      "etb": {
+        "token": {
+          "name": "Assassino",
+          "power": 1,
+          "toughness": 1,
+          "keywords": [
+            "Menace"
+          ],
+          "count": 1,
+          "color": "#94a3b8"
+        },
+        "attachEquipmentToToken": true
+      }
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
@@ -8654,7 +9231,10 @@
       "kind": "equipment",
       "equipCost": 2,
       "power": 2,
-      "toughness": 2
+      "toughness": 2,
+      "onCombatDamage": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
@@ -8745,8 +9325,33 @@
     "art": "https://cards.scryfall.io/art_crop/front/9/b/9bac8176-d0db-4397-820d-acbdd3264377.jpg?1783910961",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onUpkeep": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        },
+        "draw": 1,
+        "lifeLoss": 2
+      },
+      "activated": [
+        {
+          "label": "Contratar Metamorfo (-3 PV): Cria Ficha 3/2",
+          "cost": 0,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "lifeLoss": 3,
+          "token": {
+            "name": "Metamorfo",
+            "power": 3,
+            "toughness": 2,
+            "count": 1,
+            "color": "#a855f7"
+          }
+        }
+      ]
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -9162,7 +9767,19 @@
     "effect": {
       "kind": "enchantment",
       "etbDestroy": true,
-      "draw": 1
+      "draw": 1,
+      "onAttack": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      },
+      "onUpkeep": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
@@ -9208,8 +9825,23 @@
     "effect": {
       "kind": "equipment",
       "equipCost": 2,
-      "power": 2,
-      "toughness": 2
+      "power": 1,
+      "toughness": 1,
+      "onAttack": {
+        "grantKeywordsSelf": [
+          "Double strike"
+        ],
+        "token": {
+          "name": "Phobos",
+          "power": 3,
+          "toughness": 2,
+          "keywords": [
+            "Haste"
+          ],
+          "count": 1,
+          "color": "#ef4444"
+        }
+      }
     },
     "typeLinePt": "Artefato Lendário — Equipamento",
     "keywordsPt": [],
@@ -9341,7 +9973,10 @@
     "art": "https://cards.scryfall.io/art_crop/front/d/4/d4bcd9c9-5957-48ee-9c12-f659c5fd07d0.jpg?1783910981",
     "effect": {
       "kind": "destroy",
-      "target": "creature"
+      "target": "creature",
+      "extra": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -9572,7 +10207,36 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "onAttack": {
+        "token": {
+          "name": "Assassino",
+          "power": 1,
+          "toughness": 1,
+          "count": 1,
+          "tapped": false,
+          "keywords": [
+            "Menace"
+          ],
+          "color": "#a855f7"
+        }
+      },
+      "etb": {
+        "damageOpp": 4
+      },
+      "onUpkeep": {
+        "token": {
+          "name": "Assassino",
+          "power": 1,
+          "toughness": 1,
+          "count": 2,
+          "tapped": false,
+          "keywords": [
+            "Menace"
+          ],
+          "color": "#a855f7"
+        }
+      }
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
@@ -9618,7 +10282,10 @@
     "effect": {
       "kind": "damage",
       "amount": 3,
-      "target": "any"
+      "target": "any",
+      "extra": {
+        "reanimate": true
+      }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -9845,9 +10512,18 @@
     "img": "https://cards.scryfall.io/normal/front/f/e/fe034544-e13f-45fc-ae43-83d0f399ed33.jpg?1783910986",
     "art": "https://cards.scryfall.io/art_crop/front/f/e/fe034544-e13f-45fc-ae43-83d0f399ed33.jpg?1783910986",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "modes": [
+        {
+          "wipeArtifactsEnchantments": true,
+          "label": "Destrói artefatos/encantamentos"
+        },
+        {
+          "reanimate": true,
+          "label": "Reanima criatura do cemitério"
+        }
+      ],
+      "chooseCount": 1
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -9941,7 +10617,26 @@
     "art": "https://cards.scryfall.io/art_crop/front/3/f/3f5bcf60-f956-4e0d-beb7-a7f5c1c83692.jpg?1783914649",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "etb": {
+        "token": {
+          "name": "RMS Titanic",
+          "power": 7,
+          "toughness": 1,
+          "keywords": [
+            "Flying",
+            "Trample",
+            "Haste"
+          ],
+          "count": 1,
+          "color": "#ef4444"
+        }
+      },
+      "onUpkeep": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 2
+        }
+      }
     },
     "typeLinePt": "Artefato Lendário — Veículo",
     "keywordsPt": [
@@ -9986,8 +10681,15 @@
     "effect": {
       "kind": "equipment",
       "equipCost": 2,
-      "power": 2,
-      "toughness": 2
+      "power": 1,
+      "toughness": 1,
+      "onAttack": {
+        "draw": 1,
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
@@ -10079,7 +10781,17 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "onCombatDamage": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        },
+        "unblockableSelf": true
+      },
+      "onDies": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
@@ -10260,7 +10972,13 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/1/f1ee1e37-bde7-4208-8851-718f2ae1c540.jpg?1783912361",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 2,
+      "extra": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -10304,9 +11022,13 @@
     "img": "https://cards.scryfall.io/normal/front/0/b/0bdaecd3-fc71-4c86-a65e-27681e1ba41f.jpg?1783912355",
     "art": "https://cards.scryfall.io/art_crop/front/0/b/0bdaecd3-fc71-4c86-a65e-27681e1ba41f.jpg?1783912355",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "grantKeywordsSelf": [
+          "Indestructible",
+          "Hexproof"
+        ]
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -10398,7 +11120,20 @@
     "img": "https://cards.scryfall.io/normal/front/f/5/f5cd0e82-d2aa-4614-93a2-b84828866742.jpg?1783912360",
     "art": "https://cards.scryfall.io/art_crop/front/f/5/f5cd0e82-d2aa-4614-93a2-b84828866742.jpg?1783912360",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onUpkeep": {
+        "token": {
+          "name": "Tóptero",
+          "power": 1,
+          "toughness": 1,
+          "count": 1,
+          "tapped": false,
+          "keywords": [
+            "Flying"
+          ],
+          "color": "#cbd5e1"
+        }
+      }
     },
     "typeLinePt": "Criatura — Humano Artífice",
     "keywordsPt": [
@@ -10634,7 +11369,13 @@
     "img": "https://cards.scryfall.io/normal/front/f/b/fbdef99d-6ce9-495d-a55b-e6ba799d3da7.jpg?1783912408",
     "art": "https://cards.scryfall.io/art_crop/front/f/b/fbdef99d-6ce9-495d-a55b-e6ba799d3da7.jpg?1783912408",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOtherDies": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura — Zumbi Mutante",
     "keywordsPt": [
@@ -10772,7 +11513,16 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "etb": {
+        "draw": 2
+      },
+      "onAttack": {
+        "tempBuffSelf": [
+          10,
+          10
+        ]
+      }
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
@@ -10814,7 +11564,20 @@
     "effect": {
       "kind": "manaArtifact",
       "amount": 1,
-      "color": "ANY"
+      "color": "ANY",
+      "activated": [
+        {
+          "label": "{1}, {T}: Cria 1 Comida(s)",
+          "cost": 1,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "token": {
+            "tokenKind": "food",
+            "count": 1
+          }
+        }
+      ]
     },
     "typeLinePt": "Artefato",
     "keywordsPt": [],
@@ -10858,9 +11621,16 @@
     "img": "https://cards.scryfall.io/normal/front/9/7/97649f03-262c-485d-8cb4-75cc4f65ec53.jpg?1783912366",
     "art": "https://cards.scryfall.io/art_crop/front/9/7/97649f03-262c-485d-8cb4-75cc4f65ec53.jpg?1783912366",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "token",
+      "token": {
+        "name": "Guerreiro",
+        "power": 1,
+        "toughness": 1,
+        "count": 2,
+        "tapped": false,
+        "keywords": [],
+        "color": "#f8e7b9"
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -10949,7 +11719,23 @@
     "img": "https://cards.scryfall.io/normal/front/0/8/08b1bc46-e8be-4437-a50a-96b6f1ec4a08.jpg?1783912354",
     "art": "https://cards.scryfall.io/art_crop/front/0/8/08b1bc46-e8be-4437-a50a-96b6f1ec4a08.jpg?1783912354",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onLandfall": {
+        "token": {
+          "tokenKind": "clue",
+          "count": 1
+        }
+      },
+      "activated": [
+        {
+          "label": "{2}, Sacrificar: Compra 1 carta(s)",
+          "cost": 2,
+          "tap": false,
+          "sacSelf": true,
+          "oncePerTurn": false,
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura — Humano Batedor",
     "keywordsPt": [],
@@ -11041,7 +11827,10 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "etb": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -11085,7 +11874,18 @@
     "img": "https://cards.scryfall.io/normal/front/3/6/367dad7f-774a-47c2-892b-b3952dbed683.jpg?1783912368",
     "art": "https://cards.scryfall.io/art_crop/front/3/6/367dad7f-774a-47c2-892b-b3952dbed683.jpg?1783912368",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "token": {
+          "name": "Soldado",
+          "power": 1,
+          "toughness": 1,
+          "count": 1,
+          "tapped": false,
+          "keywords": [],
+          "color": "#f8e7b9"
+        }
+      }
     },
     "typeLinePt": "Criatura — Humano Soldado",
     "keywordsPt": [],
@@ -11130,7 +11930,10 @@
     "art": "https://cards.scryfall.io/art_crop/front/1/b/1b2c44f7-7b54-4cdf-8f53-ab78c515795b.jpg?1783912362",
     "effect": {
       "kind": "destroy",
-      "target": "creature"
+      "target": "creature",
+      "extra": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -11174,9 +11977,16 @@
     "img": "https://cards.scryfall.io/normal/front/7/a/7a3f7f71-625a-46ec-bce8-6bd934f2a275.jpg?1783912367",
     "art": "https://cards.scryfall.io/art_crop/front/7/a/7a3f7f71-625a-46ec-bce8-6bd934f2a275.jpg?1783912367",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "token",
+      "token": {
+        "name": "Soldado",
+        "power": 1,
+        "toughness": 1,
+        "count": 2,
+        "tapped": false,
+        "keywords": [],
+        "color": "#f8e7b9"
+      }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -11222,7 +12032,17 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "onUpkeep": {
+        "token": {
+          "name": "Cópia de Mechanized Pro",
+          "power": 2,
+          "toughness": 2,
+          "count": 1,
+          "keywords": [],
+          "color": "#38bdf8"
+        }
+      }
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
@@ -11450,7 +12270,13 @@
     "art": "https://cards.scryfall.io/art_crop/front/c/5/c5261d46-bf8c-4c29-8683-9a4fe4b23b8d.jpg?1783912360",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 2,
+      "extra": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 2
+        }
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -11540,7 +12366,20 @@
     "img": "https://cards.scryfall.io/normal/front/9/1/91323e0e-5384-4571-a7c0-0e2c2ed45f02.jpg?1783912362",
     "art": "https://cards.scryfall.io/art_crop/front/9/1/91323e0e-5384-4571-a7c0-0e2c2ed45f02.jpg?1783912362",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "token": {
+          "name": "Tóptero",
+          "power": 1,
+          "toughness": 1,
+          "count": 2,
+          "tapped": false,
+          "keywords": [
+            "Flying"
+          ],
+          "color": "#cbd5e1"
+        }
+      }
     },
     "typeLinePt": "Criatura — Humano Ladino Artífice",
     "keywordsPt": [],
@@ -11586,7 +12425,10 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "onUpkeep": {
+        "bonusMana": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -11631,8 +12473,14 @@
     "art": "https://cards.scryfall.io/art_crop/front/8/b/8bdceec0-0950-4d52-86fc-d0f04e8487ce.jpg?1783912404",
     "effect": {
       "kind": "damage",
-      "amount": 3,
-      "target": "any"
+      "amount": 5,
+      "target": "any",
+      "extra": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 2
+        }
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -11818,7 +12666,29 @@
     "img": "https://cards.scryfall.io/normal/front/6/9/6942178d-6e44-4801-8692-8a4007b4d060.jpg?1783912306",
     "art": "https://cards.scryfall.io/art_crop/front/6/9/6942178d-6e44-4801-8692-8a4007b4d060.jpg?1783912306",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "token": {
+          "name": "Zumbi",
+          "power": 2,
+          "toughness": 2,
+          "count": 2,
+          "tapped": false,
+          "keywords": [],
+          "color": "#a855f7"
+        }
+      },
+      "onAttack": {
+        "token": {
+          "name": "Zumbi",
+          "power": 2,
+          "toughness": 2,
+          "count": 2,
+          "tapped": false,
+          "keywords": [],
+          "color": "#a855f7"
+        }
+      }
     },
     "typeLinePt": "Criatura — Giant",
     "keywordsPt": [
@@ -11913,7 +12783,20 @@
     "img": "https://cards.scryfall.io/normal/front/9/6/967dbb24-3073-4c33-bfdf-b3eb9e8fe443.jpg?1783912407",
     "art": "https://cards.scryfall.io/art_crop/front/9/6/967dbb24-3073-4c33-bfdf-b3eb9e8fe443.jpg?1783912407",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "token": {
+          "name": "Ficha Aliada",
+          "power": 2,
+          "toughness": 2,
+          "count": 1,
+          "keywords": [
+            "Flying",
+            "Menace"
+          ],
+          "color": "#eab308"
+        }
+      }
     },
     "typeLinePt": "Criatura — Bat Mutante",
     "keywordsPt": [
@@ -12008,7 +12891,10 @@
     "img": "https://cards.scryfall.io/normal/front/9/c/9c19303a-89eb-4d05-bc0a-13a7e283d408.jpg?1783912305",
     "art": "https://cards.scryfall.io/art_crop/front/9/c/9c19303a-89eb-4d05-bc0a-13a7e283d408.jpg?1783912305",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "bounceOpp": 1
+      }
     },
     "typeLinePt": "Criatura — Kraken Horror",
     "keywordsPt": [
@@ -12146,7 +13032,10 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "etb": {
+        "heal": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -12239,9 +13128,10 @@
     "img": "https://cards.scryfall.io/normal/front/2/e/2ecc0fcb-9141-465c-90b1-7652d3c9a4ab.jpg?1783906290",
     "art": "https://cards.scryfall.io/art_crop/front/2/e/2ecc0fcb-9141-465c-90b1-7652d3c9a4ab.jpg?1783906290",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "tapOpp": 1
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -12420,7 +13310,13 @@
     "img": "https://cards.scryfall.io/normal/front/d/d/dda6b4d0-1b60-46b0-b321-b9ffe15afff4.jpg?1783906582",
     "art": "https://cards.scryfall.io/art_crop/front/d/d/dda6b4d0-1b60-46b0-b321-b9ffe15afff4.jpg?1783906582",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onLandfall": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura — Ave",
     "keywordsPt": [],
@@ -12464,7 +13360,10 @@
       "equipCost": 1,
       "power": 1,
       "toughness": -1,
-      "drawOnDeath": 2
+      "drawOnDeath": 2,
+      "onDies": {
+        "draw": 2
+      }
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
@@ -12872,7 +13771,10 @@
     "img": "https://cards.scryfall.io/normal/front/b/7/b7f768ce-e30e-4da6-a2e3-3e67315b1766.jpg?1783906284",
     "art": "https://cards.scryfall.io/art_crop/front/b/7/b7f768ce-e30e-4da6-a2e3-3e67315b1766.jpg?1783906284",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura — Humano Cavaleiro",
     "keywordsPt": [],
@@ -12964,7 +13866,10 @@
     "img": "https://cards.scryfall.io/normal/front/1/2/12df1295-8b08-4c8e-bac9-55b4f514c0be.jpg?1783906599",
     "art": "https://cards.scryfall.io/art_crop/front/1/2/12df1295-8b08-4c8e-bac9-55b4f514c0be.jpg?1783906599",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onLandfall": {
+        "damageOpp": 1
+      }
     },
     "typeLinePt": "Criatura — Plant",
     "keywordsPt": [
@@ -13198,7 +14103,21 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "etb": {
+        "token": {
+          "name": "Humano Soldado",
+          "power": 1,
+          "toughness": 1,
+          "count": 1,
+          "tapped": false,
+          "keywords": [],
+          "color": "#f8e7b9"
+        }
+      },
+      "onOtherDies": {
+        "drain": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -13245,7 +14164,10 @@
       "grantKeywords": [
         "First strike"
       ],
-      "drawOnHit": true
+      "drawOnHit": true,
+      "onCombatDamage": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
@@ -13334,7 +14256,19 @@
     "img": "https://cards.scryfall.io/normal/front/8/8/886ce333-44d7-458e-a3bb-a58d1d7fc69b.jpg?1783906278",
     "art": "https://cards.scryfall.io/art_crop/front/8/8/886ce333-44d7-458e-a3bb-a58d1d7fc69b.jpg?1783906278",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onDies": {
+        "token": {
+          "name": "Squid",
+          "power": 1,
+          "toughness": 1,
+          "count": 2,
+          "tapped": false,
+          "keywords": [],
+          "color": "#38bdf8"
+        },
+        "unblockableSelf": true
+      }
     },
     "typeLinePt": "Criatura — Squid Horror",
     "keywordsPt": [],
@@ -13425,13 +14359,13 @@
     "img": "https://cards.scryfall.io/normal/front/b/e/be938240-214d-4726-ba2a-aaedc5bbe7ba.jpg?1783906256",
     "art": "https://cards.scryfall.io/art_crop/front/b/e/be938240-214d-4726-ba2a-aaedc5bbe7ba.jpg?1783906256",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2,
-      "draw": 1,
-      "grantKeywords": [
-        "Indestructible"
-      ]
+      "kind": "multi",
+      "extra": {
+        "draw": 1,
+        "grantKeywordsSelf": [
+          "Indestructible"
+        ]
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -13614,7 +14548,13 @@
     "img": "https://cards.scryfall.io/normal/front/d/5/d5a53791-d4e9-49e9-9daf-c8b378925afe.jpg?1783906267",
     "art": "https://cards.scryfall.io/art_crop/front/d/5/d5a53791-d4e9-49e9-9daf-c8b378925afe.jpg?1783906267",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onTeamCombatDamage": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Criatura — Humano Guerreiro",
     "keywordsPt": [
@@ -13801,7 +14741,11 @@
     "img": "https://cards.scryfall.io/normal/front/e/8/e85c555a-f034-4c79-92d8-610527d16529.jpg?1783906279",
     "art": "https://cards.scryfall.io/art_crop/front/e/8/e85c555a-f034-4c79-92d8-610527d16529.jpg?1783906279",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "draw": 1,
+        "onlyInstantSorcery": true
+      }
     },
     "typeLinePt": "Criatura — Humano Mago",
     "keywordsPt": [],
@@ -13847,7 +14791,12 @@
     "effect": {
       "kind": "draw",
       "amount": 2,
-      "bonusMana": 2
+      "extra": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 2
+        }
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -13937,9 +14886,10 @@
     "img": "https://cards.scryfall.io/normal/front/3/3/333c8e71-fe90-408c-aabd-c5b7d83d0f03.jpg?1783906272",
     "art": "https://cards.scryfall.io/art_crop/front/3/3/333c8e71-fe90-408c-aabd-c5b7d83d0f03.jpg?1783906272",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "damageOpp": 2
+      }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -14072,7 +15022,13 @@
     "img": "https://cards.scryfall.io/normal/front/8/b/8ba8b02a-8a05-40cd-8b83-51fd0cc0a7a5.jpg?1783906270",
     "art": "https://cards.scryfall.io/art_crop/front/8/b/8ba8b02a-8a05-40cd-8b83-51fd0cc0a7a5.jpg?1783906270",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOtherDies": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Criatura — Humano Pirata",
     "keywordsPt": [],
@@ -14161,9 +15117,15 @@
     "img": "https://cards.scryfall.io/normal/front/e/1/e1d1c0ab-6f75-4144-baab-59b2194742f9.jpg?1783906278",
     "art": "https://cards.scryfall.io/art_crop/front/e/1/e1d1c0ab-6f75-4144-baab-59b2194742f9.jpg?1783906278",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "token",
+      "token": {
+        "name": "Cópia de Rite of Replic",
+        "power": 2,
+        "toughness": 2,
+        "count": 1,
+        "keywords": [],
+        "color": "#38bdf8"
+      }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -14251,6 +15213,9 @@
       "kind": "creature",
       "etb": {
         "ramp": 1,
+        "draw": 1
+      },
+      "onDies": {
         "draw": 1
       }
     },
@@ -14432,7 +15397,24 @@
     "art": "https://cards.scryfall.io/art_crop/front/e/a/ea430b17-2014-4b8e-b53f-43bcfc06f7cd.jpg?1783906605",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "draw": 1,
+      "activated": [
+        {
+          "label": "{6}, {T}: Cria 1× Cópia de The Fire Cryst 2/2",
+          "cost": 6,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "token": {
+            "name": "Cópia de The Fire Cryst",
+            "power": 2,
+            "toughness": 2,
+            "count": 1,
+            "keywords": [],
+            "color": "#38bdf8"
+          }
+        }
+      ]
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
@@ -14574,7 +15556,20 @@
     "art": "https://cards.scryfall.io/art_crop/front/1/9/19bd0885-baaa-40f2-9c59-b1ea53807540.jpg?1783906641",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "draw": 1,
+      "activated": [
+        {
+          "label": "{6}, {T}: Aliados ganham Flying, Lifelink",
+          "cost": 6,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "grantKeywordsTeam": [
+            "Flying",
+            "Lifelink"
+          ]
+        }
+      ]
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
@@ -14664,9 +15659,26 @@
     "img": "https://cards.scryfall.io/normal/front/9/3/93e3dbd9-20f6-47a2-8246-c260b2ead9dc.jpg?1783906292",
     "art": "https://cards.scryfall.io/art_crop/front/9/3/93e3dbd9-20f6-47a2-8246-c260b2ead9dc.jpg?1783906292",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "modes": [
+        {
+          "wipeArtifactsEnchantments": true,
+          "label": "Destrói artefatos/encantamentos"
+        },
+        {
+          "wipeArtifactsEnchantments": true,
+          "label": "Destrói artefatos/encantamentos"
+        },
+        {
+          "wipeAll": true,
+          "label": "Destrói todas as criaturas"
+        },
+        {
+          "wipeAll": true,
+          "label": "Destrói todas as criaturas"
+        }
+      ],
+      "chooseCount": 2
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -14761,9 +15773,26 @@
     "img": "https://cards.scryfall.io/normal/front/4/d/4d8b6418-da30-4c68-b87c-3936eb77620c.jpg?1783906289",
     "art": "https://cards.scryfall.io/art_crop/front/4/d/4d8b6418-da30-4c68-b87c-3936eb77620c.jpg?1783906289",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "modes": [
+        {
+          "wipeArtifactsEnchantments": true,
+          "label": "Destrói artefatos/encantamentos"
+        },
+        {
+          "wipeAll": true,
+          "label": "Destrói todas as criaturas"
+        },
+        {
+          "wipeArtifactsEnchantments": true,
+          "label": "Destrói artefatos/encantamentos"
+        },
+        {
+          "heal": 3,
+          "label": "Ganha +3 PV"
+        }
+      ],
+      "chooseCount": "any"
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -14857,8 +15886,37 @@
     "img": "https://cards.scryfall.io/normal/front/a/7/a71d0330-ae9b-48c4-802b-b2383958e0d4.jpg?1783906277",
     "art": "https://cards.scryfall.io/art_crop/front/a/7/a71d0330-ae9b-48c4-802b-b2383958e0d4.jpg?1783906277",
     "effect": {
-      "kind": "draw",
-      "amount": 2
+      "kind": "multi",
+      "modes": [
+        {
+          "bounceOpp": true,
+          "label": "Devolve criatura à mão"
+        },
+        {
+          "bounceOpp": true,
+          "label": "Devolve criatura à mão"
+        },
+        {
+          "bounceOpp": true,
+          "label": "Devolve criatura à mão"
+        },
+        {
+          "token": {
+            "name": "Cópia de Sublime Epipha",
+            "power": 2,
+            "toughness": 2,
+            "count": 1,
+            "keywords": [],
+            "color": "#38bdf8"
+          },
+          "label": "Cria 1× Cópia de Sublime Epipha 2/2"
+        },
+        {
+          "draw": 1,
+          "label": "Compra 1 carta(s)"
+        }
+      ],
+      "chooseCount": "any"
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -14996,9 +16054,8 @@
     "img": "https://cards.scryfall.io/normal/front/5/b/5bb0f6ec-6448-40bd-a819-b828b85b2118.jpg?1783906281",
     "art": "https://cards.scryfall.io/art_crop/front/5/b/5bb0f6ec-6448-40bd-a819-b828b85b2118.jpg?1783906281",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "wipe",
+      "oneSided": false
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -15089,7 +16146,12 @@
       "kind": "creature",
       "etb": {
         "damageOpp": 4,
-        "destroyWeakest": true
+        "destroyWeakest": true,
+        "draw": 2,
+        "destroyOpp": true
+      },
+      "onUpkeep": {
+        "destroyOpp": true
       }
     },
     "typeLinePt": "Criatura Encantamento — Saga Dragão",
@@ -15361,7 +16423,10 @@
     "img": "https://cards.scryfall.io/normal/front/8/1/8116dc0c-e994-4cfd-8049-e2c82f7c2659.jpg?1783914187",
     "art": "https://cards.scryfall.io/art_crop/front/8/1/8116dc0c-e994-4cfd-8049-e2c82f7c2659.jpg?1783914187",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOtherCreatureEtb": {
+        "heal": 1
+      }
     },
     "typeLinePt": "Criatura — Humano Clérigo",
     "keywordsPt": [],
@@ -15680,7 +16745,13 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "staticBuff": {
+        "excludeSelf": false,
+        "teamPower": 1,
+        "teamToughness": 1,
+        "teamKeywords": []
+      }
     },
     "typeLinePt": "Encantamento Lendário",
     "keywordsPt": [],
@@ -15771,7 +16842,14 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "draw": 1
+        "damageOpp": 1,
+        "amass": 1,
+        "amassName": "Exército Orc"
+      },
+      "onUpkeep": {
+        "damageOpp": 1,
+        "amass": 1,
+        "amassName": "Exército Orc"
       }
     },
     "typeLinePt": "Criatura — Orc Archer",
@@ -15952,7 +17030,20 @@
       "kind": "equipment",
       "equipCost": 2,
       "power": 2,
-      "toughness": 2
+      "toughness": 2,
+      "onAttack": {
+        "token": {
+          "name": "Espírito",
+          "power": 1,
+          "toughness": 1,
+          "count": 2,
+          "tapped": true,
+          "keywords": [
+            "Flying"
+          ],
+          "color": "#f8e7b9"
+        }
+      }
     },
     "typeLinePt": "Artefato Lendário — Equipamento",
     "keywordsPt": [],
@@ -16040,7 +17131,11 @@
       "kind": "equipment",
       "equipCost": 2,
       "power": 2,
-      "toughness": 2
+      "toughness": 2,
+      "onAttack": {
+        "draw": 1,
+        "lifeLoss": 1
+      }
     },
     "typeLinePt": "Artefato Lendário — Equipamento",
     "keywordsPt": [],
@@ -16130,7 +17225,11 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "onCastSpell": {
+        "damageOpp": 2,
+        "onlyInstantSorcery": true
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -16220,7 +17319,11 @@
     "img": "https://cards.scryfall.io/normal/front/d/1/d1ade999-a59c-4594-a787-b68fbf90bbb2.jpg?1783915932",
     "art": "https://cards.scryfall.io/art_crop/front/d/1/d1ade999-a59c-4594-a787-b68fbf90bbb2.jpg?1783915932",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "damageOpp": 2,
+        "onlyInstantSorcery": true
+      }
     },
     "typeLinePt": "Criatura — Goblin Xamã",
     "keywordsPt": [],
@@ -16502,7 +17605,13 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "staticBuff": {
+        "excludeSelf": false,
+        "teamPower": 1,
+        "teamToughness": 0,
+        "teamKeywords": []
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -16546,9 +17655,24 @@
     "img": "https://cards.scryfall.io/normal/front/8/e/8eb6c23b-e52e-4533-9625-884eb0a4d866.jpg?1783916315",
     "art": "https://cards.scryfall.io/art_crop/front/8/e/8eb6c23b-e52e-4533-9625-884eb0a4d866.jpg?1783916315",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "token",
+      "token": {
+        "name": "Orc Army",
+        "power": 0,
+        "toughness": 0,
+        "count": 1,
+        "tapped": false,
+        "keywords": [],
+        "color": "#a855f7"
+      },
+      "amass": 1,
+      "amassName": "Exército Orc",
+      "extra": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -16642,7 +17766,13 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "onAttack": {
+        "tempBuffSelf": [
+          1,
+          0
+        ]
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -16688,7 +17818,13 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "onAttack": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
@@ -16732,7 +17868,14 @@
     "img": "https://cards.scryfall.io/normal/front/9/9/995938ee-3ba7-42c9-9e0f-76b4a105f55e.jpg?1783915909",
     "art": "https://cards.scryfall.io/art_crop/front/9/9/995938ee-3ba7-42c9-9e0f-76b4a105f55e.jpg?1783915909",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onLandfall": {
+        "token": {
+          "tokenKind": "food",
+          "count": 1
+        },
+        "heal": 3
+      }
     },
     "typeLinePt": "Criatura — Elfo Batedor",
     "keywordsPt": [],
@@ -16776,9 +17919,10 @@
     "img": "https://cards.scryfall.io/normal/front/d/c/dc988247-1072-4e47-a656-8c5b1391dfca.jpg?1783915939",
     "art": "https://cards.scryfall.io/art_crop/front/d/c/dc988247-1072-4e47-a656-8c5b1391dfca.jpg?1783915939",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "weakenOpp": 2
+      }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -16822,9 +17966,17 @@
     "img": "https://cards.scryfall.io/normal/front/d/5/d5da52b2-cc09-49ac-8091-737f23a77165.jpg?1783915958",
     "art": "https://cards.scryfall.io/art_crop/front/d/5/d5da52b2-cc09-49ac-8091-737f23a77165.jpg?1783915958",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "buffSelf": [
+          1,
+          1
+        ],
+        "grantKeywordsTeam": [
+          "Vigilance",
+          "Indestructible"
+        ]
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -16961,7 +18113,10 @@
     "img": "https://cards.scryfall.io/normal/front/1/5/15f035df-784a-4dc8-b7f5-77139a4e6e99.jpg?1783916303",
     "art": "https://cards.scryfall.io/art_crop/front/1/5/15f035df-784a-4dc8-b7f5-77139a4e6e99.jpg?1783916303",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onTokenCreated": {
+        "damageOpp": 1
+      }
     },
     "typeLinePt": "Criatura — Bat",
     "keywordsPt": [
@@ -17054,7 +18209,20 @@
       "kind": "etbArtifact",
       "draw": 2,
       "heal": 3,
-      "shieldTurn": true
+      "shieldTurn": true,
+      "onUpkeep": {
+        "lifeLoss": 1
+      },
+      "activated": [
+        {
+          "label": "{T}: Compra 1 carta(s)",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [
@@ -17100,9 +18268,11 @@
     "img": "https://cards.scryfall.io/normal/front/5/0/50a2bca4-8bac-4b8d-970e-1f438c9ee6bb.jpg?1783915963",
     "art": "https://cards.scryfall.io/art_crop/front/5/0/50a2bca4-8bac-4b8d-970e-1f438c9ee6bb.jpg?1783915963",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "wipe",
+      "oneSided": false,
+      "extra": {
+        "heal": 1
+      }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -17191,8 +18361,22 @@
     "img": "https://cards.scryfall.io/normal/front/9/b/9ba59aaf-d2f8-4f26-a58b-5245d686714d.jpg?1783915948",
     "art": "https://cards.scryfall.io/art_crop/front/9/b/9ba59aaf-d2f8-4f26-a58b-5245d686714d.jpg?1783915948",
     "effect": {
-      "kind": "draw",
-      "amount": 2
+      "kind": "multi",
+      "modes": [
+        {
+          "bounceOpp": true,
+          "label": "Devolve criatura à mão"
+        },
+        {
+          "bounceOpp": true,
+          "label": "Devolve criatura à mão"
+        },
+        {
+          "draw": 1,
+          "label": "Compra 1 carta(s)"
+        }
+      ],
+      "chooseCount": 1
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -17330,7 +18514,13 @@
     "img": "https://cards.scryfall.io/normal/front/8/9/89b46f36-6115-4d86-82a3-9397a123091c.jpg?1783915930",
     "art": "https://cards.scryfall.io/art_crop/front/8/9/89b46f36-6115-4d86-82a3-9397a123091c.jpg?1783915930",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura — Dragão",
     "keywordsPt": [
@@ -17430,7 +18620,13 @@
     "img": "https://cards.scryfall.io/normal/front/c/6/c67e509e-a219-4f7f-b7eb-8c446cc0620a.jpg?1783916028",
     "art": "https://cards.scryfall.io/art_crop/front/c/6/c67e509e-a219-4f7f-b7eb-8c446cc0620a.jpg?1783916028",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCombatDamage": {
+        "token": {
+          "tokenKind": "treasure",
+          "count": 1
+        }
+      }
     },
     "typeLinePt": "Criatura — Dragão",
     "keywordsPt": [
@@ -17525,7 +18721,14 @@
     "art": "https://cards.scryfall.io/art_crop/front/0/6/064efadf-fdba-41fb-bf2f-ef42b274e934.jpg?1783915849",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "draw": 1,
+      "etb": {
+        "draw": 1,
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
@@ -17661,7 +18864,17 @@
       "kind": "creature",
       "etb": {
         "heal": 2
-      }
+      },
+      "activated": [
+        {
+          "label": "{T}: Ganha +1 PV",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "heal": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura — Humano Clérigo",
     "keywordsPt": [],
@@ -17756,7 +18969,20 @@
     "img": "https://cards.scryfall.io/normal/front/8/0/80e1d85a-18e5-4c6a-85fd-a009bd8fda38.jpg?1783939173",
     "art": "https://cards.scryfall.io/art_crop/front/8/0/80e1d85a-18e5-4c6a-85fd-a009bd8fda38.jpg?1783939173",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onUpkeep": {
+        "token": {
+          "name": "Mina Goblin",
+          "power": 1,
+          "toughness": 1,
+          "keywords": [
+            "Haste"
+          ],
+          "count": 1,
+          "color": "#ef4444"
+        },
+        "damageOpp": 1
+      }
     },
     "typeLinePt": "Criatura — Goblin Guerreiro",
     "keywordsPt": [],
@@ -17991,6 +19217,23 @@
           "keywords": [
             "Haste"
           ]
+        },
+        "tempBuffSelf": [
+          1,
+          0
+        ]
+      },
+      "onUpkeep": {
+        "token": {
+          "name": "Goblin",
+          "power": 1,
+          "toughness": 1,
+          "count": 1,
+          "tapped": false,
+          "keywords": [
+            "Haste"
+          ],
+          "color": "#ef4444"
         }
       }
     },
@@ -18302,6 +19545,9 @@
     "effect": {
       "kind": "creature",
       "etb": {
+        "draw": 1
+      },
+      "onOtherCreatureEtb": {
         "draw": 1
       }
     },
@@ -18649,7 +19895,10 @@
     "img": "https://cards.scryfall.io/normal/front/6/3/6352ded6-14f5-47d6-b1cb-518f270e44e7.jpg?1783939155",
     "art": "https://cards.scryfall.io/art_crop/front/6/3/6352ded6-14f5-47d6-b1cb-518f270e44e7.jpg?1783939155",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onDies": {
+        "damageOpp": 6
+      }
     },
     "typeLinePt": "Criatura Artefato — Constructo",
     "keywordsPt": [],
@@ -18695,7 +19944,20 @@
     "img": "https://cards.scryfall.io/normal/front/b/0/b0c76430-c5c9-46a4-9a3b-9bbf259e4b38.jpg?1783939144",
     "art": "https://cards.scryfall.io/art_crop/front/b/0/b0c76430-c5c9-46a4-9a3b-9bbf259e4b38.jpg?1783939144",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{1}: +1/+0 (turno)",
+          "cost": 1,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "tempBuffSelf": [
+            1,
+            0
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura — Dragão",
     "keywordsPt": [
@@ -18797,7 +20059,19 @@
           1,
           1
         ]
-      }
+      },
+      "activated": [
+        {
+          "label": "{5}: Ganha Indestructible",
+          "cost": 5,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "grantKeywordsSelf": [
+            "Indestructible"
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura Artefato — Phyrexiano Avatar",
     "keywordsPt": [
@@ -18848,7 +20122,17 @@
       "kind": "creature",
       "etb": {
         "damageOpp": 3
-      }
+      },
+      "activated": [
+        {
+          "label": "{5}: 3 dano no oponente",
+          "cost": 5,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "damageOpp": 3
+        }
+      ]
     },
     "typeLinePt": "Criatura — Avatar",
     "keywordsPt": [
@@ -18903,7 +20187,20 @@
           2
         ],
         "heal": 3
-      }
+      },
+      "activated": [
+        {
+          "label": "{6}: Aliados ganham First strike, Lifelink",
+          "cost": 6,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "grantKeywordsTeam": [
+            "First strike",
+            "Lifelink"
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura — Avatar",
     "keywordsPt": [
@@ -19411,7 +20708,10 @@
     "art": "https://cards.scryfall.io/art_crop/front/d/0/d0e53c71-6a58-4ea1-a550-f3cbd749eafd.jpg?1783906375",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "draw": 1,
+      "onAttack": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Artefato — Veículo",
     "keywordsPt": [
@@ -19466,7 +20766,23 @@
           "Flying"
         ]
       },
-      "draw": 1
+      "draw": 1,
+      "onUpkeep": {
+        "token": {
+          "name": "Tóptero",
+          "power": 1,
+          "toughness": 1,
+          "count": 1,
+          "tapped": false,
+          "keywords": [
+            "Flying"
+          ],
+          "color": "#cbd5e1"
+        }
+      },
+      "onCombatDamage": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -19601,9 +20917,20 @@
     "img": "https://cards.scryfall.io/normal/front/4/1/4148d7e8-6371-468c-858b-35254995409a.jpg?1783905337",
     "art": "https://cards.scryfall.io/art_crop/front/4/1/4148d7e8-6371-468c-858b-35254995409a.jpg?1783905337",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "modes": [
+        {
+          "draw": 1,
+          "label": "Compra 1 carta(s)"
+        },
+        {
+          "grantKeywordsSelf": [
+            "First strike"
+          ],
+          "label": "Ganha First strike"
+        }
+      ],
+      "chooseCount": 1
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -19738,9 +21065,23 @@
     "img": "https://cards.scryfall.io/normal/front/3/7/37a31d84-e87b-406e-9249-fae1b5e23e72.jpg?1783905350",
     "art": "https://cards.scryfall.io/art_crop/front/3/7/37a31d84-e87b-406e-9249-fae1b5e23e72.jpg?1783905350",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "modes": [
+        {
+          "grantKeywordsSelf": [
+            "Hexproof"
+          ],
+          "label": "Ganha Hexproof"
+        },
+        {
+          "grantKeywordsSelf": [
+            "Flying",
+            "Vigilance"
+          ],
+          "label": "Ganha Flying, Vigilance"
+        }
+      ],
+      "chooseCount": 1
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -20012,8 +21353,24 @@
     "img": "https://cards.scryfall.io/normal/front/8/3/836b4246-f1f2-4495-8664-650dda70ed4f.jpg?1783905361",
     "art": "https://cards.scryfall.io/art_crop/front/8/3/836b4246-f1f2-4495-8664-650dda70ed4f.jpg?1783905361",
     "effect": {
-      "kind": "destroy",
-      "target": "creature"
+      "kind": "multi",
+      "modes": [
+        {
+          "buffSelf": [
+            1,
+            1
+          ],
+          "grantKeywordsSelf": [
+            "Hexproof"
+          ],
+          "label": "+1/+1 marcador · Ganha Hexproof"
+        },
+        {
+          "destroyOpp": true,
+          "label": "Destrói criatura inimiga"
+        }
+      ],
+      "chooseCount": 1
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -20296,7 +21653,10 @@
     "effect": {
       "kind": "manaArtifact",
       "amount": 1,
-      "color": "ANY"
+      "color": "ANY",
+      "onUpkeep": {
+        "reanimate": true
+      }
     },
     "typeLinePt": "Artefato Lendário — Joia do Infinito",
     "keywordsPt": [
@@ -20387,9 +21747,18 @@
     "img": "https://cards.scryfall.io/normal/front/9/a/9a2f6d84-3d83-4f48-9906-11f681171930.jpg?1783905357",
     "art": "https://cards.scryfall.io/art_crop/front/9/a/9a2f6d84-3d83-4f48-9906-11f681171930.jpg?1783905357",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "modes": [
+        {
+          "bounceOpp": true,
+          "label": "Devolve criatura à mão"
+        },
+        {
+          "draw": 1,
+          "label": "Compra 1 carta(s)"
+        }
+      ],
+      "chooseCount": 2
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -20618,7 +21987,10 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "etb": {
+        "destroyOpp": true
+      }
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
@@ -20664,7 +22036,10 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "etb": {
+        "exileOpp": true
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -20751,7 +22126,10 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "onCombatDamage": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
@@ -20797,7 +22175,21 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "etb": {
+        "token": {
+          "name": "Aranha",
+          "power": 2,
+          "toughness": 1,
+          "count": 1,
+          "tapped": false,
+          "keywords": [
+            "Reach"
+          ],
+          "color": "#22c55e"
+        },
+        "heal": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -20890,7 +22282,10 @@
       "kind": "enchantment",
       "teamPower": 2,
       "teamToughness": 0,
-      "etbDamageOpp": 3
+      "etbDamageOpp": 3,
+      "onUpkeep": {
+        "bonusMana": 3
+      }
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
@@ -20980,9 +22375,8 @@
     "img": "https://cards.scryfall.io/normal/front/d/7/d78e36fd-5817-4c4a-8880-dabe6dd4ba81.jpg?1783905338",
     "art": "https://cards.scryfall.io/art_crop/front/d/7/d78e36fd-5817-4c4a-8880-dabe6dd4ba81.jpg?1783905338",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "wipe",
+      "oneSided": false
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -21029,7 +22423,17 @@
       "kind": "enchantment",
       "teamPower": 1,
       "teamToughness": 1,
-      "draw": 1
+      "draw": 1,
+      "onCombatDamage": {
+        "token": {
+          "name": "Cópia de Impostor Syndr",
+          "power": 2,
+          "toughness": 2,
+          "count": 1,
+          "keywords": [],
+          "color": "#38bdf8"
+        }
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -21302,9 +22706,10 @@
     "img": "https://cards.scryfall.io/normal/front/a/e/ae79f72a-0f44-4a79-a640-582282706a1b.jpg?1783920788",
     "art": "https://cards.scryfall.io/art_crop/front/a/e/ae79f72a-0f44-4a79-a640-582282706a1b.jpg?1783920788",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "weakenOpp": 1
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -21348,9 +22753,12 @@
     "img": "https://cards.scryfall.io/normal/front/8/4/84d1bcef-907c-4c3a-8b52-6e633fa19667.jpg?1783920949",
     "art": "https://cards.scryfall.io/art_crop/front/8/4/84d1bcef-907c-4c3a-8b52-6e633fa19667.jpg?1783920949",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "grantKeywordsTeam": [
+          "Indestructible"
+        ]
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -21440,7 +22848,15 @@
     "img": "https://cards.scryfall.io/normal/front/b/a/ba272fed-6e1f-47a6-96f5-2ccefbccfa01.jpg?1783920804",
     "art": "https://cards.scryfall.io/art_crop/front/b/a/ba272fed-6e1f-47a6-96f5-2ccefbccfa01.jpg?1783920804",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "staticBuff": {
+        "commanderOnly": true,
+        "teamPower": 2,
+        "teamToughness": 2,
+        "teamKeywords": [
+          "Indestructible"
+        ]
+      }
     },
     "typeLinePt": "Criatura — Humano Soldado",
     "keywordsPt": [],
@@ -21484,8 +22900,25 @@
     "img": "https://cards.scryfall.io/normal/front/7/5/75958e64-6d12-4c80-b321-9bc0cceb17fd.jpg?1783920803",
     "art": "https://cards.scryfall.io/art_crop/front/7/5/75958e64-6d12-4c80-b321-9bc0cceb17fd.jpg?1783920803",
     "effect": {
-      "kind": "destroy",
-      "target": "creature"
+      "kind": "multi",
+      "chooseCount": "any",
+      "modes": [
+        {
+          "label": "Destruir criatura inimiga poderosa",
+          "destroyOpp": true
+        },
+        {
+          "label": "Destruir artefato/encantamento",
+          "wipeArtifactsEnchantments": true
+        },
+        {
+          "label": "Colocar marcador +1/+1 em cada criatura aliada",
+          "buffTeam": [
+            1,
+            1
+          ]
+        }
+      ]
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -21673,7 +23106,26 @@
       "kind": "creature",
       "etb": {
         "draw": 1
-      }
+      },
+      "activated": [
+        {
+          "label": "{2}: Esquadrão — Cria cópia ficha 1/2",
+          "cost": 2,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "token": {
+            "name": "Sicarian Infiltrat",
+            "power": 1,
+            "toughness": 2,
+            "count": 1,
+            "keywords": [
+              "Flash"
+            ],
+            "color": "#38bdf8"
+          }
+        }
+      ]
     },
     "typeLinePt": "Criatura Artefato — Humano Soldado",
     "keywordsPt": [
@@ -21765,7 +23217,20 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "onCastSpell": {
+        "token": {
+          "name": "Necron Guerreiro",
+          "power": 2,
+          "toughness": 2,
+          "count": 1,
+          "tapped": false,
+          "keywords": [],
+          "color": "#a855f7"
+        },
+        "lifeLoss": 1,
+        "onlyArtifact": true
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -21809,9 +23274,10 @@
     "img": "https://cards.scryfall.io/normal/front/6/a/6a73b481-8e62-4742-bbd0-33b8048602d7.jpg?1783920787",
     "art": "https://cards.scryfall.io/art_crop/front/6/a/6a73b481-8e62-4742-bbd0-33b8048602d7.jpg?1783920787",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "reanimate": true
+      }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -21855,9 +23321,16 @@
     "img": "https://cards.scryfall.io/normal/front/7/6/7643bb9a-49b3-4163-9b24-0fefffc69b56.jpg?1783920801",
     "art": "https://cards.scryfall.io/art_crop/front/7/6/7643bb9a-49b3-4163-9b24-0fefffc69b56.jpg?1783920801",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "token",
+      "token": {
+        "name": "Soldado",
+        "power": 1,
+        "toughness": 1,
+        "count": 2,
+        "tapped": false,
+        "keywords": [],
+        "color": "#f8e7b9"
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
@@ -21901,7 +23374,14 @@
     "img": "https://cards.scryfall.io/normal/front/4/c/4cdc3172-6df0-48a8-85d6-c4b727202f83.jpg?1783920939",
     "art": "https://cards.scryfall.io/art_crop/front/4/c/4cdc3172-6df0-48a8-85d6-c4b727202f83.jpg?1783920939",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "weakenOpp": 1,
+        "tempBuffSelf": [
+          0,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura — Tyranid Humano",
     "keywordsPt": [],
@@ -21945,9 +23425,10 @@
     "img": "https://cards.scryfall.io/normal/front/b/9/b931c7cb-ef83-440c-9195-ace311f4a601.jpg?1783920785",
     "art": "https://cards.scryfall.io/art_crop/front/b/9/b931c7cb-ef83-440c-9195-ace311f4a601.jpg?1783920785",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "weakenOpp": 1
+      }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -21992,8 +23473,11 @@
     "art": "https://cards.scryfall.io/art_crop/front/0/0/009f7603-a6a3-461b-bc73-810db1ab2898.jpg?1783920792",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onTeamCombatDamage": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
@@ -22037,7 +23521,28 @@
     "img": "https://cards.scryfall.io/normal/front/8/e/8e1915c3-6dda-49fd-be5e-9d4713f00cfd.jpg?1783920940",
     "art": "https://cards.scryfall.io/art_crop/front/8/e/8e1915c3-6dda-49fd-be5e-9d4713f00cfd.jpg?1783920940",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "staticBuff": {
+        "excludeSelf": true,
+        "teamPower": 1,
+        "teamToughness": 1
+      },
+      "activated": [
+        {
+          "label": "{2}: Esquadrão — Cria cópia ficha 2/2",
+          "cost": 2,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "token": {
+            "name": "Guarda de Honra",
+            "power": 2,
+            "toughness": 2,
+            "count": 1,
+            "color": "#38bdf8"
+          }
+        }
+      ]
     },
     "typeLinePt": "Criatura — Astartes Guerreiro",
     "keywordsPt": [],
@@ -22083,7 +23588,29 @@
     "img": "https://cards.scryfall.io/normal/front/3/3/3331d7dd-95c8-4813-a1eb-3966a2c08502.jpg?1783920932",
     "art": "https://cards.scryfall.io/art_crop/front/3/3/3331d7dd-95c8-4813-a1eb-3966a2c08502.jpg?1783920932",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCombatDamage": {
+        "draw": 1
+      },
+      "activated": [
+        {
+          "label": "{2}: Esquadrão — Cria cópia ficha 3/2",
+          "cost": 2,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "token": {
+            "name": "Vanguard Suppresso",
+            "power": 3,
+            "toughness": 2,
+            "count": 1,
+            "keywords": [
+              "Flying"
+            ],
+            "color": "#38bdf8"
+          }
+        }
+      ]
     },
     "typeLinePt": "Criatura — Astartes Guerreiro",
     "keywordsPt": [
@@ -22225,9 +23752,8 @@
     "img": "https://cards.scryfall.io/normal/front/7/b/7b28bdec-927a-4737-9b55-d5565c5c69f2.jpg?1783920801",
     "art": "https://cards.scryfall.io/art_crop/front/7/b/7b28bdec-927a-4737-9b55-d5565c5c69f2.jpg?1783920801",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "wipe",
+      "oneSided": false
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -22271,7 +23797,17 @@
     "img": "https://cards.scryfall.io/normal/front/a/0/a0df01d1-6131-4ef7-abea-ba084f3b0954.jpg?1783920938",
     "art": "https://cards.scryfall.io/art_crop/front/a/0/a0df01d1-6131-4ef7-abea-ba084f3b0954.jpg?1783920938",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOtherDies": {
+        "token": {
+          "name": "Cópia de Genestealer Pa",
+          "power": 4,
+          "toughness": 4,
+          "count": 1,
+          "keywords": [],
+          "color": "#38bdf8"
+        }
+      }
     },
     "typeLinePt": "Criatura — Tyranid",
     "keywordsPt": [],
@@ -22502,9 +24038,16 @@
     "img": "https://cards.scryfall.io/normal/front/a/a/aa5f9580-4ee8-49bc-9524-44072d6b3a8b.jpg?1783920801",
     "art": "https://cards.scryfall.io/art_crop/front/a/a/aa5f9580-4ee8-49bc-9524-44072d6b3a8b.jpg?1783920801",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "token",
+      "token": {
+        "name": "Soldado",
+        "power": 1,
+        "toughness": 1,
+        "count": 2,
+        "tapped": false,
+        "keywords": [],
+        "color": "#f8e7b9"
+      }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
@@ -22610,18 +24153,14 @@
   }
 ];
 
-  const CARDS_BY_ID = {};
-  const CARDS_BY_NAME = {};
-  CARDS.forEach(function (c) {
-    CARDS_BY_ID[c.id] = c;
-    CARDS_BY_NAME[c.name.toLowerCase()] = c;
+  MtgGame.CARDS_BY_ID = {};
+  MtgGame.CARDS_BY_NAME = {};
+  MtgGame.CARDS.forEach(function (c) {
+    MtgGame.CARDS_BY_ID[c.id] = c;
+    MtgGame.CARDS_BY_NAME[c.name.toLowerCase()] = c;
   });
 
-  MtgGame.MANA_COLORS = MANA_COLORS;
-  MtgGame.COLLABS = COLLABS;
-  MtgGame.KEYWORDS_PT = KEYWORDS_PT;
-  MtgGame.CARDS = CARDS;
-  MtgGame.CARDS_BY_ID = CARDS_BY_ID;
-  MtgGame.CARDS_BY_NAME = CARDS_BY_NAME;
   MtgGame.CUSTOM_ART = {};
+
+  MtgGame.BASIC_LAND_IDS = ["plains","island","swamp","mountain","forest","wastes"];
 })(window);

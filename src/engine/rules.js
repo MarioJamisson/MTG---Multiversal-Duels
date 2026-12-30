@@ -66,6 +66,7 @@
       mode: mode,
       interactiveHuman: !!opts.interactiveHuman,
       pendingLandChoice: null,
+      pendingModalChoice: null,
       turn: 1,
       nextUid: 1,
       firstPlayer: opts.forceFirstPlayer !== undefined ? opts.forceFirstPlayer : (Math.random() < 0.5 ? 0 : 1),
@@ -169,6 +170,7 @@
       perm.tapped = false;
       perm.summoningSick = false;
       perm.pwUsedThisTurn = false;
+      perm.activatedUsed = {};
       perm.unblockableTurn = false;
     });
 
@@ -179,6 +181,15 @@
     if (!isFirstTurnOfGame || state.mode === 'commander') {
       drawCards(state, playerIdx, 1, false);
     }
+
+    // Upkeep / Beginning of Main Phase triggers on permanents!
+    p.battlefield.slice().forEach(function (perm) {
+      const pd = getCardDef(perm);
+      if (pd && pd.effect && pd.effect.onUpkeep) {
+        MtgGame.CardEffects.resolveTriggerBlock(state, playerIdx, perm, pd.effect.onUpkeep, pd.name);
+      }
+    });
+
     checkWinCondition(state);
   }
 
@@ -387,14 +398,8 @@
     MtgGame.CardEffects.log(state, p.name + ' baixou terreno: ' + def.name + '.', 'mana');
     MtgGame.CardEffects.emit(state, 'landPlayed', { owner: playerIdx, uid: cardInst.uid, cardId: def.id });
 
-    // Landfall synergy (Tifa Lockhart)
-    p.battlefield.forEach(function (perm) {
-      const pd = getCardDef(perm);
-      if (pd && pd.name.indexOf('Tifa Lockhart') !== -1) {
-        perm.tempPower += 2;
-        MtgGame.CardEffects.log(state, 'Landfall: Tifa Lockhart ganhou +2/+0 neste turno!', 'spell');
-      }
-    });
+    // Landfall triggers on all permanents!
+    MtgGame.CardEffects.triggerLandfall(state, playerIdx);
     return true;
   }
 
@@ -418,6 +423,7 @@
       equippedToUid: null,
       loyalty: def && def.type === 'Planeswalker' ? (def.loyalty || 4) : 0,
       pwUsedThisTurn: false,
+      activatedUsed: {},
       isCommander: !!cardInst.isCommander,
       isToken: false,
       tokenData: null,
@@ -425,11 +431,12 @@
     };
     p.battlefield.push(perm);
 
-    // ETB effects
+    // ETB effects (supports ALL permanent types + multi-ability blocks!)
     const ef = def && def.effect ? def.effect : {};
-    if (ef.kind === 'creature' && ef.etb) {
+    if (ef.etb) {
       MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, perm, ef.etb, def.name);
-    } else if (ef.kind === 'etbArtifact') {
+    }
+    if (ef.kind === 'etbArtifact') {
       if (ef.draw) drawCards(state, ownerIdx, ef.draw);
       if (ef.heal) MtgGame.CardEffects.healPlayer(state, ownerIdx, ef.heal, def.name);
       if (ef.damageOpp) MtgGame.CardEffects.dealDamageToPlayer(state, 1 - ownerIdx, ef.damageOpp, def.name);
@@ -443,6 +450,19 @@
         const t = MtgGame.CardEffects.pickStrongestEnemyCreature(state, 1 - ownerIdx, false);
         if (t) destroyPermanent(state, 1 - ownerIdx, t.uid, false);
       }
+    }
+
+    // Trigger "whenever another creature you control enters" (e.g. Samwise Gamgee, Garruk's Packleader, Ayula)
+    if (def && def.type === 'Creature' && !state._inEtbTrigger) {
+      state._inEtbTrigger = true;
+      p.battlefield.slice().forEach(function (other) {
+        if (other.uid === perm.uid) return;
+        const od = getCardDef(other);
+        if (od && od.effect && od.effect.onOtherCreatureEtb) {
+          MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, other, od.effect.onOtherCreatureEtb, od.name);
+        }
+      });
+      state._inEtbTrigger = false;
     }
 
     return perm;
@@ -483,8 +503,25 @@
       MtgGame.CardEffects.log(state, p.name + ' conjurou ' + def.name + ' (' + (def.manaCost || def.cmc) + ').', 'play');
     }
 
+    // Trigger "whenever you cast a spell / instant / sorcery / artifact" on existing permanents!
+    if (!state._inCastTrigger) {
+      state._inCastTrigger = true;
+      p.battlefield.slice().forEach(function (other) {
+        const od = getCardDef(other);
+        const trig = od && od.effect && od.effect.onCastSpell;
+        if (!trig) return;
+        const isInstSorc = def.type === 'Instant' || def.type === 'Sorcery';
+        const isArt = def.type === 'Artifact' || def.type === 'Equipment';
+        if (trig.onlyInstantSorcery && !isInstSorc) return;
+        if (trig.onlyArtifact && !isArt) return;
+        if (trig.onlyNoncreature && def.type === 'Creature') return;
+        MtgGame.CardEffects.resolveTriggerBlock(state, playerIdx, other, trig, od.name);
+      });
+      state._inCastTrigger = false;
+    }
+
     if (def.type === 'Instant' || def.type === 'Sorcery') {
-      MtgGame.CardEffects.resolveSpellEffect(state, playerIdx, def, opts.target || null);
+      MtgGame.CardEffects.resolveSpellEffect(state, playerIdx, def, opts.target || null, opts.modeIndices || null);
       p.graveyard.push(cardInst);
     } else {
       const perm = putPermanentOnBattlefield(state, playerIdx, cardInst);
@@ -539,6 +576,16 @@
         return true;
       }
     }
+    // Static anthem/lord keyword grants (e.g. Bastion Protector grants Commander Indestructible!)
+    for (let j = 0; j < p.battlefield.length; j++) {
+      const other = p.battlefield[j];
+      const od = getCardDef(other);
+      const sb = od && od.effect && od.effect.staticBuff;
+      if (!sb || !sb.teamKeywords || sb.teamKeywords.indexOf(kw) === -1) continue;
+      if (sb.excludeSelf && other.uid === perm.uid) continue;
+      if (sb.commanderOnly && !perm.isCommander) continue;
+      return true;
+    }
     return false;
   }
 
@@ -554,6 +601,14 @@
       if (eqDef && eqDef.effect && eqDef.effect.grantKeywords) {
         eqDef.effect.grantKeywords.forEach(function (k) { set[k] = true; });
       }
+    });
+    p.battlefield.forEach(function (other) {
+      const od = getCardDef(other);
+      const sb = od && od.effect && od.effect.staticBuff;
+      if (!sb || !sb.teamKeywords) return;
+      if (sb.excludeSelf && other.uid === perm.uid) return;
+      if (sb.commanderOnly && !perm.isCommander) return;
+      sb.teamKeywords.forEach(function (k) { set[k] = true; });
     });
     return Object.keys(set);
   }
@@ -583,12 +638,20 @@
       }
     });
 
-    // Global team enchantments
+    // Global team enchantments & creature lords/staticBuff
     p.battlefield.forEach(function (other) {
       const od = getCardDef(other);
-      if (od && od.effect && od.effect.kind === 'enchantment') {
+      if (!od || !od.effect) return;
+      if (od.effect.kind === 'enchantment') {
         pow += od.effect.teamPower || 0;
         tou += od.effect.teamToughness || 0;
+      }
+      if (od.effect.staticBuff) {
+        const sb = od.effect.staticBuff;
+        if (sb.excludeSelf && other.uid === perm.uid) return;
+        if (sb.commanderOnly && !perm.isCommander) return;
+        pow += sb.teamPower || 0;
+        tou += sb.teamToughness || 0;
       }
     });
 
@@ -638,6 +701,22 @@
     }
 
     MtgGame.CardEffects.emit(state, 'permanentDestroyed', { owner: ownerIdx, uid: uid, name: def ? def.name : '' });
+
+    // Trigger onDies (self) and onOtherDies (allies)
+    if (!state._inDiesTrigger) {
+      state._inDiesTrigger = true;
+      if (def && def.effect && def.effect.onDies) {
+        MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, null, def.effect.onDies, def.name);
+      }
+      p.battlefield.slice().forEach(function (other) {
+        const od = getCardDef(other);
+        if (od && od.effect && od.effect.onOtherDies) {
+          MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, other, od.effect.onOtherDies, od.name);
+        }
+      });
+      state._inDiesTrigger = false;
+    }
+
     return true;
   }
 
@@ -745,7 +824,7 @@
       return true;
     }
 
-    // Tap attackers (unless Vigilance) and fire onAttack triggers!
+    // Tap attackers (unless Vigilance) and fire onAttack triggers (creature + attached equipment)!
     state.combat.attackers.slice().forEach(function (uid) {
       const perm = atkPlayer.battlefield.find(function (x) { return x.uid === uid; });
       if (!perm) return;
@@ -753,6 +832,21 @@
       const def = getCardDef(perm);
       if (def && def.effect && def.effect.onAttack) {
         MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, perm, def.effect.onAttack, def.name);
+      }
+      (perm.equipmentUids || []).forEach(function (eUid) {
+        const eq = atkPlayer.battlefield.find(function (x) { return x.uid === eUid; });
+        const eqDef = getCardDef(eq);
+        if (eqDef && eqDef.effect && eqDef.effect.onAttack) {
+          MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, perm, eqDef.effect.onAttack, eqDef.name);
+        }
+      });
+    });
+
+    // Trigger "whenever you attack" permanents (e.g. Caesar, Battle Cry, etc.)
+    atkPlayer.battlefield.slice().forEach(function (perm) {
+      const pd = getCardDef(perm);
+      if (pd && pd.effect && pd.effect.onTeamAttack) {
+        MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, perm, pd.effect.onTeamAttack, pd.name);
       }
     });
 
@@ -846,13 +940,26 @@
               MtgGame.CardEffects.emit(state, 'combatHitPlayer', { attackerUid: aUid, targetIdx: defIdx, amount: aStats.power, isCommander: aPerm.isCommander });
               if (aLifelink) MtgGame.CardEffects.healPlayer(state, atkIdx, aStats.power, getCardDef(aPerm).name);
 
-              // Check Buster Sword drawOnHit
+              // Trigger onCombatDamage (attacker + attached equipment + team enchantments like Reconnaissance Mission!)
+              const aDef = getCardDef(aPerm);
+              if (aDef && aDef.effect && aDef.effect.onCombatDamage) {
+                MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, aPerm, aDef.effect.onCombatDamage, aDef.name);
+              }
               (aPerm.equipmentUids || []).forEach(function (eUid) {
                 const eq = atkPlayer.battlefield.find(function (x) { return x.uid === eUid; });
                 const eqD = getCardDef(eq);
                 if (eqD && eqD.effect && eqD.effect.drawOnHit) {
                   drawCards(state, atkIdx, 1);
                   MtgGame.CardEffects.log(state, eqD.name + ' ativou ao causar dano: +1 carta!', 'draw');
+                }
+                if (eqD && eqD.effect && eqD.effect.onCombatDamage) {
+                  MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, aPerm, eqD.effect.onCombatDamage, eqD.name);
+                }
+              });
+              atkPlayer.battlefield.slice().forEach(function (other) {
+                const od = getCardDef(other);
+                if (od && od.effect && od.effect.onTeamCombatDamage) {
+                  MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, other, od.effect.onTeamCombatDamage, od.name);
                 }
               });
             }
@@ -900,6 +1007,16 @@
             }
             MtgGame.CardEffects.log(state, 'Atropelar (Trample)! ' + getCardDef(aPerm).name + ' atravessou ' + remainingDmg + ' de dano em ' + defPlayer.name + '!', 'combat');
             if (aLifelink) MtgGame.CardEffects.healPlayer(state, atkIdx, remainingDmg, getCardDef(aPerm).name);
+            const aDefT = getCardDef(aPerm);
+            if (aDefT && aDefT.effect && aDefT.effect.onCombatDamage) {
+              MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, aPerm, aDefT.effect.onCombatDamage, aDefT.name);
+            }
+            atkPlayer.battlefield.slice().forEach(function (other) {
+              const od = getCardDef(other);
+              if (od && od.effect && od.effect.onTeamCombatDamage) {
+                MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, other, od.effect.onTeamCombatDamage, od.name);
+              }
+            });
           }
         }
       });
@@ -991,11 +1108,44 @@
     return true;
   }
 
+  function resolveModalChoice(state, selectedIndices) {
+    const ch = state.pendingModalChoice;
+    if (!ch) return false;
+    state.pendingModalChoice = null;
+    const picks = (selectedIndices && selectedIndices.length) ? selectedIndices : [0];
+    MtgGame.CardEffects.resolveSpellModes(state, ch.ownerIdx, ch.cardDef, picks, ch.targetInfo);
+    return true;
+  }
+
+  function canActivateAbility(state, ownerIdx, perm, abIdx) {
+    const def = getCardDef(perm);
+    if (!def || !def.effect || !def.effect.activated) return false;
+    const ab = def.effect.activated[abIdx];
+    if (!ab) return false;
+    if (ab.tap && perm.tapped) return false;
+    if (ab.tap && def.type === 'Creature' && perm.summoningSick && !hasKeyword(state, ownerIdx, perm, 'Haste')) return false;
+    if (ab.oncePerTurn && perm.activatedUsed && perm.activatedUsed[abIdx]) return false;
+    const costObj = typeof ab.cost === 'object' ? ab.cost : { generic: ab.cost || 0 };
+    return canAffordCost(state, ownerIdx, costObj);
+  }
+
+  function hasAnyReadyAbility(state, ownerIdx, perm) {
+    const def = getCardDef(perm);
+    if (!def || !def.effect || !def.effect.activated || !def.effect.activated.length) return false;
+    for (let i = 0; i < def.effect.activated.length; i++) {
+      if (canActivateAbility(state, ownerIdx, perm, i)) return true;
+    }
+    return false;
+  }
+
   MtgGame.Engine = {
     createGame: createGame,
     drawCards: drawCards,
     resolveMulligan: resolveMulligan,
     resolveLandChoice: resolveLandChoice,
+    resolveModalChoice: resolveModalChoice,
+    canActivateAbility: canActivateAbility,
+    hasAnyReadyAbility: hasAnyReadyAbility,
     startTurn: startTurn,
     getAvailableManaSources: getAvailableManaSources,
     getTotalAvailableMana: getTotalAvailableMana,

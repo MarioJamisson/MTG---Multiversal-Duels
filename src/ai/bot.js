@@ -118,6 +118,22 @@
         return true;
       }
 
+      // Step 3f: Activate ready abilities on permanents (tokens, token makers, draw/burn abilities)
+      for (let ai = 0; ai < p.battlefield.length; ai++) {
+        const perm = p.battlefield[ai];
+        const d = getCardDef(perm);
+        if (!d || !d.effect || !d.effect.activated) continue;
+        for (let bi = 0; bi < d.effect.activated.length; bi++) {
+          const ab = d.effect.activated[bi];
+          // Don't waste Treasure if nothing to cast, or Food if full life
+          if (ab.bonusMana && !ab.draw && !ab.token) continue;
+          if (ab.heal && !ab.draw && !ab.token && p.life >= p.maxLife - 2) continue;
+          if (Engine.canActivateAbility(state, botIdx, perm, bi)) {
+            if (MtgGame.CardEffects.resolveActivatedAbility(state, botIdx, perm, bi)) return true;
+          }
+        }
+      }
+
       // Nothing else to cast -> move to Combat (from MAIN1) or End Turn (from MAIN2)
       if (state.phase === 'MAIN1') {
         Engine.enterCombat(state);
@@ -254,6 +270,9 @@
       if (ef.kind === 'damage') {
         target = pickInstantTarget(state, botIdx, oppIdx, def);
         score += (opp.life <= ef.amount ? 100 : (target && target.type === 'creature' ? 28 : 16));
+      }
+      if (ef.kind === 'token' || ef.kind === 'multi' || (ef.modes && ef.modes.length)) {
+        score += 28;
       }
       if (ef.kind === 'pump') {
         if (myCreatures.length === 0 || state.phase === 'MAIN2') continue;

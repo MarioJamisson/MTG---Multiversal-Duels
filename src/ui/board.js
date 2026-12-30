@@ -58,14 +58,27 @@
         (opts.equipNames ? ' data-zoom-equip="' + esc(opts.equipNames) + '"' : '')
       : '';
 
-    return (
-      '<div class="' + cls.join(' ') + (imgSrc ? ' has-real-img' : '') + '" style="--card-accent:' + accent + ';" ' + (opts.attrs || '') + zoomAttrs + '>' +
-        (imgSrc ? '<img class="mtg-card-img" draggable="false" src="' + imgSrc + '" alt="' + esc(cardDef.name) + '" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.remove(\'has-real-img\');"/>' : '') +
-        '<div class="mtg-card-fallback">' +
+    const isTokenCard = !imgSrc && (cardDef.collab === 'Ficha' || cardDef.collab === 'Token' || cardDef.tokenKind);
+    const tokenColor = cardDef.tokenColor || accent;
+    const tokenIconName = cardDef.tokenIcon || (cardDef.type === 'Creature' ? 'crossed-swords' : 'star-formation');
+    const tokenKwStr = (cardDef.keywordsPt || []).slice(0, 2).join(' · ');
+    const tokenFallback = isTokenCard
+      ? ('<div class="mtg-card-fallback token-card-face" style="--tok-col:' + tokenColor + ';">' +
+          '<div class="tok-kicker">FICHA</div>' +
+          '<div class="tok-icon">' + ic(tokenIconName) + '</div>' +
+          '<div class="tok-name">' + esc(cardDef.name) + '</div>' +
+          (tokenKwStr ? '<div class="tok-sub">' + esc(tokenKwStr) + '</div>' : (cardDef.effect && cardDef.effect.activated && cardDef.effect.activated[0] ? '<div class="tok-sub">' + esc(cardDef.effect.activated[0].label) + '</div>' : '')) +
+        '</div>')
+      : ('<div class="mtg-card-fallback">' +
           '<div class="fb-top"><span>' + esc(cardDef.name) + '</span><span>' + MtgGame.Art.renderManaPips(cardDef.manaCost) + '</span></div>' +
           '<div class="fb-art">' + MtgGame.Art.renderCardFallbackSVG(cardDef) + '</div>' +
           '<div class="fb-type">' + esc(cardDef.typeLinePt || cardDef.typeLine || cardDef.type) + '</div>' +
-        '</div>' +
+        '</div>');
+
+    return (
+      '<div class="' + cls.join(' ') + (imgSrc ? ' has-real-img' : '') + (isTokenCard ? ' is-token-card' : '') + '" style="--card-accent:' + tokenColor + ';" ' + (opts.attrs || '') + zoomAttrs + '>' +
+        (imgSrc ? '<img class="mtg-card-img" draggable="false" src="' + imgSrc + '" alt="' + esc(cardDef.name) + '" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.remove(\'has-real-img\');"/>' : '') +
+        tokenFallback +
         crown + tags + equip +
         (opts.damageMarked > 0 && cardDef.type === 'Creature' ? '<div class="dmg-chip">-' + opts.damageMarked + '</div>' : '') +
         ptHtml +
@@ -97,7 +110,7 @@
     let lastActionDelay = 750;
 
     function isMobileUI() {
-      return window.innerWidth <= 900 || window.innerHeight <= 540 ||
+      return window.innerWidth <= 768 || window.innerHeight <= 540 ||
         (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches);
     }
 
@@ -282,6 +295,22 @@
           });
         } else if (ev.type === 'tokenCreated') {
           recentEnteredUids[ev.uid] = true;
+          MtgGame.SFX.cardPlay();
+          postRenderFX.push(function () {
+            MtgGame.FX.showFloatingText('#portrait-p' + ev.owner, '+FICHA: ' + ev.name, 'draw');
+          });
+        } else if (ev.type === 'abilityActivated') {
+          MtgGame.SFX.spell();
+          if (ev.owner === 1 && ev.cardId && MtgGame.CARDS_BY_ID[ev.cardId]) {
+            MtgGame.FX.showCardReveal(ev.cardId, 'HABILIDADE ATIVADA', ev.label, {
+              isOpponent: true, icon: 'lightning-helix', color: '#38bdf8', durationMs: Math.round(1250 * speedMult)
+            });
+            lastActionDelay = Math.max(lastActionDelay, Math.round(1350 * speedMult));
+          } else {
+            postRenderFX.push(function () {
+              MtgGame.FX.showFloatingText('[data-perm-uid="' + ev.uid + '"]', ev.name, 'draw');
+            });
+          }
         } else if (ev.type === 'gameOver') {
           handleMatchEnd();
         }
@@ -408,7 +437,9 @@
     }
 
     function needsTarget(cardDef) {
-      const k = cardDef.effect && cardDef.effect.kind;
+      const ef = cardDef.effect || {};
+      if (ef.modes && ef.modes.length) return false;
+      const k = ef.kind;
       return k === 'damage' || k === 'destroy' || k === 'exile' || k === 'pump' || k === 'counterOrBounce';
     }
 
@@ -539,7 +570,9 @@
           if (def.type === 'Equipment') {
             const c = def.effect && def.effect.equipCost !== undefined ? def.effect.equipCost : 2;
             if (Engine.canAffordCost(state, 0, { generic: c })) playable = true;
-          } else if (def.type === 'Planeswalker' && !perm.pwUsedThisTurn) playable = true;
+          }
+          if (def.type === 'Planeswalker' && !perm.pwUsedThisTurn) playable = true;
+          if (Engine.hasAnyReadyAbility(state, 0, perm)) playable = true;
         } else if (isPlayer && state.activePlayer === 0 && state.phase === 'DECLARE_ATTACKERS') {
           if (Engine.canCreatureAttack(state, 0, perm)) playable = true;
         } else if (state.activePlayer === 1 && state.phase === 'DECLARE_BLOCKERS') {
@@ -548,16 +581,6 @@
             const blk = state.players[0].battlefield.find(function (x) { return x.uid === pendingBlockerUid; });
             if (blk && Engine.canCreatureBlock(state, 0, blk, 1, perm)) targetable = true;
           }
-        }
-
-        let pwPopup = '';
-        if (openPwUid === perm.uid && isPlayer && def.type === 'Planeswalker' && !perm.pwUsedThisTurn && def.effect) {
-          const plus = def.effect.plus, minus = def.effect.minus;
-          const canMinus = minus && (perm.loyalty + minus.delta >= 0);
-          pwPopup = '<div class="pw-ability-popup">' +
-            (plus ? '<button class="btn btn-primary" data-pw-act="plus" data-pw-uid="' + perm.uid + '">' + esc(plus.label) + '</button>' : '') +
-            (minus ? '<button class="btn btn-danger" ' + (canMinus ? '' : 'disabled') + ' data-pw-act="minus" data-pw-uid="' + perm.uid + '">' + esc(minus.label) + '</button>' : '') +
-            '</div>';
         }
 
         return '<div class="bf-card-slot">' +
@@ -570,7 +593,7 @@
             animLunge: recentLungeUids[perm.uid] || '',
             statusText: perm.tapped ? 'Virado' : (perm.summoningSick ? 'Enjoo de invocação' : 'Pronto'),
             attrs: 'data-perm-uid="' + perm.uid + '" data-perm-owner="' + ownerIdx + '"'
-          }) + pwPopup + '</div>';
+          }) + '</div>';
       }).join('');
     }
 
@@ -697,6 +720,82 @@
       );
     }
 
+    function renderModalChoiceOverlay() {
+      const ch = state.pendingModalChoice;
+      if (!ch) return '';
+      const sel = ch.selectedIndices || [];
+      const isAny = ch.chooseCount === 'any';
+      const maxC = isAny ? ch.modes.length : (ch.chooseCount || 1);
+      const sub = isAny
+        ? 'Escolha uma ou mais habilidades abaixo para resolver!'
+        : ('Escolha ' + maxC + ' habilidade' + (maxC > 1 ? 's' : '') + ' abaixo para resolver:');
+
+      return (
+        '<div class="m15-modal-backdrop" data-theme="' + matchCfg.themeMe + '">' +
+          '<div class="m15-modal-box modal-choice-box">' +
+            '<div class="m15-modal-kicker">MAGIA MODAL · ' + esc(ch.sourceName).toUpperCase() + '</div>' +
+            '<h2 class="m15-modal-title">' + ic('lightning-helix') + 'ESCOLHA ' + (isAny ? 'SUAS HABILIDADES' : (maxC > 1 ? maxC + ' MODOS' : '1 MODO')) + '</h2>' +
+            '<p class="m15-modal-sub">' + esc(sub) + '</p>' +
+            '<div class="modal-mode-list">' +
+              ch.modes.map(function (m, idx) {
+                const picked = sel.indexOf(idx) !== -1;
+                return (
+                  '<button class="modal-mode-btn' + (picked ? ' picked' : '') + '" data-pick-mode="' + idx + '">' +
+                    '<span class="mode-num">' + (picked ? '✓' : (idx + 1)) + '</span>' +
+                    '<span class="mode-lbl">' + esc(m.label) + '</span>' +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>' +
+            '<div class="m15-modal-actions">' +
+              '<button class="btn btn-primary btn-lg" id="btn-confirm-modes" ' + (sel.length === 0 ? 'disabled' : '') + '>' + ic('laurel-crown') + 'CONFIRMAR (' + sel.length + (isAny ? '' : '/' + maxC) + ')</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderAbilityOverlay() {
+      if (!openPwUid || !state) return '';
+      const perm = state.players[0].battlefield.find(function (x) { return x.uid === openPwUid; });
+      if (!perm) return '';
+      const def = getCardDef(perm);
+      if (!def || !def.effect) return '';
+      const Engine = MtgGame.Engine;
+      let btns = '';
+      if (def.type === 'Planeswalker' && !perm.pwUsedThisTurn) {
+        const plus = def.effect.plus, minus = def.effect.minus;
+        const canMinus = minus && (perm.loyalty + minus.delta >= 0);
+        if (plus) btns += '<button class="modal-mode-btn" data-pw-act="plus" data-pw-uid="' + perm.uid + '"><span class="mode-num">+</span><span class="mode-lbl">' + esc(plus.label) + '</span></button>';
+        if (minus) btns += '<button class="modal-mode-btn" ' + (canMinus ? '' : 'disabled') + ' data-pw-act="minus" data-pw-uid="' + perm.uid + '"><span class="mode-num">-</span><span class="mode-lbl">' + esc(minus.label) + '</span></button>';
+      }
+      if (def.type === 'Equipment') {
+        const eqC = def.effect.equipCost !== undefined ? def.effect.equipCost : 2;
+        const canEq = Engine.canAffordCost(state, 0, { generic: eqC });
+        btns += '<button class="modal-mode-btn" ' + (canEq ? '' : 'disabled') + ' data-start-equip="' + perm.uid + '"><span class="mode-num">' + eqC + '</span><span class="mode-lbl">Equipar em uma criatura aliada (' + eqC + ' mana)</span></button>';
+      }
+      if (def.effect.activated && def.effect.activated.length) {
+        def.effect.activated.forEach(function (ab, idx) {
+          const ready = Engine.canActivateAbility(state, 0, perm, idx);
+          btns += '<button class="modal-mode-btn" ' + (ready ? '' : 'disabled') + ' data-perm-ab="' + idx + '" data-ab-uid="' + perm.uid + '"><span class="mode-num">' + (idx + 1) + '</span><span class="mode-lbl">' + esc(ab.label) + (ready ? '' : ' (mana/estado indisponível)') + '</span></button>';
+        });
+      }
+      if (!btns) return '';
+      return (
+        '<div class="m15-modal-backdrop" id="ability-overlay-backdrop" data-theme="' + matchCfg.themeMe + '">' +
+          '<div class="m15-modal-box modal-choice-box">' +
+            '<div class="m15-modal-kicker">HABILIDADE DE PERMANENTE · MANA DISPONÍVEL: ' + Engine.getTotalAvailableMana(state, 0) + '</div>' +
+            '<h2 class="m15-modal-title">' + ic('lightning-helix') + esc(def.name) + '</h2>' +
+            '<div class="modal-mode-list">' + btns + '</div>' +
+            '<div class="m15-modal-actions">' +
+              (!perm.isToken ? '<button class="btn btn-gold" data-zoom-perm="' + perm.uid + '">' + ic('magnifying-glass') + 'AMPLIAR CARTA (ZOOM)</button>' : '') +
+              '<button class="btn" id="btn-close-ability">FECHAR</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
     function renderMobileStrip(playerIdx) {
       const p = state.players[playerIdx];
       const isBot = playerIdx === 1;
@@ -783,7 +882,7 @@
           '<aside class="side side-right">' + renderZones(1) + renderZones(0) + '</aside>' +
 
           (showLog ? '<div class="arena-log-drawer"><div class="log-head">REGISTRO DO DUELO</div>' + logHtml + '</div>' : '') +
-          renderMulliganOverlay() + renderLandChoiceOverlay() + renderGameOverOverlay() +
+          renderMulliganOverlay() + renderLandChoiceOverlay() + renderModalChoiceOverlay() + renderAbilityOverlay() + renderGameOverOverlay() +
         '</section>';
 
       bindBoardEvents(root);
@@ -847,6 +946,39 @@
         render();
         runPostRenderFX(fx);
       });
+      // Interactive Modal Spell Choice events
+      root.querySelectorAll('[data-pick-mode]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          const ch = state.pendingModalChoice;
+          if (!ch) return;
+          const idx = parseInt(el.getAttribute('data-pick-mode'), 10);
+          const pos = ch.selectedIndices.indexOf(idx);
+          const isAny = ch.chooseCount === 'any';
+          const maxC = isAny ? ch.modes.length : (ch.chooseCount || 1);
+          if (pos !== -1) {
+            ch.selectedIndices.splice(pos, 1);
+          } else if (maxC === 1) {
+            ch.selectedIndices = [idx];
+          } else if (ch.selectedIndices.length < maxC) {
+            ch.selectedIndices.push(idx);
+          } else {
+            app.toast('Você pode escolher no máximo ' + maxC + ' modo(s).');
+            return;
+          }
+          MtgGame.SFX.click();
+          render();
+        });
+      });
+      on('#btn-confirm-modes', function () {
+        const ch = state.pendingModalChoice;
+        if (!ch || ch.selectedIndices.length === 0) return;
+        MtgGame.SFX.spell();
+        MtgGame.Engine.resolveModalChoice(state, ch.selectedIndices.slice());
+        const fx = processEventsAndSFX();
+        render();
+        runPostRenderFX(fx);
+      });
+
       on('#btn-concede', function () {
         if (confirm('Desistir desta partida e voltar?')) { stop(); app.navigate(matchCfg.chapterId ? 'campaign' : (matchCfg.mode === 'commander' ? 'commander' : 'skirmish')); }
       });
@@ -1073,6 +1205,10 @@
         });
       });
 
+      on('#btn-close-ability', function () { openPwUid = null; MtgGame.SFX.click(); render(); });
+      const abBg = root.querySelector('#ability-overlay-backdrop');
+      if (abBg) abBg.addEventListener('click', function (ev) { if (ev.target === abBg) { openPwUid = null; render(); } });
+
       root.querySelectorAll('[data-pw-act]').forEach(function (btn) {
         btn.addEventListener('click', function (ev) {
           ev.stopPropagation();
@@ -1080,6 +1216,39 @@
           if (perm && MtgGame.CardEffects.resolvePlaneswalkerAbility(state, 0, perm, btn.getAttribute('data-pw-act'))) {
             openPwUid = null; const fx = processEventsAndSFX(); render(); runPostRenderFX(fx);
           }
+        });
+      });
+
+      root.querySelectorAll('[data-perm-ab]').forEach(function (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const uid = btn.getAttribute('data-ab-uid');
+          const abIdx = parseInt(btn.getAttribute('data-perm-ab'), 10);
+          const perm = state.players[0].battlefield.find(function (x) { return x.uid === uid; });
+          if (perm && MtgGame.CardEffects.resolveActivatedAbility(state, 0, perm, abIdx)) {
+            openPwUid = null; const fx = processEventsAndSFX(); render(); runPostRenderFX(fx);
+          }
+        });
+      });
+
+      root.querySelectorAll('[data-start-equip]').forEach(function (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          pendingEquipUid = btn.getAttribute('data-start-equip');
+          openPwUid = null;
+          MtgGame.SFX.click();
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-zoom-perm]').forEach(function (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const pUid = btn.getAttribute('data-zoom-perm');
+          const cardEl = root.querySelector('[data-perm-uid="' + pUid + '"]');
+          openPwUid = null;
+          render();
+          if (cardEl) MtgGame.HoverZoom.openInspector(cardEl);
         });
       });
 
@@ -1106,13 +1275,25 @@
             return;
           }
           if (ownerIdx === 0 && state.activePlayer === 0 && (state.phase === 'MAIN1' || state.phase === 'MAIN2')) {
+            const hasActivated = def.effect && def.effect.activated && def.effect.activated.length > 0;
+            if (def.type === 'Planeswalker' && !perm.pwUsedThisTurn) {
+              openPwUid = openPwUid === uid ? null : uid; MtgGame.SFX.click(); render(); return;
+            }
+            if (hasActivated) {
+              // Single-click fast activation for Utility Tokens (Tesouro/Pista/Comida/Sucata) on desktop; popup on multi-ability or mobile!
+              if (perm.isToken && def.effect.activated.length === 1 && MtgGame.Engine.canActivateAbility(state, 0, perm, 0)) {
+                if (MtgGame.CardEffects.resolveActivatedAbility(state, 0, perm, 0)) {
+                  openPwUid = null; const fx = processEventsAndSFX(); render(); runPostRenderFX(fx); return;
+                }
+              }
+              openPwUid = openPwUid === uid ? null : uid; MtgGame.SFX.click(); render(); return;
+            }
             if (def.type === 'Equipment') {
               const c = def.effect && def.effect.equipCost !== undefined ? def.effect.equipCost : 2;
               if (!MtgGame.Engine.canAffordCost(state, 0, { generic: c })) { app.toast('Equipar ' + def.name + ' custa ' + c + ' de mana.'); return; }
               pendingEquipUid = uid; openPwUid = null; MtgGame.SFX.click(); render();
               return;
             }
-            if (def.type === 'Planeswalker' && !perm.pwUsedThisTurn) { openPwUid = openPwUid === uid ? null : uid; MtgGame.SFX.click(); render(); return; }
           }
           if (ownerIdx === 0 && state.activePlayer === 0 && state.phase === 'DECLARE_ATTACKERS') {
             if (MtgGame.Engine.toggleAttacker(state, uid)) { MtgGame.SFX.click(); render(); }
