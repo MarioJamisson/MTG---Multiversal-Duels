@@ -14,6 +14,38 @@
     return c ? (c.art || c.img) : '';
   }
 
+  function deckHeroId(d) {
+    if (!d) return 'cloud-ex-soldier';
+    if (d.commanderId && MtgGame.CARDS_BY_ID[d.commanderId]) return d.commanderId;
+    if (d.heroCardId && MtgGame.CARDS_BY_ID[d.heroCardId]) return d.heroCardId;
+    const first = (d.cards || []).find(function (e) {
+      const c = MtgGame.CARDS_BY_ID[e.id];
+      return c && c.type !== 'Land' && (c.art || c.img);
+    });
+    return first ? first.id : 'cloud-ex-soldier';
+  }
+
+  function renderDeckBoxTile(d, dataAttr, isSelected, isCmd) {
+    const heroId = deckHeroId(d);
+    const artUrl = cardArt(heroId);
+    const pips = (d.colors || []).slice(0, 5).map(function (c) { return MtgGame.manaImg(c, 'inline'); }).join('');
+    return (
+      '<button class="m15-choice deck-box-card' + (isSelected ? ' selected' : '') + '" ' + dataAttr + '="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '">' +
+        '<div class="deck-box-bg" style="background-image:url(\'' + artUrl + '\');"></div>' +
+        '<div class="deck-box-scrim"></div>' +
+        '<div class="deck-box-thumb" style="background-image:url(\'' + artUrl + '\');" data-zoom-card="' + heroId + '"></div>' +
+        '<div class="deck-box-info">' +
+          '<div class="deck-box-top">' +
+            '<span class="deck-box-badge">' + (isCmd ? ic('crown') + ' CMD' : esc(d.collab || 'Padrão')) + '</span>' +
+            (pips ? '<span class="deck-box-pips">' + pips + '</span>' : '') +
+          '</div>' +
+          '<div class="choice-title">' + esc(d.name) + '</div>' +
+          '<div class="choice-sub">' + esc(d.archetype) + '</div>' +
+        '</div>' +
+      '</button>'
+    );
+  }
+
   /**
    * MODO HISTÓRIA — MAPA PLANAR (ESTILO MAGIC 2015)
    */
@@ -30,23 +62,11 @@
     }
 
     const deckSelector = stdDecks.map(function (d) {
-      const sel = d.id === profile.selectedDeckId ? ' selected' : '';
-      return (
-        '<button class="m15-choice' + sel + '" data-pick-camp-deck="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '">' +
-          '<div class="choice-title">' + esc(d.name) + '</div>' +
-          '<div class="choice-sub">' + esc(d.archetype) + '</div>' +
-        '</button>'
-      );
+      return renderDeckBoxTile(d, 'data-pick-camp-deck', d.id === profile.selectedDeckId, false);
     }).join('');
 
     const cmdSelector = cmdDecks.map(function (d) {
-      const sel = d.id === profile.selectedCommanderDeckId ? ' selected' : '';
-      return (
-        '<button class="m15-choice' + sel + '" data-pick-camp-cmd="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '">' +
-          '<div class="choice-title">' + ic('crown') + ' ' + esc(d.name) + '</div>' +
-          '<div class="choice-sub">' + esc(d.archetype) + '</div>' +
-        '</button>'
-      );
+      return renderDeckBoxTile(d, 'data-pick-camp-cmd', d.id === profile.selectedCommanderDeckId, true);
     }).join('');
 
     const cardsHtml = MtgGame.CAMPAIGN_CHAPTERS.map(function (ch) {
@@ -457,12 +477,7 @@
             '<div class="zone-mini-label"><span>DECKS OFICIAIS (PADRÃO &amp; COMMANDER)</span><span>' + allDecks.length + ' DECKS</span></div>' +
             '<div class="deck-list-grid">' +
               allDecks.map(function (d) {
-                return (
-                  '<button class="m15-choice' + (currentDeck.id === d.id ? ' selected' : '') + '" data-view-deck="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '">' +
-                    '<div class="choice-title">' + (d.mode === 'commander' ? '' + ic('crown') + ' ' : '' + ic('crossed-swords') + ' ') + esc(d.name) + '</div>' +
-                    '<div class="choice-sub" style="color:var(--t-accent);font-weight:600;">' + esc(d.archetype) + '</div>' +
-                  '</button>'
-                );
+                return renderDeckBoxTile(d, 'data-view-deck', currentDeck.id === d.id, d.mode === 'commander');
               }).join('') +
             '</div>' +
           '</div>' +
