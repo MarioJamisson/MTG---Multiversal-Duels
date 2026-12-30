@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Magic 2015 Multiverse — Suíte de Verificação</title>
+  <style>
+    body { background: #0c0a09; color: #f3ede4; font-family: Consolas, monospace; padding: 24px; }
+    h1 { color: #fbbf24; }
+    .pass { color: #4ade80; }
+    .fail { color: #f87171; font-weight: bold; }
+    pre { background: #171412; border: 1px solid #332c26; padding: 14px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Magic 2015: Multiverse Duels — Verificação Automatizada</h1>
+  <div id="summary">Executando testes...</div>
+  <pre id="out"></pre>
+
+  <script src="../src/data/cards.js"></script>
+  <script src="../src/data/decks.js"></script>
+  <script src="../src/data/campaign.js"></script>
+  <script src="../src/engine/cardEffects.js"></script>
+  <script src="../src/engine/rules.js"></script>
+  <script src="../src/ai/bot.js"></script>
+  <script>
+    (function () {
+      const lines = [];
+      let passed = 0, failed = 0;
+      function assert(name, cond, detail) {
+        if (cond) { passed++; lines.push('PASS: ' + name); }
+        else { failed++; lines.push('FAIL: ' + name + (detail ? ' — ' + detail : '')); }
+      }
+
+      assert('Catálogo carregou 200+ cards reais', MtgGame.CARDS.length >= 200, 'count=' + MtgGame.CARDS.length);
+      assert('Possui cards de Final Fantasy', MtgGame.CARDS.some(c => c.collab === 'Final Fantasy'));
+      assert('Possui cards de Spider-Man', MtgGame.CARDS.some(c => c.collab === 'Spider-Man'));
+      assert('Possui cards de Lord of the Rings', MtgGame.CARDS.some(c => c.collab === 'Lord of the Rings'));
+      assert('Possui cards de Fallout', MtgGame.CARDS.some(c => c.collab === 'Fallout'));
+      assert('Possui cards de Assassin\'s Creed', MtgGame.CARDS.some(c => c.collab === "Assassin's Creed"));
+
+      MtgGame.DECKS.forEach(d => {
+        const v = MtgGame.validateDeck(d);
+        assert('Deck Padrão válido: ' + d.name, v.valid, v.errors.join('; '));
+      });
+      MtgGame.COMMANDER_DECKS.forEach(d => {
+        const v = MtgGame.validateDeck(d);
+        assert('Deck Commander válido: ' + d.name, v.valid, v.errors.join('; '));
+      });
+      MtgGame.CAMPAIGN_CHAPTERS.forEach(ch => {
+        assert('Capítulo válido: ' + ch.plane, !!MtgGame.DECKS_BY_ID[ch.deckId] && !!MtgGame.CARDS_BY_ID[ch.bossCardId]);
+      });
+
+      // Simulate full Standard match AI vs AI
+      function simMatch(mode, d0, d1) {
+        const st = MtgGame.Engine.createGame({ mode: mode, playerDeck: d0, botDeck: d1 });
+        let steps = 0;
+        while (st.winner === null && steps < 900) {
+          const actor = st.phase === 'MULLIGAN' ? st.mulliganActor : (st.phase === 'DECLARE_BLOCKERS' ? 1 - st.activePlayer : st.activePlayer);
+          MtgGame.AI.executeBotStep(st, actor, 'planeswalker', 'balanced');
+          steps++;
+        }
+        return { winner: st.winner, turns: st.turn, steps: steps, reason: st.winReason, cmdCasts: st.players[0].commanderCasts + st.players[1].commanderCasts };
+      }
+
+      const s1 = simMatch('standard', MtgGame.DECKS[0], MtgGame.DECKS[1]);
+      assert('Partida Padrão (FF vs Spider-Man) conclui limpa', s1.winner !== null, JSON.stringify(s1));
+
+      const c1 = simMatch('commander', MtgGame.COMMANDER_DECKS[0], MtgGame.COMMANDER_DECKS[1]);
+      assert('Partida Commander (Cloud vs Cosmic Spider-Man) conclui e conjura Comandantes', c1.winner !== null && c1.cmdCasts > 0, JSON.stringify(c1));
+
+      document.getElementById('summary').innerHTML =
+        '<strong class="' + (failed ? 'fail' : 'pass') + '">' + passed + ' passaram · ' + failed + ' falharam</strong>';
+      document.getElementById('out').textContent = lines.join('\n');
+    })();
+  </script>
+</body>
+</html>

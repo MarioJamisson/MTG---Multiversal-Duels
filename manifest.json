@@ -1,0 +1,9 @@
+{
+  "name": "Magic 2015: Multiverse Duels",
+  "short_name": "Magic 2015",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0908",
+  "theme_color": "#0b0908",
+  "orientation": "any"
+}
