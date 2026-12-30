@@ -225,7 +225,7 @@
     s.sparks.forEach(function (p) { p.y -= p.vy; if (p.y < -4) { p.y = h + 4; p.x = rnd(0, w); } ctx.fillStyle = 'rgba(255,210,120,' + (0.3 + Math.sin(t * 3 + p.ph) * 0.25).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); });
   });
 
-  const SCENES = { web: web, symbiote: symbiote, crystal: crystalScene(190, 215), void: crystalScene(265, 320), wild: wild, ember: ember, waste: waste, creed: creed, gold: gold };
+  const SCENES = { web: web, symbiote: symbiote, crystal: crystalScene(190, 215), void: crystalScene(265, 320), wild: wild, ember: ember, waste: waste, creed: creed, imperium: crystalScene(275, 300), gold: gold };
 
   let rafId = null, canvas = null, ctx = null, resizeHandler = null;
   let cur = 'gold', prev = null, fade = 1, last = 0, W = 0, H = 0;

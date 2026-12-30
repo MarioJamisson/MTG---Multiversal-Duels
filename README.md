@@ -1,6 +1,6 @@
 # MTG — Multiversal Duels
 
-Simulador single-player de **Magic: The Gathering** construído em HTML5 + CSS3 + JavaScript modular puro (zero instalação), com **249 cards reais da API oficial do Scryfall** (incluindo collabs *Universes Beyond* como **Final Fantasy**, **Marvel's Spider-Man**, **O Senhor dos Anéis**, **Fallout**, **Assassin's Creed**, **Warhammer 40K**, **Doctor Who** e **Magic 2015**), **Modo História**, **Jogo Livre** e **Modo Commander (EDH)**.
+Simulador single-player de **Magic: The Gathering** construído em HTML5 + CSS3 + JavaScript modular puro (zero instalação), com **474 cards reais da API oficial do Scryfall**, **36 decks Padrão** (incluindo **1 deck mono-cor de cada cor W/U/B/R/G para cada collab**) e **12 decks Commander (EDH)** de **Final Fantasy**, **Marvel's Spider-Man**, **O Senhor dos Anéis**, **Fallout**, **Assassin's Creed**, **Warhammer 40K**, **Doctor Who** e **Magic 2015**.
 
 > **Jogar Online Agora (GitHub Pages):** https://mariojamisson.github.io/MTG---Multiversal-Duels/
 
@@ -17,7 +17,7 @@ Atravesse 6 planos em dificuldade crescente (**Shandalar → Midgar → Nova Yor
 ![Modo História — Mapa Planar](docs/screenshots/02-campaign-planes.png)
 
 ### Modo Commander (EDH — 40 Pontos de Vida)
-Escolha entre **7 Comandantes lendários prontos** (*Cloud, Ex-SOLDIER*, *Cosmic Spider-Man*, *Eddie Brock // Venom*, *Sephiroth*, *Sauron*, *Dogmeat* e *Ezio Auditore*) ou monte seu próprio deck Singleton escolhendo qualquer uma das **120 criaturas lendárias** reais.
+Escolha entre **12 Comandantes lendários prontos** (*Cloud, Ex-SOLDIER*, *Cosmic Spider-Man*, *Eddie Brock // Venom*, *Sephiroth*, *Sauron*, *Dogmeat*, *Ezio Auditore*, *Marneus Calgar*, *Magnus the Red*, *Imotekh the Stormlord*, *Altaïr Ibn-La'Ahad* e *The Thirteenth Doctor*) ou monte seu próprio deck Singleton escolhendo qualquer uma das **138 criaturas lendárias** reais.
 ![Seleção de Comandante](docs/screenshots/03-commander-lobby.png)
 
 ### Arena de Combate Temática (Tema Teia do Homem-Aranha · 40 PV)
@@ -25,11 +25,11 @@ Cada arquétipo transforma a interface da batalha com arte vetorial própria nas
 ![Arena de Combate — Tema Homem-Aranha](docs/screenshots/04-battle-arena-spiderman.png)
 
 ### Zoom 3D em Tela Cheia com Tradução PT-BR
-Passe o mouse em qualquer carta para leitura rápida ou clique com o botão direito / tecla `Z` (ou botão `ZOOM` no celular) para abrir o **Inspetor 3D em tela cheia** com arte em alta resolução, símbolos de mana oficiais e **tipos, palavras-chave e textos traduzidos para PT-BR**.
+No PC, passe o mouse em qualquer carta para leitura rápida ou clique com o botão direito / tecla `Z`. No **mobile**, basta **tocar em qualquer carta** para abrir imediatamente o **Inspetor 3D em tela cheia** (lado a lado em paisagem) com arte instantânea, símbolos de mana oficiais e **tipos, palavras-chave e textos traduzidos para PT-BR**.
 ![Zoom 3D em Tela Cheia — Cloud Ex-SOLDIER](docs/screenshots/05-card-zoom-ptbr.png)
 
-### Suporte Mobile em Tela Cheia (Vertical & Horizontal + PWA)
-Totalmente adaptado para jogar no celular tanto na **vertical (retrato)** quanto na **horizontal (paisagem)**, com botão `ZOOM` dedicado e navegação por toque.
+### Suporte Mobile em Tela Cheia (Vertical & Horizontal + Tap-to-Zoom & Drag-to-Play)
+Totalmente adaptado para jogar no celular tanto na **vertical (retrato)** quanto na **horizontal (paisagem)** em `100dvh` sem barras ocupando espaço: **cartas ampliadas**, **toque na carta para abrir Zoom imediato** e **arraste para cima até a mesa para jogar/conjurar** (inclusive mirando diretamente em criaturas ou no oponente).
 
 | Mobile Vertical / Retrato (`390×844`) | Mobile Horizontal / Paisagem (`844×390`) |
 | :---: | :---: |
@@ -39,9 +39,9 @@ Totalmente adaptado para jogar no celular tanto na **vertical (retrato)** quanto
 
 ## Principais Recursos
 
-- **Identidade Visual por Tipo de Deck:** Teias do *Homem-Aranha*, *Simbionte*, Cristais de *Final Fantasy*, *Anjo de Uma Asa*, Chamas de *Mordor*, Terra Devastada de *Fallout*, Animus de *Assassin's Creed* e Floresta de *Garruk*.
+- **Identidade Visual por Tipo de Deck:** Teias do *Homem-Aranha*, *Simbionte*, Cristais de *Final Fantasy*, *Anjo de Uma Asa*, Chamas de *Mordor*, Terra Devastada de *Fallout*, Animus de *Assassin's Creed*, Império de *Warhammer 40K* e Floresta de *Garruk*.
 - **Assets Reais (Zero Emojis):** 79 ícones vetoriais (`game-icons.net`, CC BY 3.0), 30 símbolos de mana oficiais do Scryfall e fontes *Cinzel* e *Inter*.
-- **249 Cards Reais + Busca Ao Vivo no Scryfall:** Inclui Final Fantasy (`FIN`/`FIC`), Marvel's Spider-Man (`SPM`/`SPE`), O Senhor dos Anéis (`LTR`), Fallout (`PIP`), Assassin's Creed (`ACR`), Warhammer 40K (`40K`), Doctor Who (`WHO`) e Magic 2015 (`M15`), além de busca em tempo real na API do Scryfall na tela de Decks.
+- **474 Cards Reais + 48 Decks Prontos (36 Padrão + 12 Commander):** Inclui 1 deck de cada cor (Branco, Azul, Preto, Vermelho e Verde) para **Final Fantasy**, **Spider-Man**, **Senhor dos Anéis**, **Fallout**, **Assassin's Creed** e **Warhammer 40K** (com filtros por Collab e Cor no Jogo Livre), além de **Doctor Who**, **Magic 2015** e busca ao vivo na API do Scryfall na tela de Decks.
 - **Motor Completo de Magic + Commander:**
   - Fases oficiais, auto-tap inteligente de mana, 15 palavras-chave (*Voar*, *Alcance*, *Iniciativa*, *Golpe Duplo*, *Atropelar*, *Vínculo com a Vida*, *Toque Mortífero*, *Vigilância*, *Ímpeto*, *Ameaçar*, *Indestrutível*, *Resistência à Magia*, *Lampejo*, *Defensor*, *Salvaguarda*), Equipamentos e Planeswalkers com habilidades de Lealdade (`+` / `-`).
   - **Seletor Interativo de Terrenos:** cartas de busca como *Cultivate* (1 no campo + 1 na mão), *Rampant Growth*, *Nissa's Expedition* (2 no campo), *Harrow* e *Explore* (+1 terreno extra no turno) funcionam fielmente às regras.

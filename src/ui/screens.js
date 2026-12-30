@@ -39,7 +39,7 @@
       );
     }).join('');
 
-    const cmdSelector = cmdDecks.slice(0, 4).map(function (d) {
+    const cmdSelector = cmdDecks.map(function (d) {
       const sel = d.id === profile.selectedCommanderDeckId ? ' selected' : '';
       return (
         '<button class="m15-choice' + sel + '" data-pick-camp-cmd="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '">' +
@@ -111,6 +111,15 @@
   function renderSkirmish(app, sk) {
     const profile = app.getProfile();
     const allDecks = MtgGame.Storage.getStandardDecks(profile);
+    const collabFilter = sk.collabFilter || 'ALL';
+    const colorFilter = sk.colorFilter || 'ALL';
+    const collabList = ['ALL', 'Final Fantasy', 'Spider-Man', 'Lord of the Rings', 'Fallout', "Assassin's Creed", 'Warhammer 40K', 'Magic 2015'];
+
+    const matchDeck = function (d) {
+      if (collabFilter !== 'ALL' && d.collab !== collabFilter) return false;
+      if (colorFilter !== 'ALL' && (!d.colors || d.colors.indexOf(colorFilter) === -1)) return false;
+      return true;
+    };
 
     const diffCards = Object.keys(MtgGame.DIFFICULTIES).map(function (k) {
       const d = MtgGame.DIFFICULTIES[k];
@@ -125,8 +134,9 @@
       );
     }).join('');
 
-    const playerDecks = allDecks.map(function (d) {
-      const unlocked = sk.unlockAll || d.id === 'deck-custom-std' || profile.unlockedDecks.indexOf(d.id) !== -1;
+    const filteredPlayer = allDecks.filter(matchDeck);
+    const playerDecks = (filteredPlayer.length ? filteredPlayer : allDecks).map(function (d) {
+      const unlocked = sk.unlockAll || d.unlockedByDefault || d.id === 'deck-custom-std' || profile.unlockedDecks.indexOf(d.id) !== -1;
       const art = cardArt(d.heroCardId || 'cloud-ex-soldier');
       return (
         '<button class="m15-choice deck-art-choice' + (sk.playerDeckId === d.id ? ' selected' : '') + (unlocked ? '' : ' disabled') + '" data-sk-pdeck="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '" ' + (unlocked ? '' : 'disabled') + '>' +
@@ -140,7 +150,8 @@
       );
     }).join('');
 
-    const botDecks = MtgGame.DECKS.map(function (d) {
+    const filteredBot = MtgGame.DECKS.filter(matchDeck);
+    const botDecks = (filteredBot.length ? filteredBot : MtgGame.DECKS).map(function (d) {
       const art = cardArt(d.heroCardId || 'garruk-apex-predator');
       return (
         '<button class="m15-choice deck-art-choice' + (sk.botDeckId === d.id ? ' selected' : '') + '" data-sk-bdeck="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '">' +
@@ -161,26 +172,45 @@
       { id: 'boss', name: 'Chefe Implacável' }
     ];
 
+    const filterHtml =
+      '<div class="m15-panel" style="margin-bottom:16px;">' +
+        '<div class="zone-mini-label"><span>FILTRAR DECKS POR COLLAB &amp; COR (' + allDecks.length + ' DECKS DISPONÍVEIS)</span></div>' +
+        '<div class="filter-bar" style="margin-top:8px;">' +
+          collabList.map(function (c) {
+            return '<button class="btn btn-sm ' + (collabFilter === c ? 'btn-primary' : '') + '" data-sk-collab="' + esc(c) + '">' + (c === 'ALL' ? 'Todas Collabs' : esc(c)) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="filter-bar" style="margin-top:6px;">' +
+          '<button class="btn btn-sm ' + (colorFilter === 'ALL' ? 'btn-gold' : '') + '" data-sk-color="ALL">Todas Cores</button>' +
+          ['W', 'U', 'B', 'R', 'G'].map(function (m) {
+            const label = MtgGame.MANA_COLORS[m] ? MtgGame.MANA_COLORS[m].name : m;
+            return '<button class="btn btn-sm ' + (colorFilter === m ? 'btn-gold' : '') + '" data-sk-color="' + m + '">' + MtgGame.manaImg(m, 'inline') + ' ' + label + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+
     return (
       '<div class="container">' +
-        '<div class="m15-page-kicker">DUELO CONSTRUÍDO · 20 PONTOS DE VIDA</div>' +
+        '<div class="m15-page-kicker">DUELO CONSTRUÍDO · 20 PONTOS DE VIDA · ' + allDecks.length + ' DECKS</div>' +
         '<h2 class="section-title">JOGO LIVRE CONTRA IA</h2>' +
-        '<p class="section-sub">Monte confrontos livres entre Final Fantasy, Spider-Man, O Senhor dos Anéis e Magic 2015.</p>' +
+        '<p class="section-sub">Confrontos entre Final Fantasy, Spider-Man, Senhor dos Anéis, Fallout, Assassin\'s Creed, Warhammer 40K e Magic 2015 — incluindo 1 deck de cada cor para cada collab!</p>' +
 
         '<div class="m15-panel" style="margin-bottom:16px;">' +
           '<div class="zone-mini-label"><span>1. DIFICULDADE DO PLANESWALKER BOT</span><span>4 NÍVEIS</span></div>' +
           '<div class="diff-grid">' + diffCards + '</div>' +
         '</div>' +
 
+        filterHtml +
+
         '<div class="setup-grid">' +
           '<div class="m15-panel">' +
-            '<div class="zone-mini-label"><span>2. SEU DECK</span><label style="cursor:pointer;color:#f59e0b;"><input type="checkbox" id="sk-unlock-all" ' + (sk.unlockAll ? 'checked' : '') + '> Liberar todos os decks</label></div>' +
-            '<div class="deck-stack-list">' + playerDecks + '</div>' +
+            '<div class="zone-mini-label"><span>2. SEU DECK</span><label style="cursor:pointer;color:var(--t-accent);"><input type="checkbox" id="sk-unlock-all" ' + (sk.unlockAll ? 'checked' : '') + '> Liberar todos</label></div>' +
+            '<div class="deck-stack-list deck-scroll-box">' + playerDecks + '</div>' +
           '</div>' +
 
           '<div class="m15-panel">' +
             '<div class="zone-mini-label"><span>3. DECK &amp; ESTILO DO OPONENTE</span></div>' +
-            '<div class="deck-stack-list">' + botDecks + '</div>' +
+            '<div class="deck-stack-list deck-scroll-box">' + botDecks + '</div>' +
             '<div class="zone-mini-label" style="margin-top:14px;"><span>PERSONALIDADE DA IA</span></div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">' +
               personalities.map(function (p) {
@@ -188,7 +218,7 @@
               }).join('') +
             '</div>' +
             '<div class="zone-mini-label" style="margin-top:14px;"><span>QUEM COMEÇA?</span></div>' +
-            '<div style="display:flex;gap:6px;margin-top:8px;">' +
+            '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">' +
               '<button class="btn btn-sm ' + (sk.first === 'random' ? 'btn-gold' : '') + '" data-sk-first="random">Sorteio (d20)</button>' +
               '<button class="btn btn-sm ' + (sk.first === '0' ? 'btn-gold' : '') + '" data-sk-first="0">Você começa</button>' +
               '<button class="btn btn-sm ' + (sk.first === '1' ? 'btn-gold' : '') + '" data-sk-first="1">Bot começa</button>' +
@@ -197,7 +227,7 @@
         '</div>' +
 
         '<div style="display:flex;justify-content:flex-end;">' +
-          '<button class="btn btn-primary btn-lg" data-start-skirmish="1">' + ic('crossed-swords') + ' INICIAR DUELO NA ARENA 3D</button>' +
+          '<button class="btn btn-primary btn-lg" data-start-skirmish="1">' + ic('crossed-swords') + ' INICIAR DUELO NA ARENA</button>' +
         '</div>' +
       '</div>'
     );

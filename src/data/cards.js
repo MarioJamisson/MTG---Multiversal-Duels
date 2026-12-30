@@ -959,6 +959,50 @@
     "oraclePt": "Ameaçar."
   },
   {
+    "id": "evie-frye",
+    "scryfallId": "62f1ff84-d363-4aa2-b884-e9640cf62537",
+    "name": "Evie Frye",
+    "fullName": "Evie Frye",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Human Assassin",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 2,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Partner with Jacob Frye (When this creature enters, target player may put Jacob into their hand from their library, then shuffle.) {1}, {T}: Draw a card, then discard a card. When you discard a creature card this way, target creature you control can't be blocked this turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/6/2/62f1ff84-d363-4aa2-b884-e9640cf62537.jpg?1783910982",
+    "art": "https://cards.scryfall.io/art_crop/front/6/2/62f1ff84-d363-4aa2-b884-e9640cf62537.jpg?1783910982",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Humano Assassino",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/1)."
+  },
+  {
     "id": "ezio-auditore-da-firenze",
     "scryfallId": "dae9ee75-30b8-4e24-af8b-031c816d3221",
     "name": "Ezio Auditore da Firenze",
@@ -1173,6 +1217,98 @@
     "oraclePt": "Ímpeto.\nAo atacar: causa 2 de dano ao oponente."
   },
   {
+    "id": "leonardo-da-vinci",
+    "scryfallId": "283d04a5-3639-42de-b940-ffa7e609e527",
+    "name": "Leonardo da Vinci",
+    "fullName": "Leonardo da Vinci",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Human Artificer",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 3,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "{3}{U}{U}: Until end of turn, Thopters you control have base power and toughness X/X, where X is the number of cards in your hand. {2}{U}, {T}: Draw a card, then discard a card. If the discarded card was an artifact card, exile it from your graveyard. If you do, create a token that's a copy of it, except it's a 0/2 Thopter artifact creature with flying in addition to its other types.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/2/8/283d04a5-3639-42de-b940-ffa7e609e527.jpg?1783910982",
+    "art": "https://cards.scryfall.io/art_crop/front/2/8/283d04a5-3639-42de-b940-ffa7e609e527.jpg?1783910982",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Humano Artífice",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (3/3)."
+  },
+  {
+    "id": "alexios-deimos-of-kosmos",
+    "scryfallId": "e81b94b2-4052-4686-a788-9baf0fa0f81a",
+    "name": "Alexios, Deimos of Kosmos",
+    "fullName": "Alexios, Deimos of Kosmos",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{3}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Human Berserker",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 4,
+    "toughness": 4,
+    "loyalty": null,
+    "keywords": [
+      "Trample"
+    ],
+    "oracleText": "Trample Alexios attacks each combat if able, can't be sacrificed, and can't attack its owner. At the beginning of each player's upkeep, that player gains control of Alexios, untaps it, and puts a +1/+1 counter on it. It gains haste until end of turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/e/8/e81b94b2-4052-4686-a788-9baf0fa0f81a.jpg?1783910980",
+    "art": "https://cards.scryfall.io/art_crop/front/e/8/e81b94b2-4052-4686-a788-9baf0fa0f81a.jpg?1783910980",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Humano Furioso",
+    "keywordsPt": [
+      "Atropelar"
+    ],
+    "oraclePt": "Atropelar."
+  },
+  {
     "id": "haytham-kenway",
     "scryfallId": "73468f53-7de5-4a64-8f83-c0376f1d1f3f",
     "name": "Haytham Kenway",
@@ -1217,6 +1353,57 @@
     "typeLinePt": "Criatura Lendária — Humano Cavaleiro",
     "keywordsPt": [],
     "oraclePt": "Criatura de combate (3/3)."
+  },
+  {
+    "id": "layla-hassan",
+    "scryfallId": "2278d97e-791a-4843-a385-65bac79bde7a",
+    "name": "Layla Hassan",
+    "fullName": "Layla Hassan",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{3}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Human Assassin",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 3,
+    "toughness": 4,
+    "loyalty": null,
+    "keywords": [
+      "First strike"
+    ],
+    "oracleText": "First strike When Layla Hassan enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/2/2/2278d97e-791a-4843-a385-65bac79bde7a.jpg?1783910987",
+    "art": "https://cards.scryfall.io/art_crop/front/2/2/2278d97e-791a-4843-a385-65bac79bde7a.jpg?1783910987",
+    "effect": {
+      "kind": "creature",
+      "etb": {
+        "damageOpp": 2
+      }
+    },
+    "typeLinePt": "Criatura Lendária — Humano Assassino",
+    "keywordsPt": [
+      "Iniciativa"
+    ],
+    "oraclePt": "Iniciativa.\nAo entrar no campo: causa 2 de dano ao oponente."
   },
   {
     "id": "roshan-hidden-magister",
@@ -1418,6 +1605,54 @@
       "Toque Mortífero"
     ],
     "oraclePt": "Toque Mortífero.\nAo atacar: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV); compre 1 carta."
+  },
+  {
+    "id": "surtr-fiery-j-tun",
+    "scryfallId": "be38985c-f7a9-4885-9035-09390b4b754a",
+    "name": "Surtr, Fiery Jötun",
+    "fullName": "Surtr, Fiery Jötun",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{3}{R}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 2,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Giant God Warrior",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 5,
+    "toughness": 5,
+    "loyalty": null,
+    "keywords": [
+      "Trample"
+    ],
+    "oracleText": "Trample (This creature can deal excess combat damage to the player it's attacking.) Whenever you cast a historic spell, Surtr deals 3 damage to any target. (Artifacts, legendaries, and Sagas are historic.)",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/b/e/be38985c-f7a9-4885-9035-09390b4b754a.jpg?1783910891",
+    "art": "https://cards.scryfall.io/art_crop/front/b/e/be38985c-f7a9-4885-9035-09390b4b754a.jpg?1783910891",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Giant Deus Guerreiro",
+    "keywordsPt": [
+      "Atropelar"
+    ],
+    "oraclePt": "Atropelar."
   },
   {
     "id": "eivor-wolf-kissed",
@@ -4596,6 +4831,56 @@
     "oraclePt": "Criatura de combate (0/2)."
   },
   {
+    "id": "hobgoblin-mantled-marauder",
+    "scryfallId": "50716fe3-7a19-431e-8758-984fc48d714e",
+    "name": "Hobgoblin, Mantled Marauder",
+    "fullName": "Hobgoblin, Mantled Marauder",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{1}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Goblin Human Villain",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 1,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [
+      "Flying",
+      "Haste"
+    ],
+    "oracleText": "Flying, haste Whenever you discard a card, Hobgoblin gets +2/+0 until end of turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/5/0/50716fe3-7a19-431e-8758-984fc48d714e.jpg?1783905338",
+    "art": "https://cards.scryfall.io/art_crop/front/5/0/50716fe3-7a19-431e-8758-984fc48d714e.jpg?1783905338",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Goblin Humano Vilão",
+    "keywordsPt": [
+      "Voar",
+      "Ímpeto"
+    ],
+    "oraclePt": "Voar, Ímpeto."
+  },
+  {
     "id": "miles-morales",
     "scryfallId": "9f8b4d9b-208a-4673-a617-5e3edd069c33",
     "name": "Miles Morales",
@@ -5028,6 +5313,53 @@
     "oraclePt": "Voar."
   },
   {
+    "id": "spiders-man-heroic-horde",
+    "scryfallId": "1183262e-1f02-46b3-8cfa-fe30e0016c11",
+    "name": "Spiders-Man, Heroic Horde",
+    "fullName": "Spiders-Man, Heroic Horde",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{1}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Spider Hero",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 2,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Web-slinging {4}{G}{G} (You may cast this spell for {4}{G}{G} if you also return a tapped creature you control to its owner's hand.) When Spiders-Man enters, if they were cast using web-slinging, you gain 3 life and create two 2/1 green Spider creature tokens with reach.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/1/1/1183262e-1f02-46b3-8cfa-fe30e0016c11.jpg?1783905323",
+    "art": "https://cards.scryfall.io/art_crop/front/1/1/1183262e-1f02-46b3-8cfa-fe30e0016c11.jpg?1783905323",
+    "effect": {
+      "kind": "creature",
+      "etb": {
+        "heal": 2
+      }
+    },
+    "typeLinePt": "Criatura Lendária — Aranha Herói",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo: você ganha +2 pontos de vida."
+  },
+  {
     "id": "agent-venom",
     "scryfallId": "f5f80d82-d64c-466f-8874-9cfb00469f02",
     "name": "Agent Venom",
@@ -5285,6 +5617,50 @@
     "oraclePt": "Vigilância.\nAo entrar no campo: todas as suas criaturas recebem +1/+1."
   },
   {
+    "id": "j-jonah-jameson",
+    "scryfallId": "9ee905d6-b647-4eb1-a8d9-89add9bafc31",
+    "name": "J. Jonah Jameson",
+    "fullName": "J. Jonah Jameson",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Human Citizen",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When J. Jonah Jameson enters, suspect up to one target creature. (A suspected creature has menace and can't block.) Whenever a creature you control with menace attacks, create a Treasure token.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/9/e/9ee905d6-b647-4eb1-a8d9-89add9bafc31.jpg?1783905336",
+    "art": "https://cards.scryfall.io/art_crop/front/9/e/9ee905d6-b647-4eb1-a8d9-89add9bafc31.jpg?1783905336",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Humano Cidadão",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/2)."
+  },
+  {
     "id": "mj-rising-star",
     "scryfallId": "46734558-4af4-4773-8c13-59e110bacae9",
     "name": "MJ, Rising Star",
@@ -5383,6 +5759,50 @@
     "oraclePt": "Ameaçar."
   },
   {
+    "id": "sandman-shifting-scoundrel",
+    "scryfallId": "609ac18c-ec58-4fa7-bbee-3912a69d0ec6",
+    "name": "Sandman, Shifting Scoundrel",
+    "fullName": "Sandman, Shifting Scoundrel",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{1}{G}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 2,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 3,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Sand Elemental Villain",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 3,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Sandman's power and toughness are each equal to the number of lands you control. Sandman can't be blocked by creatures with power 2 or less. {3}{G}{G}: Return this card and target land card from your graveyard to the battlefield tapped.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/6/0/609ac18c-ec58-4fa7-bbee-3912a69d0ec6.jpg?1783905324",
+    "art": "https://cards.scryfall.io/art_crop/front/6/0/609ac18c-ec58-4fa7-bbee-3912a69d0ec6.jpg?1783905324",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Sand Elemental Vilão",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (3/3)."
+  },
+  {
     "id": "sensational-spider-man",
     "scryfallId": "7a938fa9-cba2-4773-9be9-db1e37aa001f",
     "name": "Sensational Spider-Man",
@@ -5421,6 +5841,142 @@
     "rarity": "rare",
     "img": "https://cards.scryfall.io/normal/front/7/a/7a938fa9-cba2-4773-9be9-db1e37aa001f.jpg?1783905366",
     "art": "https://cards.scryfall.io/art_crop/front/7/a/7a938fa9-cba2-4773-9be9-db1e37aa001f.jpg?1783905366",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (3/3)."
+  },
+  {
+    "id": "silver-sable-mercenary-leader",
+    "scryfallId": "cf0d4116-acee-4d9a-985c-396d10e03838",
+    "name": "Silver Sable, Mercenary Leader",
+    "fullName": "Silver Sable, Mercenary Leader",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{2}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Human Mercenary Hero",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 2,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When Silver Sable enters, put a +1/+1 counter on another target creature. Whenever Silver Sable attacks, target modified creature you control gains lifelink until end of turn. (Equipment, Auras you control, and counters are modifications.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/c/f/cf0d4116-acee-4d9a-985c-396d10e03838.jpg?1783905363",
+    "art": "https://cards.scryfall.io/art_crop/front/c/f/cf0d4116-acee-4d9a-985c-396d10e03838.jpg?1783905363",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Humano Mercenário Herói",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/3)."
+  },
+  {
+    "id": "spider-gwen-free-spirit",
+    "scryfallId": "3bc04fa7-6265-4549-91f6-eebdcd67398a",
+    "name": "Spider-Gwen, Free Spirit",
+    "fullName": "Spider-Gwen, Free Spirit",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Spider Human Hero",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 2,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [
+      "Reach"
+    ],
+    "oracleText": "Reach Whenever Spider-Gwen becomes tapped, you may discard a card. If you do, draw a card.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/3/b/3bc04fa7-6265-4549-91f6-eebdcd67398a.jpg?1783905333",
+    "art": "https://cards.scryfall.io/art_crop/front/3/b/3bc04fa7-6265-4549-91f6-eebdcd67398a.jpg?1783905333",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
+    "keywordsPt": [
+      "Alcance"
+    ],
+    "oraclePt": "Alcance."
+  },
+  {
+    "id": "spider-man-web-slinger",
+    "scryfallId": "897418bc-df8c-4c97-b6bf-7c9133a8a577",
+    "name": "Spider-Man, Web-Slinger",
+    "fullName": "Spider-Man, Web-Slinger",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{2}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Spider Human Hero",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 3,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Web-slinging {W} (You may cast this spell for {W} if you also return a tapped creature you control to its owner's hand.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/8/9/897418bc-df8c-4c97-b6bf-7c9133a8a577.jpg?1783905360",
+    "art": "https://cards.scryfall.io/art_crop/front/8/9/897418bc-df8c-4c97-b6bf-7c9133a8a577.jpg?1783905360",
     "effect": {
       "kind": "creature"
     },
@@ -5681,6 +6237,54 @@
     "oraclePt": "Toque Mortífero, Voar."
   },
   {
+    "id": "lizard-connors-s-curse",
+    "scryfallId": "6add5d2a-950e-4bee-9850-e68f5f6d6142",
+    "name": "Lizard, Connors's Curse",
+    "fullName": "Lizard, Connors's Curse",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{2}{G}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 2,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Lizard Villain",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 5,
+    "toughness": 5,
+    "loyalty": null,
+    "keywords": [
+      "Trample"
+    ],
+    "oracleText": "Trample Lizard Formula — When Lizard, Connors's Curse enters, up to one other target creature loses all abilities and becomes a green Lizard creature with base power and toughness 4/4.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/6/a/6add5d2a-950e-4bee-9850-e68f5f6d6142.jpg?1783905326",
+    "art": "https://cards.scryfall.io/art_crop/front/6/a/6add5d2a-950e-4bee-9850-e68f5f6d6142.jpg?1783905326",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Lizard Vilão",
+    "keywordsPt": [
+      "Atropelar"
+    ],
+    "oraclePt": "Atropelar."
+  },
+  {
     "id": "lyla-holographic-assistant",
     "scryfallId": "26ea86d7-34f8-4358-8fdf-a18e53397755",
     "name": "Lyla, Holographic Assistant",
@@ -5723,6 +6327,145 @@
     "typeLinePt": "Criatura Artefato Lendária — Ilusão Conselheiro",
     "keywordsPt": [],
     "oraclePt": "Criatura de combate (2/2)."
+  },
+  {
+    "id": "morlun-devourer-of-spiders",
+    "scryfallId": "1beb2eb9-90b5-43ba-8b04-cfce7dcb744b",
+    "name": "Morlun, Devourer of Spiders",
+    "fullName": "Morlun, Devourer of Spiders",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{X}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Vampire Villain",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 2,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [
+      "Lifelink"
+    ],
+    "oracleText": "Lifelink Morlun enters with X +1/+1 counters on him. When Morlun enters, he deals X damage to target opponent.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/1/b/1beb2eb9-90b5-43ba-8b04-cfce7dcb744b.jpg?1783905345",
+    "art": "https://cards.scryfall.io/art_crop/front/1/b/1beb2eb9-90b5-43ba-8b04-cfce7dcb744b.jpg?1783905345",
+    "effect": {
+      "kind": "creature",
+      "etb": {
+        "damageOpp": 2
+      }
+    },
+    "typeLinePt": "Criatura Lendária — Vampire Vilão",
+    "keywordsPt": [
+      "Vínculo com a Vida"
+    ],
+    "oraclePt": "Vínculo com a Vida.\nAo entrar no campo: causa 2 de dano ao oponente."
+  },
+  {
+    "id": "mysterio-master-of-illusion",
+    "scryfallId": "facbd96f-c088-4377-b740-5e0fe99102bb",
+    "name": "Mysterio, Master of Illusion",
+    "fullName": "Mysterio, Master of Illusion",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{3}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Human Villain",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 3,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When Mysterio enters, create a 3/3 blue Illusion Villain creature token for each nontoken Villain you control. Exile those tokens when Mysterio leaves the battlefield.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/f/a/facbd96f-c088-4377-b740-5e0fe99102bb.jpg?1783905353",
+    "art": "https://cards.scryfall.io/art_crop/front/f/a/facbd96f-c088-4377-b740-5e0fe99102bb.jpg?1783905353",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Humano Vilão",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (3/3)."
+  },
+  {
+    "id": "spider-uk",
+    "scryfallId": "6beb4548-1fab-4b9e-bf24-f7b9aadecc87",
+    "name": "Spider-UK",
+    "fullName": "Spider-UK",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{3}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Spider Human Hero",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 3,
+    "toughness": 4,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Web-slinging {2}{W} (You may cast this spell for {2}{W} if you also return a tapped creature you control to its owner's hand.) At the beginning of your end step, if two or more creatures entered the battlefield under your control this turn, you draw a card and gain 2 life.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/6/b/6beb4548-1fab-4b9e-bf24-f7b9aadecc87.jpg?1783905359",
+    "art": "https://cards.scryfall.io/art_crop/front/6/b/6beb4548-1fab-4b9e-bf24-f7b9aadecc87.jpg?1783905359",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (3/4)."
   },
   {
     "id": "superior-spider-man",
@@ -6244,6 +6987,54 @@
     "oraclePt": "Criatura de combate (4/4)."
   },
   {
+    "id": "spider-man-noir",
+    "scryfallId": "bc64366c-2691-48cd-bb4b-a4b088c6f16b",
+    "name": "Spider-Man Noir",
+    "fullName": "Spider-Man Noir",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{4}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Spider Human Hero",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 4,
+    "toughness": 4,
+    "loyalty": null,
+    "keywords": [
+      "Menace"
+    ],
+    "oracleText": "Menace Whenever a creature you control attacks alone, put a +1/+1 counter on it. Then surveil X, where X is the number of counters on it. (Look at the top X cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/b/c/bc64366c-2691-48cd-bb4b-a4b088c6f16b.jpg?1783905339",
+    "art": "https://cards.scryfall.io/art_crop/front/b/c/bc64366c-2691-48cd-bb4b-a4b088c6f16b.jpg?1783905339",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
+    "keywordsPt": [
+      "Ameaçar"
+    ],
+    "oraclePt": "Ameaçar."
+  },
+  {
     "id": "spider-man-brooklyn-visionary",
     "scryfallId": "e19929bc-cbe1-4970-952d-8e9d0193ddce",
     "name": "Spider-Man, Brooklyn Visionary",
@@ -6387,6 +7178,58 @@
       "Atropelar"
     ],
     "oraclePt": "Vigilância, Atropelar."
+  },
+  {
+    "id": "spider-rex-daring-dino",
+    "scryfallId": "5b6e0bea-f126-4adb-8808-901950a77c7b",
+    "name": "Spider-Rex, Daring Dino",
+    "fullName": "Spider-Rex, Daring Dino",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{4}{G}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 2,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Legendary Creature — Spider Dinosaur Hero",
+    "isLegendary": true,
+    "canBeCommander": true,
+    "power": 6,
+    "toughness": 6,
+    "loyalty": null,
+    "keywords": [
+      "Reach",
+      "Trample",
+      "Ward"
+    ],
+    "oracleText": "Reach, trample Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/5/b/5b6e0bea-f126-4adb-8808-901950a77c7b.jpg?1783905322",
+    "art": "https://cards.scryfall.io/art_crop/front/5/b/5b6e0bea-f126-4adb-8808-901950a77c7b.jpg?1783905322",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Lendária — Aranha Dinosaur Herói",
+    "keywordsPt": [
+      "Alcance",
+      "Atropelar",
+      "Salvaguarda"
+    ],
+    "oraclePt": "Alcance, Atropelar, Salvaguarda."
   },
   {
     "id": "venom-eddie-brock",
@@ -6944,6 +7787,510 @@
     "oraclePt": "Golpe Duplo.\nAo entrar no campo: compre 1 carta; cria uma ficha Astartes 2/2 com Vigilância."
   },
   {
+    "id": "assassin-initiate",
+    "scryfallId": "3ce4e330-d878-48f3-b9fe-3158d69f2da2",
+    "name": "Assassin Initiate",
+    "fullName": "Assassin Initiate",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Assassin",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "{1}: This creature gains your choice of flying, deathtouch, or lifelink until end of turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/3/c/3ce4e330-d878-48f3-b9fe-3158d69f2da2.jpg?1783910982",
+    "art": "https://cards.scryfall.io/art_crop/front/3/c/3ce4e330-d878-48f3-b9fe-3158d69f2da2.jpg?1783910982",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Assassino",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (1/1)."
+  },
+  {
+    "id": "fatal-push",
+    "scryfallId": "e6949e85-2db2-43a7-93bd-485c7b196298",
+    "name": "Fatal Push",
+    "fullName": "Fatal Push",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Destroy target creature if it has mana value 2 or less. Revolt — Destroy that creature if it has mana value 4 or less instead if a permanent left the battlefield under your control this turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/e/6/e6949e85-2db2-43a7-93bd-485c7b196298.jpg?1783910959",
+    "art": "https://cards.scryfall.io/art_crop/front/e/6/e6949e85-2db2-43a7-93bd-485c7b196298.jpg?1783910959",
+    "effect": {
+      "kind": "destroy",
+      "target": "creature"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Destrói a criatura alvo."
+  },
+  {
+    "id": "hidden-footblade",
+    "scryfallId": "e188fe5a-92ac-4c1c-a9a4-2dd5912cc14e",
+    "name": "Hidden Footblade",
+    "fullName": "Hidden Footblade",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Equipment",
+    "typeLine": "Artifact — Equipment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [
+      "Flash"
+    ],
+    "oracleText": "Flash When this Equipment enters, attach it to target creature you control. That creature gains first strike until end of turn. Equipped creature gets +1/+0 and has haste. Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/e/1/e188fe5a-92ac-4c1c-a9a4-2dd5912cc14e.jpg?1783910977",
+    "art": "https://cards.scryfall.io/art_crop/front/e/1/e188fe5a-92ac-4c1c-a9a4-2dd5912cc14e.jpg?1783910977",
+    "effect": {
+      "kind": "equipment",
+      "equipCost": 2,
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Artefato — Equipamento",
+    "keywordsPt": [
+      "Lampejo"
+    ],
+    "oraclePt": "Lampejo.\nEquipar {2}: A criatura equipada recebe +2/+2."
+  },
+  {
+    "id": "reconnaissance",
+    "scryfallId": "f203ce7d-a079-44b8-bfda-4c63ec79b82d",
+    "name": "Reconnaissance",
+    "fullName": "Reconnaissance",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "{0}: Remove target attacking creature you control from combat and untap it. (If you activate during end of combat, the creature will untap after it deals combat damage.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/f/2/f203ce7d-a079-44b8-bfda-4c63ec79b82d.jpg?1783910962",
+    "art": "https://cards.scryfall.io/art_crop/front/f/2/f203ce7d-a079-44b8-bfda-4c63ec79b82d.jpg?1783910962",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "spartan-veteran",
+    "scryfallId": "b16fba05-25d7-4495-a9f6-cec6b3aabbbd",
+    "name": "Spartan Veteran",
+    "fullName": "Spartan Veteran",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Soldier",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "During your turn, this creature has first strike. (It deals combat damage before creatures without first strike.) {2}: This creature gets +1/+0 until end of turn.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/b/1/b16fba05-25d7-4495-a9f6-cec6b3aabbbd.jpg?1783910892",
+    "art": "https://cards.scryfall.io/art_crop/front/b/1/b16fba05-25d7-4495-a9f6-cec6b3aabbbd.jpg?1783910892",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Soldado",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (1/1)."
+  },
+  {
+    "id": "battlefield-improvisation",
+    "scryfallId": "d2cf2cd1-f7b3-4a23-a23a-6eb0af5451cf",
+    "name": "Battlefield Improvisation",
+    "fullName": "Battlefield Improvisation",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Target creature gets +2/+2 until end of turn. If that creature is attacking, you may attach any number of Equipment you control to it.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/d/2/d2cf2cd1-f7b3-4a23-a23a-6eb0af5451cf.jpg?1783910897",
+    "art": "https://cards.scryfall.io/art_crop/front/d/2/d2cf2cd1-f7b3-4a23-a23a-6eb0af5451cf.jpg?1783910897",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "cathartic-reunion",
+    "scryfallId": "55aaab05-db3b-4317-ae32-553c76f6bade",
+    "name": "Cathartic Reunion",
+    "fullName": "Cathartic Reunion",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "As an additional cost to cast this spell, discard two cards. Draw three cards.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/5/5/55aaab05-db3b-4317-ae32-553c76f6bade.jpg?1783910959",
+    "art": "https://cards.scryfall.io/art_crop/front/5/5/55aaab05-db3b-4317-ae32-553c76f6bade.jpg?1783910959",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "cover-of-darkness",
+    "scryfallId": "512263f7-975a-4107-b58f-6c8ec85e375e",
+    "name": "Cover of Darkness",
+    "fullName": "Cover of Darkness",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "As this enchantment enters, choose a creature type. Creatures of the chosen type have fear. (They can't be blocked except by artifact creatures and/or black creatures.)",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/5/1/512263f7-975a-4107-b58f-6c8ec85e375e.jpg?1783910960",
+    "art": "https://cards.scryfall.io/art_crop/front/5/1/512263f7-975a-4107-b58f-6c8ec85e375e.jpg?1783910960",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "go-for-the-throat",
+    "scryfallId": "4f95ad5d-d0c7-4a65-9e46-1d33abbf77aa",
+    "name": "Go for the Throat",
+    "fullName": "Go for the Throat",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Destroy target nonartifact creature.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/4/f/4f95ad5d-d0c7-4a65-9e46-1d33abbf77aa.jpg?1783910960",
+    "art": "https://cards.scryfall.io/art_crop/front/4/f/4f95ad5d-d0c7-4a65-9e46-1d33abbf77aa.jpg?1783910960",
+    "effect": {
+      "kind": "destroy",
+      "target": "creature"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Destrói a criatura alvo."
+  },
+  {
+    "id": "haystack",
+    "scryfallId": "46e791f0-297b-46bf-acd5-f62458009d76",
+    "name": "Haystack",
+    "fullName": "Haystack",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Artifact",
+    "typeLine": "Artifact",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "{2}, {T}: Target creature you control phases out. (Treat it and anything attached to it as though they don't exist until your next turn.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/4/6/46e791f0-297b-46bf-acd5-f62458009d76.jpg?1783910987",
+    "art": "https://cards.scryfall.io/art_crop/front/4/6/46e791f0-297b-46bf-acd5-f62458009d76.jpg?1783910987",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "headsplitter",
+    "scryfallId": "59fcbf2a-46d5-4371-b4eb-a8dbebe18dcc",
+    "name": "Headsplitter",
+    "fullName": "Headsplitter",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Equipment",
+    "typeLine": "Artifact — Equipment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this Equipment enters, create a 1/1 black Assassin creature token with menace, then attach this Equipment to it. Equipped creature gets +1/+0. Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/5/9/59fcbf2a-46d5-4371-b4eb-a8dbebe18dcc.jpg?1783910894",
+    "art": "https://cards.scryfall.io/art_crop/front/5/9/59fcbf2a-46d5-4371-b4eb-a8dbebe18dcc.jpg?1783910894",
+    "effect": {
+      "kind": "equipment",
+      "equipCost": 2,
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Artefato — Equipamento",
+    "keywordsPt": [],
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+  },
+  {
     "id": "hidden-blade",
     "scryfallId": "a07a488f-cb64-4f4c-9c2e-6cdb5d563f13",
     "name": "Hidden Blade",
@@ -6995,6 +8342,236 @@
     "oraclePt": "Lampejo.\nEquipar {2}: A criatura equipada recebe +2/+1 e Iniciativa e Toque Mortífero."
   },
   {
+    "id": "hookblade",
+    "scryfallId": "e17eca56-f658-410f-b505-8cbc87d4f253",
+    "name": "Hookblade",
+    "fullName": "Hookblade",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Equipment",
+    "typeLine": "Artifact — Equipment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this Equipment enters, attach it to target creature you control. Equipped creature gets +1/+0. During your turn, equipped creature has flying. Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/e/1/e17eca56-f658-410f-b505-8cbc87d4f253.jpg?1783910987",
+    "art": "https://cards.scryfall.io/art_crop/front/e/1/e17eca56-f658-410f-b505-8cbc87d4f253.jpg?1783910987",
+    "effect": {
+      "kind": "equipment",
+      "equipCost": 2,
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Artefato — Equipamento",
+    "keywordsPt": [],
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+  },
+  {
+    "id": "hunter-s-bow",
+    "scryfallId": "ca2765df-edff-4607-843c-8528d5d4fce9",
+    "name": "Hunter's Bow",
+    "fullName": "Hunter's Bow",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Equipment",
+    "typeLine": "Artifact — Equipment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this Equipment enters, attach it to target creature you control. That creature deals damage equal to its power to up to one target creature you don't control. Equipped creature has reach and ward {2}. Equip {1}",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/c/a/ca2765df-edff-4607-843c-8528d5d4fce9.jpg?1783910976",
+    "art": "https://cards.scryfall.io/art_crop/front/c/a/ca2765df-edff-4607-843c-8528d5d4fce9.jpg?1783910976",
+    "effect": {
+      "kind": "equipment",
+      "equipCost": 2,
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Artefato — Equipamento",
+    "keywordsPt": [],
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+  },
+  {
+    "id": "misthios-s-fury",
+    "scryfallId": "e34a45ab-793e-4198-8327-e13287e0b74c",
+    "name": "Misthios's Fury",
+    "fullName": "Misthios's Fury",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Misthios's Fury deals 3 damage to target creature. If you control an Equipment, Misthios's Fury also deals 2 damage to that creature's controller.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/e/3/e34a45ab-793e-4198-8327-e13287e0b74c.jpg?1783910892",
+    "art": "https://cards.scryfall.io/art_crop/front/e/3/e34a45ab-793e-4198-8327-e13287e0b74c.jpg?1783910892",
+    "effect": {
+      "kind": "damage",
+      "amount": 3,
+      "target": "any"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+  },
+  {
+    "id": "rest-in-peace",
+    "scryfallId": "98040e14-8182-4a94-9322-bbd967dc4dfe",
+    "name": "Rest in Peace",
+    "fullName": "Rest in Peace",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this enchantment enters, exile all graveyards. If a card or token would be put into a graveyard from anywhere, exile it instead.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/9/8/98040e14-8182-4a94-9322-bbd967dc4dfe.jpg?1783910962",
+    "art": "https://cards.scryfall.io/art_crop/front/9/8/98040e14-8182-4a94-9322-bbd967dc4dfe.jpg?1783910962",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "tax-collector",
+    "scryfallId": "a300b5af-9223-4e97-9d33-a9226bd900f3",
+    "name": "Tax Collector",
+    "fullName": "Tax Collector",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Advisor",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this creature enters, choose one — • Tax — Until your next turn, spells your opponents cast cost {1} more to cast. • Arrest — Detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/a/3/a300b5af-9223-4e97-9d33-a9226bd900f3.jpg?1783910985",
+    "art": "https://cards.scryfall.io/art_crop/front/a/3/a300b5af-9223-4e97-9d33-a9226bd900f3.jpg?1783910985",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Conselheiro",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/2)."
+  },
+  {
     "id": "the-animus",
     "scryfallId": "ad574010-01ee-4bbc-87c5-4b04338b6ef6",
     "name": "The Animus",
@@ -7035,6 +8612,515 @@
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
     "oraclePt": "{T}: Adiciona 1 mana de qualquer cor."
+  },
+  {
+    "id": "assassin-gauntlet",
+    "scryfallId": "a9ebdd18-7f07-417c-8f30-470c1f14dfae",
+    "name": "Assassin Gauntlet",
+    "fullName": "Assassin Gauntlet",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Equipment",
+    "typeLine": "Artifact — Equipment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this Equipment enters, attach it to up to one target creature you control. Tap all creatures target opponent controls. Equipped creature gets +1/+1 and has \"Whenever this creature deals combat damage to a player, draw a card, then discard a card.\" Equip {2}",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/a/9/a9ebdd18-7f07-417c-8f30-470c1f14dfae.jpg?1783910986",
+    "art": "https://cards.scryfall.io/art_crop/front/a/9/a9ebdd18-7f07-417c-8f30-470c1f14dfae.jpg?1783910986",
+    "effect": {
+      "kind": "equipment",
+      "equipCost": 2,
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Artefato — Equipamento",
+    "keywordsPt": [],
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+  },
+  {
+    "id": "ballad-of-the-black-flag",
+    "scryfallId": "2d6b1b2f-903c-438c-baba-a3b3e60b1d4f",
+    "name": "Ballad of the Black Flag",
+    "fullName": "Ballad of the Black Flag",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Saga",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.) I, II, III — Mill three cards. You may put a historic card from among them into your hand. (Artifacts, legendaries, and Sagas are historic.) IV — Historic spells you cast this turn cost {2} less to cast.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/2/d/2d6b1b2f-903c-438c-baba-a3b3e60b1d4f.jpg?1783910985",
+    "art": "https://cards.scryfall.io/art_crop/front/2/d/2d6b1b2f-903c-438c-baba-a3b3e60b1d4f.jpg?1783910985",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Saga",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "black-market-connections",
+    "scryfallId": "9bac8176-d0db-4397-820d-acbdd3264377",
+    "name": "Black Market Connections",
+    "fullName": "Black Market Connections",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "At the beginning of your first main phase, choose one or more — • Sell Contraband — Create a Treasure token. You lose 1 life. • Buy Information — Draw a card. You lose 2 life. • Hire a Mercenary — Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life. (It is every creature type.)",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/9/b/9bac8176-d0db-4397-820d-acbdd3264377.jpg?1783910961",
+    "art": "https://cards.scryfall.io/art_crop/front/9/b/9bac8176-d0db-4397-820d-acbdd3264377.jpg?1783910961",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "caduceus-staff-of-hermes",
+    "scryfallId": "2b60f18e-4709-4b91-a342-74eb3fca71e1",
+    "name": "Caduceus, Staff of Hermes",
+    "fullName": "Caduceus, Staff of Hermes",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Equipment",
+    "typeLine": "Legendary Artifact — Equipment",
+    "isLegendary": true,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Equipped creature has lifelink. As long as you have 30 or more life, equipped creature gets +5/+5 and has indestructible and \"Prevent all damage that would be dealt to this creature.\" Equip {W}{W}",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/2/b/2b60f18e-4709-4b91-a342-74eb3fca71e1.jpg?1783910988",
+    "art": "https://cards.scryfall.io/art_crop/front/2/b/2b60f18e-4709-4b91-a342-74eb3fca71e1.jpg?1783910988",
+    "effect": {
+      "kind": "equipment",
+      "equipCost": 2,
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Artefato Lendário — Equipamento",
+    "keywordsPt": [],
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+  },
+  {
+    "id": "fall-of-the-first-civilization",
+    "scryfallId": "85a8c84b-7d6c-4068-97b1-bc5dec46732c",
+    "name": "Fall of the First Civilization",
+    "fullName": "Fall of the First Civilization",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Saga",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) I — You and target opponent each draw two cards. II — Exile target artifact an opponent controls. III — Each player chooses three nonland permanents they control. Destroy all other nonland permanents.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/8/5/85a8c84b-7d6c-4068-97b1-bc5dec46732c.jpg?1783910987",
+    "art": "https://cards.scryfall.io/art_crop/front/8/5/85a8c84b-7d6c-4068-97b1-bc5dec46732c.jpg?1783910987",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Saga",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "loyal-inventor",
+    "scryfallId": "be1e598a-840c-4166-88a6-92a8b9958536",
+    "name": "Loyal Inventor",
+    "fullName": "Loyal Inventor",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Artificer",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [
+      "Vigilance"
+    ],
+    "oracleText": "Vigilance When this creature enters, you may search your library for an artifact card, reveal it, then shuffle. Put that card into your hand if you control an Assassin. Otherwise, put that card on top of your library.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/b/e/be1e598a-840c-4166-88a6-92a8b9958536.jpg?1783910982",
+    "art": "https://cards.scryfall.io/art_crop/front/b/e/be1e598a-840c-4166-88a6-92a8b9958536.jpg?1783910982",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Artífice",
+    "keywordsPt": [
+      "Vigilância"
+    ],
+    "oraclePt": "Vigilância."
+  },
+  {
+    "id": "monastery-raid",
+    "scryfallId": "3e2e91f0-3a4e-4388-9460-6756f758316b",
+    "name": "Monastery Raid",
+    "fullName": "Monastery Raid",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Freerunning {X}{R} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.) Exile the top two cards of your library. If this spell's freerunning cost was paid, exile the top X cards of your library instead. You may play the exiled cards until the end of your next turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/3/e/3e2e91f0-3a4e-4388-9460-6756f758316b.jpg?1783910977",
+    "art": "https://cards.scryfall.io/art_crop/front/3/e/3e2e91f0-3a4e-4388-9460-6756f758316b.jpg?1783910977",
+    "effect": {
+      "kind": "damage",
+      "amount": 3,
+      "target": "any"
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+  },
+  {
+    "id": "murder",
+    "scryfallId": "86d73f4c-0bbd-4616-81a6-102db6cd7db9",
+    "name": "Murder",
+    "fullName": "Murder",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Destroy target creature.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/8/6/86d73f4c-0bbd-4616-81a6-102db6cd7db9.jpg?1783910959",
+    "art": "https://cards.scryfall.io/art_crop/front/8/6/86d73f4c-0bbd-4616-81a6-102db6cd7db9.jpg?1783910959",
+    "effect": {
+      "kind": "destroy",
+      "target": "creature"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Destrói a criatura alvo."
+  },
+  {
+    "id": "palazzo-archers",
+    "scryfallId": "d37a14c4-5398-491b-8b37-8c4eeff3054f",
+    "name": "Palazzo Archers",
+    "fullName": "Palazzo Archers",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Archer",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [
+      "Reach"
+    ],
+    "oracleText": "Reach Whenever a creature with flying attacks you or a planeswalker you control, this creature deals damage equal to its power to that creature.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/d/3/d37a14c4-5398-491b-8b37-8c4eeff3054f.jpg?1783910975",
+    "art": "https://cards.scryfall.io/art_crop/front/d/3/d37a14c4-5398-491b-8b37-8c4eeff3054f.jpg?1783910975",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Archer",
+    "keywordsPt": [
+      "Alcance"
+    ],
+    "oraclePt": "Alcance."
+  },
+  {
+    "id": "royal-assassin",
+    "scryfallId": "0b18205d-cce3-4aef-90bd-06cfb4d8387f",
+    "name": "Royal Assassin",
+    "fullName": "Royal Assassin",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{1}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Assassin",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "{T}: Destroy target tapped creature.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/0/b/0b18205d-cce3-4aef-90bd-06cfb4d8387f.jpg?1783910958",
+    "art": "https://cards.scryfall.io/art_crop/front/0/b/0b18205d-cce3-4aef-90bd-06cfb4d8387f.jpg?1783910958",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Assassino",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (1/1)."
+  },
+  {
+    "id": "the-aesir-escape-valhalla",
+    "scryfallId": "2efbcea0-53ba-444d-b2e0-6d184f945f92",
+    "name": "The Aesir Escape Valhalla",
+    "fullName": "The Aesir Escape Valhalla",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Saga",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "(As this Saga enters and after your draw step, add a lore counter.) I — Exile a permanent card from your graveyard. You gain life equal to its mana value. II — Put a number of +1/+1 counters on target creature you control equal to the mana value of the exiled card. III — Return this Saga and the exiled card to their owner's hand.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/2/e/2efbcea0-53ba-444d-b2e0-6d184f945f92.jpg?1783910976",
+    "art": "https://cards.scryfall.io/art_crop/front/2/e/2efbcea0-53ba-444d-b2e0-6d184f945f92.jpg?1783910976",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Saga",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
   },
   {
     "id": "the-revelations-of-ezio",
@@ -7083,6 +9169,53 @@
     "oraclePt": "Ao entrar em campo, compre 1 carta.\nAo entrar em campo, destrói a maior criatura inimiga."
   },
   {
+    "id": "the-spear-of-leonidas",
+    "scryfallId": "160d6ce7-2452-41a2-aa70-41e1b8045c54",
+    "name": "The Spear of Leonidas",
+    "fullName": "The Spear of Leonidas",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Equipment",
+    "typeLine": "Legendary Artifact — Equipment",
+    "isLegendary": true,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever equipped creature attacks, choose one — • Bull Rush — It gains double strike until end of turn. • Summon — Create Phobos, a legendary 3/2 red Horse creature token. • Revelation — Discard two cards, then draw two cards. Equip {2}",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/1/6/160d6ce7-2452-41a2-aa70-41e1b8045c54.jpg?1783910977",
+    "art": "https://cards.scryfall.io/art_crop/front/1/6/160d6ce7-2452-41a2-aa70-41e1b8045c54.jpg?1783910977",
+    "effect": {
+      "kind": "equipment",
+      "equipCost": 2,
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Artefato Lendário — Equipamento",
+    "keywordsPt": [],
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+  },
+  {
     "id": "apple-of-eden-isu-relic",
     "scryfallId": "17dd0b7f-bd26-4a46-a7a1-bc65138d54ed",
     "name": "Apple of Eden, Isu Relic",
@@ -7123,6 +9256,648 @@
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
     "oraclePt": "Ao entrar no campo de batalha: compre 2 cartas; cause 2 de dano ao oponente."
+  },
+  {
+    "id": "become-anonymous",
+    "scryfallId": "f321777f-399b-4f80-9baf-da6a0aaa325a",
+    "name": "Become Anonymous",
+    "fullName": "Become Anonymous",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Exile target nontoken creature you own and the top two cards of your library in a face-down pile, shuffle that pile, then cloak those cards. They enter tapped. (To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/f/3/f321777f-399b-4f80-9baf-da6a0aaa325a.jpg?1783910985",
+    "art": "https://cards.scryfall.io/art_crop/front/f/3/f321777f-399b-4f80-9baf-da6a0aaa325a.jpg?1783910985",
+    "effect": {
+      "kind": "exile",
+      "target": "creature"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Exila a criatura alvo."
+  },
+  {
+    "id": "chain-assassination",
+    "scryfallId": "d4bcd9c9-5957-48ee-9c12-f659c5fd07d0",
+    "name": "Chain Assassination",
+    "fullName": "Chain Assassination",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Freerunning {1}{B} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.) Destroy target creature. If another creature died this turn, draw a card.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/d/4/d4bcd9c9-5957-48ee-9c12-f659c5fd07d0.jpg?1783910981",
+    "art": "https://cards.scryfall.io/art_crop/front/d/4/d4bcd9c9-5957-48ee-9c12-f659c5fd07d0.jpg?1783910981",
+    "effect": {
+      "kind": "destroy",
+      "target": "creature"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Destrói a criatura alvo."
+  },
+  {
+    "id": "coastal-piracy",
+    "scryfallId": "1bdc8ac7-a9aa-4323-84c9-fa0cade02bd1",
+    "name": "Coastal Piracy",
+    "fullName": "Coastal Piracy",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever a creature you control deals combat damage to an opponent, you may draw a card.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/1/b/1bdc8ac7-a9aa-4323-84c9-fa0cade02bd1.jpg?1783910961",
+    "art": "https://cards.scryfall.io/art_crop/front/1/b/1bdc8ac7-a9aa-4323-84c9-fa0cade02bd1.jpg?1783910961",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "crystal-skull-isu-spyglass",
+    "scryfallId": "b10fa72b-6742-4b65-8654-ac70b6240e38",
+    "name": "Crystal Skull, Isu Spyglass",
+    "fullName": "Crystal Skull, Isu Spyglass",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Artifact",
+    "typeLine": "Legendary Artifact",
+    "isLegendary": true,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "You may look at the top card of your library any time. You may play historic lands and cast historic spells from the top of your library. (Artifacts, legendaries, and Sagas are historic.) {T}: Add {U}.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/b/1/b10fa72b-6742-4b65-8654-ac70b6240e38.jpg?1783910985",
+    "art": "https://cards.scryfall.io/art_crop/front/b/1/b10fa72b-6742-4b65-8654-ac70b6240e38.jpg?1783910985",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato Lendário",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "desynchronization",
+    "scryfallId": "3ddd3561-0143-40b7-81bc-640a978b8b15",
+    "name": "Desynchronization",
+    "fullName": "Desynchronization",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{2}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Return each nonland permanent that's not historic to its owner's hand. (Artifacts, legendaries, and Sagas are historic.)",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/3/d/3ddd3561-0143-40b7-81bc-640a978b8b15.jpg?1783910985",
+    "art": "https://cards.scryfall.io/art_crop/front/3/d/3ddd3561-0143-40b7-81bc-640a978b8b15.jpg?1783910985",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "labyrinth-adversary",
+    "scryfallId": "ddc770fd-d513-420b-94f8-f2d28d8ed8d1",
+    "name": "Labyrinth Adversary",
+    "fullName": "Labyrinth Adversary",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{3}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Minotaur",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 4,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [
+      "Trample"
+    ],
+    "oracleText": "Trample (This creature can deal excess combat damage to the player it's attacking.) Whenever you attack, you may pay {1}{R}. When you do, target creature can't block this turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/d/d/ddc770fd-d513-420b-94f8-f2d28d8ed8d1.jpg?1783910893",
+    "art": "https://cards.scryfall.io/art_crop/front/d/d/ddc770fd-d513-420b-94f8-f2d28d8ed8d1.jpg?1783910893",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Minotaur",
+    "keywordsPt": [
+      "Atropelar"
+    ],
+    "oraclePt": "Atropelar."
+  },
+  {
+    "id": "origin-of-the-hidden-ones",
+    "scryfallId": "14da80cd-d0b8-4094-bfe7-28811d655f8b",
+    "name": "Origin of the Hidden Ones",
+    "fullName": "Origin of the Hidden Ones",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{3}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Saga",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) I — This Saga deals 4 damage to any target. II — Create two 1/1 black Assassin creature tokens with menace. III — Whenever an Assassin you control attacks this turn, create a 1/1 black Assassin creature token with menace that's tapped and attacking.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/1/4/14da80cd-d0b8-4094-bfe7-28811d655f8b.jpg?1783910978",
+    "art": "https://cards.scryfall.io/art_crop/front/1/4/14da80cd-d0b8-4094-bfe7-28811d655f8b.jpg?1783910978",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Saga",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "restart-sequence",
+    "scryfallId": "9a2b1b20-e5fd-4ccb-8529-12dbde0e0811",
+    "name": "Restart Sequence",
+    "fullName": "Restart Sequence",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{3}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Freerunning {1}{B} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.) Return target creature card from your graveyard to the battlefield.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/9/a/9a2b1b20-e5fd-4ccb-8529-12dbde0e0811.jpg?1783910980",
+    "art": "https://cards.scryfall.io/art_crop/front/9/a/9a2b1b20-e5fd-4ccb-8529-12dbde0e0811.jpg?1783910980",
+    "effect": {
+      "kind": "damage",
+      "amount": 3,
+      "target": "any"
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+  },
+  {
+    "id": "conspiracy",
+    "scryfallId": "fa3cbcbb-d865-42df-88e1-0c9bd24b5c79",
+    "name": "Conspiracy",
+    "fullName": "Conspiracy",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{3}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "As this enchantment enters, choose a creature type. Creatures you control are the chosen type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/f/a/fa3cbcbb-d865-42df-88e1-0c9bd24b5c79.jpg?1783910961",
+    "art": "https://cards.scryfall.io/art_crop/front/f/a/fa3cbcbb-d865-42df-88e1-0c9bd24b5c79.jpg?1783910961",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "eagle-vision",
+    "scryfallId": "5197e8d6-cbfe-4469-95e1-f17eeb4715f1",
+    "name": "Eagle Vision",
+    "fullName": "Eagle Vision",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{4}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Freerunning {1}{U} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.) Draw three cards.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/5/1/5197e8d6-cbfe-4469-95e1-f17eeb4715f1.jpg?1783910987",
+    "art": "https://cards.scryfall.io/art_crop/front/5/1/5197e8d6-cbfe-4469-95e1-f17eeb4715f1.jpg?1783910987",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "overpowering-attack",
+    "scryfallId": "e4ad338e-88ee-4919-aec4-320071a7cfb5",
+    "name": "Overpowering Attack",
+    "fullName": "Overpowering Attack",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{3}{R}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 2,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Freerunning {2}{R} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.) Untap all creatures you control that attacked this turn. If it's your main phase, there is an additional combat phase after this phase, followed by an additional main phase.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/e/4/e4ad338e-88ee-4919-aec4-320071a7cfb5.jpg?1783910978",
+    "art": "https://cards.scryfall.io/art_crop/front/e/4/e4ad338e-88ee-4919-aec4-320071a7cfb5.jpg?1783910978",
+    "effect": {
+      "kind": "damage",
+      "amount": 3,
+      "target": "any"
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+  },
+  {
+    "id": "viewpoint-synchronization",
+    "scryfallId": "b0f10999-c7c2-462e-bd75-e3710f7a3364",
+    "name": "Viewpoint Synchronization",
+    "fullName": "Viewpoint Synchronization",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{4}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Freerunning {2}{G} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.) Search your library for up to three basic land cards and reveal them. Put two of them onto the battlefield tapped and the other into your hand, then shuffle.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/b/0/b0f10999-c7c2-462e-bd75-e3710f7a3364.jpg?1783910975",
+    "art": "https://cards.scryfall.io/art_crop/front/b/0/b0f10999-c7c2-462e-bd75-e3710f7a3364.jpg?1783910975",
+    "effect": {
+      "kind": "damage",
+      "amount": 3,
+      "target": "any"
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+  },
+  {
+    "id": "what-must-be-done",
+    "scryfallId": "fe034544-e13f-45fc-ae43-83d0f399ed33",
+    "name": "What Must Be Done",
+    "fullName": "What Must Be Done",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{3}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Choose one — • Let the World Burn — Destroy all artifacts and creatures. • Release Juno — Return target historic permanent card from your graveyard to the battlefield. It enters with two additional +1/+1 counters on it if it's a creature. (Artifacts, legendaries, and Sagas are historic.)",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/f/e/fe034544-e13f-45fc-ae43-83d0f399ed33.jpg?1783910986",
+    "art": "https://cards.scryfall.io/art_crop/front/f/e/fe034544-e13f-45fc-ae43-83d0f399ed33.jpg?1783910986",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "temporal-trespass",
+    "scryfallId": "7385611f-d26f-4a6e-b141-adcf3dbfc438",
+    "name": "Temporal Trespass",
+    "fullName": "Temporal Trespass",
+    "collab": "Assassin's Creed",
+    "set": "ACR",
+    "setName": "Assassin's Creed",
+    "manaCost": "{8}{U}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 3,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 8
+    },
+    "cmc": 11,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.) Take an extra turn after this one. Exile Temporal Trespass.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/7/3/7385611f-d26f-4a6e-b141-adcf3dbfc438.jpg?1783910961",
+    "art": "https://cards.scryfall.io/art_crop/front/7/3/7385611f-d26f-4a6e-b141-adcf3dbfc438.jpg?1783910961",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
   },
   {
     "id": "rms-titanic",
@@ -7219,6 +9994,419 @@
     "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
   },
   {
+    "id": "rancor",
+    "scryfallId": "4073ecc9-5d3a-452f-b708-0572fa27a6f0",
+    "name": "Rancor",
+    "fullName": "Rancor",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Enchant creature Enchanted creature gets +2/+0 and has trample. When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/4/0/4073ecc9-5d3a-452f-b708-0572fa27a6f0.jpg?1783912355",
+    "art": "https://cards.scryfall.io/art_crop/front/4/0/4073ecc9-5d3a-452f-b708-0572fa27a6f0.jpg?1783912355",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "sticky-fingers",
+    "scryfallId": "f748393d-5845-45d7-96e9-bbdbb701151f",
+    "name": "Sticky Fingers",
+    "fullName": "Sticky Fingers",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Enchant creature Enchanted creature has menace and \"Whenever this creature deals combat damage to a player, create a Treasure token.\" (It can't be blocked except by two or more creatures. The token is an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\") When enchanted creature dies, draw a card.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/f/7/f748393d-5845-45d7-96e9-bbdbb701151f.jpg?1783912360",
+    "art": "https://cards.scryfall.io/art_crop/front/f/7/f748393d-5845-45d7-96e9-bbdbb701151f.jpg?1783912360",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "wild-growth",
+    "scryfallId": "16fdfa77-424a-4f83-bb48-1c43b6c84b17",
+    "name": "Wild Growth",
+    "fullName": "Wild Growth",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Enchant land Whenever enchanted land is tapped for mana, its controller adds an additional {G}.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/1/6/16fdfa77-424a-4f83-bb48-1c43b6c84b17.jpg?1783912353",
+    "art": "https://cards.scryfall.io/art_crop/front/1/6/16fdfa77-424a-4f83-bb48-1c43b6c84b17.jpg?1783912353",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "all-that-glitters",
+    "scryfallId": "15d9fb74-9f2d-40f1-88b8-514a460a4f86",
+    "name": "All That Glitters",
+    "fullName": "All That Glitters",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Enchant creature Enchanted creature gets +1/+1 for each artifact and/or enchantment you control.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/1/5/15d9fb74-9f2d-40f1-88b8-514a460a4f86.jpg?1783912372",
+    "art": "https://cards.scryfall.io/art_crop/front/1/5/15d9fb74-9f2d-40f1-88b8-514a460a4f86.jpg?1783912372",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "assaultron-dominator",
+    "scryfallId": "4112fadb-da03-441a-beeb-1dc90425e3f3",
+    "name": "Assaultron Dominator",
+    "fullName": "Assaultron Dominator",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{1}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Artifact Creature — Robot",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this creature enters, you get {E}{E} (two energy counters). Whenever an artifact creature you control attacks, you may pay {E}. If you do, put your choice of a +1/+1, first strike, or trample counter on that creature.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/4/1/4112fadb-da03-441a-beeb-1dc90425e3f3.jpg?1783912406",
+    "art": "https://cards.scryfall.io/art_crop/front/4/1/4112fadb-da03-441a-beeb-1dc90425e3f3.jpg?1783912406",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura Artefato — Robô",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/2)."
+  },
+  {
+    "id": "deadly-dispute",
+    "scryfallId": "f1ee1e37-bde7-4208-8851-718f2ae1c540",
+    "name": "Deadly Dispute",
+    "fullName": "Deadly Dispute",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{1}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "As an additional cost to cast this spell, sacrifice an artifact or creature. Draw two cards and create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/f/1/f1ee1e37-bde7-4208-8851-718f2ae1c540.jpg?1783912361",
+    "art": "https://cards.scryfall.io/art_crop/front/f/1/f1ee1e37-bde7-4208-8851-718f2ae1c540.jpg?1783912361",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "heroic-intervention",
+    "scryfallId": "0bdaecd3-fc71-4c86-a65e-27681e1ba41f",
+    "name": "Heroic Intervention",
+    "fullName": "Heroic Intervention",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{1}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Permanents you control gain hexproof and indestructible until end of turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/0/b/0bdaecd3-fc71-4c86-a65e-27681e1ba41f.jpg?1783912355",
+    "art": "https://cards.scryfall.io/art_crop/front/0/b/0bdaecd3-fc71-4c86-a65e-27681e1ba41f.jpg?1783912355",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "intangible-virtue",
+    "scryfallId": "805c99f1-ab4d-4072-a8b7-7e2818adbc97",
+    "name": "Intangible Virtue",
+    "fullName": "Intangible Virtue",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Creature tokens you control get +1/+1 and have vigilance.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/8/0/805c99f1-ab4d-4072-a8b7-7e2818adbc97.jpg?1783912369",
+    "art": "https://cards.scryfall.io/art_crop/front/8/0/805c99f1-ab4d-4072-a8b7-7e2818adbc97.jpg?1783912369",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "loyal-apprentice",
+    "scryfallId": "f5cd0e82-d2aa-4614-93a2-b84828866742",
+    "name": "Loyal Apprentice",
+    "fullName": "Loyal Apprentice",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{1}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Artificer",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [
+      "Haste"
+    ],
+    "oracleText": "Haste Lieutenant — At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/f/5/f5cd0e82-d2aa-4614-93a2-b84828866742.jpg?1783912360",
+    "art": "https://cards.scryfall.io/art_crop/front/f/5/f5cd0e82-d2aa-4614-93a2-b84828866742.jpg?1783912360",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Artífice",
+    "keywordsPt": [
+      "Ímpeto"
+    ],
+    "oraclePt": "Ímpeto."
+  },
+  {
     "id": "power-fist",
     "scryfallId": "9e8f7fbc-bf2a-43c1-a88d-807c1e7dab69",
     "name": "Power Fist",
@@ -7313,6 +10501,284 @@
     "oraclePt": "Equipar {2}: A criatura equipada recebe +3/+3 e Atropelar e Vigilância."
   },
   {
+    "id": "vexing-radgull",
+    "scryfallId": "91580910-fe0e-4cd9-9e73-821af23abfe7",
+    "name": "Vexing Radgull",
+    "fullName": "Vexing Radgull",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{1}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Bird Mutant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [
+      "Flying"
+    ],
+    "oracleText": "Flying Whenever this creature deals combat damage to a player, that player gets two rad counters if they don't have any rad counters. Otherwise, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/9/1/91580910-fe0e-4cd9-9e73-821af23abfe7.jpg?1783912410",
+    "art": "https://cards.scryfall.io/art_crop/front/9/1/91580910-fe0e-4cd9-9e73-821af23abfe7.jpg?1783912410",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Ave Mutante",
+    "keywordsPt": [
+      "Voar"
+    ],
+    "oraclePt": "Voar."
+  },
+  {
+    "id": "branching-evolution",
+    "scryfallId": "f4b2c132-0e57-4273-aa30-e78870647dc7",
+    "name": "Branching Evolution",
+    "fullName": "Branching Evolution",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/f/4/f4b2c132-0e57-4273-aa30-e78870647dc7.jpg?1783912358",
+    "art": "https://cards.scryfall.io/art_crop/front/f/4/f4b2c132-0e57-4273-aa30-e78870647dc7.jpg?1783912358",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "feral-ghoul",
+    "scryfallId": "fbdef99d-6ce9-495d-a55b-e6ba799d3da7",
+    "name": "Feral Ghoul",
+    "fullName": "Feral Ghoul",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Zombie Mutant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [
+      "Menace"
+    ],
+    "oracleText": "Menace Whenever another creature you control dies, put a +1/+1 counter on this creature. When this creature dies, each opponent gets a number of rad counters equal to its power.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/f/b/fbdef99d-6ce9-495d-a55b-e6ba799d3da7.jpg?1783912408",
+    "art": "https://cards.scryfall.io/art_crop/front/f/b/fbdef99d-6ce9-495d-a55b-e6ba799d3da7.jpg?1783912408",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Zumbi Mutante",
+    "keywordsPt": [
+      "Ameaçar"
+    ],
+    "oraclePt": "Ameaçar."
+  },
+  {
+    "id": "fraying-sanity",
+    "scryfallId": "72dbffda-f7cf-454f-b449-0fa7c6895add",
+    "name": "Fraying Sanity",
+    "fullName": "Fraying Sanity",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura Curse",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Enchant player At the beginning of each end step, enchanted player mills X cards, where X is the number of cards put into their graveyard from anywhere this turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/2/72dbffda-f7cf-454f-b449-0fa7c6895add.jpg?1783912367",
+    "art": "https://cards.scryfall.io/art_crop/front/7/2/72dbffda-f7cf-454f-b449-0fa7c6895add.jpg?1783912367",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura Curse",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "lord-of-the-undead",
+    "scryfallId": "f7774935-41f4-438a-a1a8-790f9b85efc0",
+    "name": "Lord of the Undead",
+    "fullName": "Lord of the Undead",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{1}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Zombie",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Other Zombie creatures get +1/+1. {1}{B}, {T}: Return target Zombie card from your graveyard to your hand.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/f/7/f7774935-41f4-438a-a1a8-790f9b85efc0.jpg?1783912305",
+    "art": "https://cards.scryfall.io/art_crop/front/f/7/f7774935-41f4-438a-a1a8-790f9b85efc0.jpg?1783912305",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Zumbi",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/2)."
+  },
+  {
+    "id": "nerd-rage",
+    "scryfallId": "e9857669-5fad-458a-8eda-c1790298add7",
+    "name": "Nerd Rage",
+    "fullName": "Nerd Rage",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Enchant creature When this Aura enters, draw two cards. Enchanted creature has \"You have no maximum hand size\" and \"Whenever this creature attacks, if you have ten or more cards in hand, it gets +10/+10 until end of turn.\"",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/e/9/e9857669-5fad-458a-8eda-c1790298add7.jpg?1783912412",
+    "art": "https://cards.scryfall.io/art_crop/front/e/9/e9857669-5fad-458a-8eda-c1790298add7.jpg?1783912412",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
     "id": "nuka-cola-vending-machine",
     "scryfallId": "405df7c7-0e37-499e-9826-6bf9f5db7a40",
     "name": "Nuka-Cola Vending Machine",
@@ -7353,6 +10819,505 @@
     "typeLinePt": "Artefato",
     "keywordsPt": [],
     "oraclePt": "{T}: Adiciona 1 mana de qualquer cor."
+  },
+  {
+    "id": "secure-the-wastes",
+    "scryfallId": "97649f03-262c-485d-8cb4-75cc4f65ec53",
+    "name": "Secure the Wastes",
+    "fullName": "Secure the Wastes",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{X}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Create X 1/1 white Warrior creature tokens.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/9/7/97649f03-262c-485d-8cb4-75cc4f65ec53.jpg?1783912366",
+    "art": "https://cards.scryfall.io/art_crop/front/9/7/97649f03-262c-485d-8cb4-75cc4f65ec53.jpg?1783912366",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "thirst-for-knowledge",
+    "scryfallId": "5d4cc8d6-b366-4da8-a2d2-ff3be9092789",
+    "name": "Thirst for Knowledge",
+    "fullName": "Thirst for Knowledge",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Draw three cards. Then discard two cards unless you discard an artifact card.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/5/d/5d4cc8d6-b366-4da8-a2d2-ff3be9092789.jpg?1783912363",
+    "art": "https://cards.scryfall.io/art_crop/front/5/d/5d4cc8d6-b366-4da8-a2d2-ff3be9092789.jpg?1783912363",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "tireless-tracker",
+    "scryfallId": "08b1bc46-e8be-4437-a50a-96b6f1ec4a08",
+    "name": "Tireless Tracker",
+    "fullName": "Tireless Tracker",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Scout",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 3,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Landfall — Whenever a land you control enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\") Whenever you sacrifice a Clue, put a +1/+1 counter on this creature.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/0/8/08b1bc46-e8be-4437-a50a-96b6f1ec4a08.jpg?1783912354",
+    "art": "https://cards.scryfall.io/art_crop/front/0/8/08b1bc46-e8be-4437-a50a-96b6f1ec4a08.jpg?1783912354",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Batedor",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (3/2)."
+  },
+  {
+    "id": "wild-wasteland",
+    "scryfallId": "ca1024d6-c5f1-48f5-9081-fb90d0c46fdb",
+    "name": "Wild Wasteland",
+    "fullName": "Wild Wasteland",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Skip your draw step. At the beginning of your upkeep, exile the top two cards of your library. You may play those cards this turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/c/a/ca1024d6-c5f1-48f5-9081-fb90d0c46fdb.jpg?1783912401",
+    "art": "https://cards.scryfall.io/art_crop/front/c/a/ca1024d6-c5f1-48f5-9081-fb90d0c46fdb.jpg?1783912401",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "guardian-project",
+    "scryfallId": "4e1b0ed2-dc94-471d-9ea4-1a17f3cbb81a",
+    "name": "Guardian Project",
+    "fullName": "Guardian Project",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{3}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever a nontoken creature you control enters, if it doesn't have the same name as another creature you control or a creature card in your graveyard, draw a card.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/4/e/4e1b0ed2-dc94-471d-9ea4-1a17f3cbb81a.jpg?1783912356",
+    "art": "https://cards.scryfall.io/art_crop/front/4/e/4e1b0ed2-dc94-471d-9ea4-1a17f3cbb81a.jpg?1783912356",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "keeper-of-the-accord",
+    "scryfallId": "367dad7f-774a-47c2-892b-b3952dbed683",
+    "name": "Keeper of the Accord",
+    "fullName": "Keeper of the Accord",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{3}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Soldier",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 3,
+    "toughness": 4,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "At the beginning of each opponent's end step, if that player controls more creatures than you, create a 1/1 white Soldier creature token. At the beginning of each opponent's end step, if that player controls more lands than you, you may search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/3/6/367dad7f-774a-47c2-892b-b3952dbed683.jpg?1783912368",
+    "art": "https://cards.scryfall.io/art_crop/front/3/6/367dad7f-774a-47c2-892b-b3952dbed683.jpg?1783912368",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Soldado",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (3/4)."
+  },
+  {
+    "id": "lethal-scheme",
+    "scryfallId": "1b2c44f7-7b54-4cdf-8f53-ab78c515795b",
+    "name": "Lethal Scheme",
+    "fullName": "Lethal Scheme",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.) Destroy target creature or planeswalker. Each creature that convoked this spell connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/1/b/1b2c44f7-7b54-4cdf-8f53-ab78c515795b.jpg?1783912362",
+    "art": "https://cards.scryfall.io/art_crop/front/1/b/1b2c44f7-7b54-4cdf-8f53-ab78c515795b.jpg?1783912362",
+    "effect": {
+      "kind": "destroy",
+      "target": "creature"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Destrói a criatura alvo."
+  },
+  {
+    "id": "martial-coup",
+    "scryfallId": "7a3f7f71-625a-46ec-bce8-6bd934f2a275",
+    "name": "Martial Coup",
+    "fullName": "Martial Coup",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{X}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Create X 1/1 white Soldier creature tokens. If X is 5 or more, destroy all other creatures.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/a/7a3f7f71-625a-46ec-bce8-6bd934f2a275.jpg?1783912367",
+    "art": "https://cards.scryfall.io/art_crop/front/7/a/7a3f7f71-625a-46ec-bce8-6bd934f2a275.jpg?1783912367",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "mechanized-production",
+    "scryfallId": "40dca7cb-4724-48d6-a0e0-2cbb5a7fa4f7",
+    "name": "Mechanized Production",
+    "fullName": "Mechanized Production",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Enchant artifact you control At the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight or more artifacts with the same name as one another, you win the game.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/4/0/40dca7cb-4724-48d6-a0e0-2cbb5a7fa4f7.jpg?1783912364",
+    "art": "https://cards.scryfall.io/art_crop/front/4/0/40dca7cb-4724-48d6-a0e0-2cbb5a7fa4f7.jpg?1783912364",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "nuclear-fallout",
+    "scryfallId": "e717e4b0-a8c1-4411-b18a-1d17e7225503",
+    "name": "Nuclear Fallout",
+    "fullName": "Nuclear Fallout",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{X}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Each creature gets twice -X/-X until end of turn. Each player gets X rad counters.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/e/7/e717e4b0-a8c1-4411-b18a-1d17e7225503.jpg?1783912408",
+    "art": "https://cards.scryfall.io/art_crop/front/e/7/e717e4b0-a8c1-4411-b18a-1d17e7225503.jpg?1783912408",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "one-with-the-machine",
+    "scryfallId": "0f555efc-4314-4111-8c61-9548c5bae2e0",
+    "name": "One with the Machine",
+    "fullName": "One with the Machine",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{3}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Draw cards equal to the greatest mana value among artifacts you control.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/0/f/0f555efc-4314-4111-8c61-9548c5bae2e0.jpg?1783912364",
+    "art": "https://cards.scryfall.io/art_crop/front/0/f/0f555efc-4314-4111-8c61-9548c5bae2e0.jpg?1783912364",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
   },
   {
     "id": "radstorm",
@@ -7401,6 +11366,467 @@
     "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
   },
   {
+    "id": "struggle-for-project-purity",
+    "scryfallId": "04c60155-9337-4ea2-b9a2-5b72d96743ff",
+    "name": "Struggle for Project Purity",
+    "fullName": "Struggle for Project Purity",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{3}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "As this enchantment enters, choose Brotherhood or Enclave. • Brotherhood — At the beginning of your upkeep, each opponent draws a card. You draw a card for each card drawn this way. • Enclave — Whenever a player attacks you with one or more creatures, that player gets twice that many rad counters.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/0/4/04c60155-9337-4ea2-b9a2-5b72d96743ff.jpg?1794586181",
+    "art": "https://cards.scryfall.io/art_crop/front/0/4/04c60155-9337-4ea2-b9a2-5b72d96743ff.jpg?1794586181",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "unexpected-windfall",
+    "scryfallId": "c5261d46-bf8c-4c29-8683-9a4fe4b23b8d",
+    "name": "Unexpected Windfall",
+    "fullName": "Unexpected Windfall",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{R}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 2,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "As an additional cost to cast this spell, discard a card. Draw two cards and create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/c/5/c5261d46-bf8c-4c29-8683-9a4fe4b23b8d.jpg?1783912360",
+    "art": "https://cards.scryfall.io/art_crop/front/c/5/c5261d46-bf8c-4c29-8683-9a4fe4b23b8d.jpg?1783912360",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "v-a-t-s",
+    "scryfallId": "512df222-0db0-4b24-9372-d0c01b181b91",
+    "name": "V.A.T.S.",
+    "fullName": "V.A.T.S.",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.) Choose any number of target creatures with equal toughness. Destroy the chosen creatures.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/5/1/512df222-0db0-4b24-9372-d0c01b181b91.jpg?1783912406",
+    "art": "https://cards.scryfall.io/art_crop/front/5/1/512df222-0db0-4b24-9372-d0c01b181b91.jpg?1783912406",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "whirler-rogue",
+    "scryfallId": "91323e0e-5384-4571-a7c0-0e2c2ed45f02",
+    "name": "Whirler Rogue",
+    "fullName": "Whirler Rogue",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{2}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Rogue Artificer",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this creature enters, create two 1/1 colorless Thopter artifact creature tokens with flying. Tap two untapped artifacts you control: Target creature can't be blocked this turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/9/1/91323e0e-5384-4571-a7c0-0e2c2ed45f02.jpg?1783912362",
+    "art": "https://cards.scryfall.io/art_crop/front/9/1/91323e0e-5384-4571-a7c0-0e2c2ed45f02.jpg?1783912362",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Ladino Artífice",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/2)."
+  },
+  {
+    "id": "black-market",
+    "scryfallId": "275b4c56-e17e-49ec-8946-0e95a4bfa1ae",
+    "name": "Black Market",
+    "fullName": "Black Market",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{3}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever a creature dies, put a charge counter on this enchantment. At the beginning of your first main phase, add {B} for each charge counter on this enchantment.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/2/7/275b4c56-e17e-49ec-8946-0e95a4bfa1ae.jpg?1783912362",
+    "art": "https://cards.scryfall.io/art_crop/front/2/7/275b4c56-e17e-49ec-8946-0e95a4bfa1ae.jpg?1783912362",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "bottle-cap-blast",
+    "scryfallId": "8bdceec0-0950-4d52-86fc-d0f04e8487ce",
+    "name": "Bottle-Cap Blast",
+    "fullName": "Bottle-Cap Blast",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{4}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.) Bottle-Cap Blast deals 5 damage to any target. If excess damage was dealt to a permanent this way, create that many tapped Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/8/b/8bdceec0-0950-4d52-86fc-d0f04e8487ce.jpg?1783912404",
+    "art": "https://cards.scryfall.io/art_crop/front/8/b/8bdceec0-0950-4d52-86fc-d0f04e8487ce.jpg?1783912404",
+    "effect": {
+      "kind": "damage",
+      "amount": 3,
+      "target": "any"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+  },
+  {
+    "id": "grim-reaper-s-sprint",
+    "scryfallId": "18e76286-9e06-42de-b322-eb8aa2cdca3a",
+    "name": "Grim Reaper's Sprint",
+    "fullName": "Grim Reaper's Sprint",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{4}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Morbid — This spell costs {3} less to cast if a creature died this turn. Enchant creature When this Aura enters, untap each creature you control. If it's your main phase, there is an additional combat phase after this phase. Enchanted creature gets +2/+2 and has haste.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/1/8/18e76286-9e06-42de-b322-eb8aa2cdca3a.jpg?1783912404",
+    "art": "https://cards.scryfall.io/art_crop/front/1/8/18e76286-9e06-42de-b322-eb8aa2cdca3a.jpg?1783912404",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "mirelurk-queen",
+    "scryfallId": "6e6d1843-9e05-4cdd-ad4e-15d7913d87f7",
+    "name": "Mirelurk Queen",
+    "fullName": "Mirelurk Queen",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{4}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Crab Mutant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 4,
+    "toughness": 4,
+    "loyalty": null,
+    "keywords": [
+      "Vigilance"
+    ],
+    "oracleText": "Vigilance When this creature enters, target player gets two rad counters. Whenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/6/e/6e6d1843-9e05-4cdd-ad4e-15d7913d87f7.jpg?1783912412",
+    "art": "https://cards.scryfall.io/art_crop/front/6/e/6e6d1843-9e05-4cdd-ad4e-15d7913d87f7.jpg?1783912412",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Crab Mutante",
+    "keywordsPt": [
+      "Vigilância"
+    ],
+    "oraclePt": "Vigilância."
+  },
+  {
+    "id": "stolen-strategy",
+    "scryfallId": "40f0adad-207a-4504-9636-75f7ccb5b60c",
+    "name": "Stolen Strategy",
+    "fullName": "Stolen Strategy",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{4}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "At the beginning of your upkeep, exile the top card of each opponent's library. Until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/4/0/40f0adad-207a-4504-9636-75f7ccb5b60c.jpg?1783912359",
+    "art": "https://cards.scryfall.io/art_crop/front/4/0/40f0adad-207a-4504-9636-75f7ccb5b60c.jpg?1783912359",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "grave-titan",
+    "scryfallId": "6942178d-6e44-4801-8692-8a4007b4d060",
+    "name": "Grave Titan",
+    "fullName": "Grave Titan",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{4}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Giant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 6,
+    "toughness": 6,
+    "loyalty": null,
+    "keywords": [
+      "Deathtouch"
+    ],
+    "oracleText": "Deathtouch Whenever this creature enters or attacks, create two 2/2 black Zombie creature tokens.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/6/9/6942178d-6e44-4801-8692-8a4007b4d060.jpg?1783912306",
+    "art": "https://cards.scryfall.io/art_crop/front/6/9/6942178d-6e44-4801-8692-8a4007b4d060.jpg?1783912306",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Giant",
+    "keywordsPt": [
+      "Toque Mortífero"
+    ],
+    "oraclePt": "Toque Mortífero."
+  },
+  {
     "id": "open-the-vaults",
     "scryfallId": "8cd2e9d0-3691-40a4-a0e8-42ca29bfcc10",
     "name": "Open the Vaults",
@@ -7447,6 +11873,195 @@
     "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
   },
   {
+    "id": "screeching-scorchbeast",
+    "scryfallId": "967dbb24-3073-4c33-bfdf-b3eb9e8fe443",
+    "name": "Screeching Scorchbeast",
+    "fullName": "Screeching Scorchbeast",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{4}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Bat Mutant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 5,
+    "toughness": 5,
+    "loyalty": null,
+    "keywords": [
+      "Flying",
+      "Menace"
+    ],
+    "oracleText": "Flying, menace Whenever this creature attacks, each player gets two rad counters. Whenever one or more nonland cards are milled, you may create that many 2/2 black Zombie Mutant creature tokens. Do this only once each turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/9/6/967dbb24-3073-4c33-bfdf-b3eb9e8fe443.jpg?1783912407",
+    "art": "https://cards.scryfall.io/art_crop/front/9/6/967dbb24-3073-4c33-bfdf-b3eb9e8fe443.jpg?1783912407",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Bat Mutante",
+    "keywordsPt": [
+      "Voar",
+      "Ameaçar"
+    ],
+    "oraclePt": "Voar, Ameaçar."
+  },
+  {
+    "id": "hour-of-reckoning",
+    "scryfallId": "ca614808-4e09-4839-ae80-7c3ea6cf61fd",
+    "name": "Hour of Reckoning",
+    "fullName": "Hour of Reckoning",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{4}{W}{W}{W}",
+    "mana": {
+      "W": 3,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 7,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.) Destroy all nontoken creatures.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/c/a/ca614808-4e09-4839-ae80-7c3ea6cf61fd.jpg?1783912370",
+    "art": "https://cards.scryfall.io/art_crop/front/c/a/ca614808-4e09-4839-ae80-7c3ea6cf61fd.jpg?1783912370",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "hullbreaker-horror",
+    "scryfallId": "9c19303a-89eb-4d05-bc0a-13a7e283d408",
+    "name": "Hullbreaker Horror",
+    "fullName": "Hullbreaker Horror",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{5}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 5
+    },
+    "cmc": 7,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Kraken Horror",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 7,
+    "toughness": 8,
+    "loyalty": null,
+    "keywords": [
+      "Flash"
+    ],
+    "oracleText": "Flash This spell can't be countered. Whenever you cast a spell, choose up to one — • Return target spell you don't control to its owner's hand. • Return target nonland permanent to its owner's hand.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/9/c/9c19303a-89eb-4d05-bc0a-13a7e283d408.jpg?1783912305",
+    "art": "https://cards.scryfall.io/art_crop/front/9/c/9c19303a-89eb-4d05-bc0a-13a7e283d408.jpg?1783912305",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Kraken Horror",
+    "keywordsPt": [
+      "Lampejo"
+    ],
+    "oraclePt": "Lampejo."
+  },
+  {
+    "id": "blasphemous-act",
+    "scryfallId": "de9c16b7-63c2-4071-9117-184cb1a04f14",
+    "name": "Blasphemous Act",
+    "fullName": "Blasphemous Act",
+    "collab": "Fallout",
+    "set": "PIP",
+    "setName": "Fallout",
+    "manaCost": "{8}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 8
+    },
+    "cmc": 9,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "This spell costs {1} less to cast for each creature on the battlefield. Blasphemous Act deals 13 damage to each creature.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/d/e/de9c16b7-63c2-4071-9117-184cb1a04f14.jpg?1783912360",
+    "art": "https://cards.scryfall.io/art_crop/front/d/e/de9c16b7-63c2-4071-9117-184cb1a04f14.jpg?1783912360",
+    "effect": {
+      "kind": "wipe",
+      "damageAll": 13
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Destrói TODAS as criaturas no campo de batalha."
+  },
+  {
     "id": "an-offer-you-can-t-refuse",
     "scryfallId": "fe1023a2-c096-4c62-8627-e865b348ba02",
     "name": "An Offer You Can't Refuse",
@@ -7490,6 +12105,52 @@
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
     "oraclePt": "Anula o avanço inimigo devolvendo a criatura alvo para a mão do dono (ou compra 1 carta se o campo inimigo estiver vazio)."
+  },
+  {
+    "id": "authority-of-the-consuls",
+    "scryfallId": "53e3fa87-8de0-4e3a-90bf-780dd0a9fb48",
+    "name": "Authority of the Consuls",
+    "fullName": "Authority of the Consuls",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Creatures your opponents control enter tapped. Whenever a creature an opponent controls enters, you gain 1 life.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/5/3/53e3fa87-8de0-4e3a-90bf-780dd0a9fb48.jpg?1783906294",
+    "art": "https://cards.scryfall.io/art_crop/front/5/3/53e3fa87-8de0-4e3a-90bf-780dd0a9fb48.jpg?1783906294",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
   },
   {
     "id": "birds-of-paradise",
@@ -7539,6 +12200,98 @@
       "Voar"
     ],
     "oraclePt": "Voar.\n{T}: Adiciona 1 mana de qualquer cor."
+  },
+  {
+    "id": "dispatch",
+    "scryfallId": "2ecc0fcb-9141-465c-90b1-7652d3c9a4ab",
+    "name": "Dispatch",
+    "fullName": "Dispatch",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Tap target creature. Metalcraft — If you control three or more artifacts, exile that creature.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/2/e/2ecc0fcb-9141-465c-90b1-7652d3c9a4ab.jpg?1783906290",
+    "art": "https://cards.scryfall.io/art_crop/front/2/e/2ecc0fcb-9141-465c-90b1-7652d3c9a4ab.jpg?1783906290",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "hardened-scales",
+    "scryfallId": "1219d294-22b3-45de-91d9-8d80e27c2fd6",
+    "name": "Hardened Scales",
+    "fullName": "Hardened Scales",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/1/2/1219d294-22b3-45de-91d9-8d80e27c2fd6.jpg?1783906258",
+    "art": "https://cards.scryfall.io/art_crop/front/1/2/1219d294-22b3-45de-91d9-8d80e27c2fd6.jpg?1783906258",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
   },
   {
     "id": "path-to-exile",
@@ -7718,6 +12471,50 @@
     "oraclePt": "Equipar {1}: A criatura equipada recebe +1/-1.\nQuando a criatura equipada morrer, compre 2 cartas."
   },
   {
+    "id": "stitcher-s-supplier",
+    "scryfallId": "fa6c734a-672b-44cb-9232-5688e3534ccc",
+    "name": "Stitcher's Supplier",
+    "fullName": "Stitcher's Supplier",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Zombie",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this creature enters or dies, mill three cards. (Put the top three cards of your library into your graveyard.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/f/a/fa6c734a-672b-44cb-9232-5688e3534ccc.jpg?1783906265",
+    "art": "https://cards.scryfall.io/art_crop/front/f/a/fa6c734a-672b-44cb-9232-5688e3534ccc.jpg?1783906265",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Zumbi",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (1/1)."
+  },
+  {
     "id": "swords-to-plowshares",
     "scryfallId": "06554274-78ee-4bfc-b203-b81cb4639427",
     "name": "Swords to Plowshares",
@@ -7853,6 +12650,50 @@
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
     "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha. Depois embaralhe."
+  },
+  {
+    "id": "incubation-druid",
+    "scryfallId": "348d4546-3da5-4f78-82f3-9a79d2f9b0d1",
+    "name": "Incubation Druid",
+    "fullName": "Incubation Druid",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{1}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Elf Druid",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 0,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "{T}: Add one mana of any type that a land you control could produce. If this creature has a +1/+1 counter on it, add three mana of that type instead. {3}{G}{G}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/3/4/348d4546-3da5-4f78-82f3-9a79d2f9b0d1.jpg?1783906258",
+    "art": "https://cards.scryfall.io/art_crop/front/3/4/348d4546-3da5-4f78-82f3-9a79d2f9b0d1.jpg?1783906258",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Elfo Druida",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (0/2)."
   },
   {
     "id": "lightning-greaves",
@@ -7994,6 +12835,50 @@
     "oraclePt": "Compre 2 cartas. Você perde 2 pontos de vida."
   },
   {
+    "id": "puresteel-paladin",
+    "scryfallId": "b7f768ce-e30e-4da6-a2e3-3e67315b1766",
+    "name": "Puresteel Paladin",
+    "fullName": "Puresteel Paladin",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Knight",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever an Equipment you control enters, you may draw a card. Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/b/7/b7f768ce-e30e-4da6-a2e3-3e67315b1766.jpg?1783906284",
+    "art": "https://cards.scryfall.io/art_crop/front/b/7/b7f768ce-e30e-4da6-a2e3-3e67315b1766.jpg?1783906284",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Cavaleiro",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/2)."
+  },
+  {
     "id": "rampant-growth",
     "scryfallId": "f3b48473-b53d-4c85-b970-7ee09a1eefd2",
     "name": "Rampant Growth",
@@ -8038,6 +12923,102 @@
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
     "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha. Depois embaralhe."
+  },
+  {
+    "id": "sabotender",
+    "scryfallId": "12df1295-8b08-4c8e-bac9-55b4f514c0be",
+    "name": "Sabotender",
+    "fullName": "Sabotender",
+    "collab": "Final Fantasy",
+    "set": "FIN",
+    "setName": "Final Fantasy",
+    "manaCost": "{1}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Plant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [
+      "Reach"
+    ],
+    "oracleText": "Reach Landfall — Whenever a land you control enters, this creature deals 1 damage to each opponent.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/1/2/12df1295-8b08-4c8e-bac9-55b4f514c0be.jpg?1783906599",
+    "art": "https://cards.scryfall.io/art_crop/front/1/2/12df1295-8b08-4c8e-bac9-55b4f514c0be.jpg?1783906599",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Plant",
+    "keywordsPt": [
+      "Alcance"
+    ],
+    "oraclePt": "Alcance."
+  },
+  {
+    "id": "snapcaster-mage",
+    "scryfallId": "4790a887-26dd-4a5f-9b85-10346cb6328b",
+    "name": "Snapcaster Mage",
+    "fullName": "Snapcaster Mage",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{1}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Wizard",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [
+      "Flash"
+    ],
+    "oracleText": "Flash When this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/4/7/4790a887-26dd-4a5f-9b85-10346cb6328b.jpg?1783904647",
+    "art": "https://cards.scryfall.io/art_crop/front/4/7/4790a887-26dd-4a5f-9b85-10346cb6328b.jpg?1783904647",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Mago",
+    "keywordsPt": [
+      "Lampejo"
+    ],
+    "oraclePt": "Lampejo."
   },
   {
     "id": "swiftfoot-boots",
@@ -8133,6 +13114,97 @@
     "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha. Depois embaralhe."
   },
   {
+    "id": "archaeomancer-s-map",
+    "scryfallId": "c6ff5063-c93f-4b21-8d08-ab0e8e046d39",
+    "name": "Archaeomancer's Map",
+    "fullName": "Archaeomancer's Map",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Artifact",
+    "typeLine": "Artifact",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this artifact enters, search your library for up to two basic Plains cards, reveal them, put them into your hand, then shuffle. Whenever a land an opponent controls enters, if that player controls more lands than you, you may put a land card from your hand onto the battlefield.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/c/6/c6ff5063-c93f-4b21-8d08-ab0e8e046d39.jpg?1783906295",
+    "art": "https://cards.scryfall.io/art_crop/front/c/6/c6ff5063-c93f-4b21-8d08-ab0e8e046d39.jpg?1783906295",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "bastion-of-remembrance",
+    "scryfallId": "68846892-3cdb-4a17-aef7-dd7a3aed22ff",
+    "name": "Bastion of Remembrance",
+    "fullName": "Bastion of Remembrance",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this enchantment enters, create a 1/1 white Human Soldier creature token. Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/6/8/68846892-3cdb-4a17-aef7-dd7a3aed22ff.jpg?1783906272",
+    "art": "https://cards.scryfall.io/art_crop/front/6/8/68846892-3cdb-4a17-aef7-dd7a3aed22ff.jpg?1783906272",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
     "id": "buster-sword",
     "scryfallId": "374d7383-a1a7-4eea-91f7-290180e14cc9",
     "name": "Buster Sword",
@@ -8225,6 +13297,50 @@
     "oraclePt": "Destrói a criatura alvo."
   },
   {
+    "id": "chasm-skulker",
+    "scryfallId": "886ce333-44d7-458e-a3bb-a58d1d7fc69b",
+    "name": "Chasm Skulker",
+    "fullName": "Chasm Skulker",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Squid Horror",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever you draw a card, put a +1/+1 counter on this creature. When this creature dies, create X 1/1 blue Squid creature tokens with islandwalk, where X is the number of +1/+1 counters on this creature. (They can't be blocked as long as defending player controls an Island.)",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/8/8/886ce333-44d7-458e-a3bb-a58d1d7fc69b.jpg?1783906278",
+    "art": "https://cards.scryfall.io/art_crop/front/8/8/886ce333-44d7-458e-a3bb-a58d1d7fc69b.jpg?1783906278",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Squid Horror",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (1/1)."
+  },
+  {
     "id": "cultivate",
     "scryfallId": "0c5f5297-fe94-44df-9004-427640196afd",
     "name": "Cultivate",
@@ -8270,6 +13386,145 @@
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
     "oraclePt": "Escolha até 2 terrenos do seu grimório: coloque 1 direto no campo de batalha e 1 na sua mão. Depois embaralhe."
+  },
+  {
+    "id": "inspiring-call",
+    "scryfallId": "be938240-214d-4726-ba2a-aaedc5bbe7ba",
+    "name": "Inspiring Call",
+    "fullName": "Inspiring Call",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Draw a card for each creature you control with a +1/+1 counter on it. Those creatures gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/b/e/be938240-214d-4726-ba2a-aaedc5bbe7ba.jpg?1783906256",
+    "art": "https://cards.scryfall.io/art_crop/front/b/e/be938240-214d-4726-ba2a-aaedc5bbe7ba.jpg?1783906256",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2,
+      "draw": 1,
+      "grantKeywords": [
+        "Indestructible"
+      ]
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 e ganha Indestrutível até o final do turno. Compre 1 carta."
+  },
+  {
+    "id": "laughing-mad",
+    "scryfallId": "cd5b9daf-6325-4eb4-a069-4a8cc7807884",
+    "name": "Laughing Mad",
+    "fullName": "Laughing Mad",
+    "collab": "Final Fantasy",
+    "set": "FIN",
+    "setName": "Final Fantasy",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "As an additional cost to cast this spell, discard a card. Draw two cards. Flashback {3}{R} (You may cast this card from your graveyard for its flashback cost and any additional costs. Then exile it.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/c/d/cd5b9daf-6325-4eb4-a069-4a8cc7807884.jpg?1783906603",
+    "art": "https://cards.scryfall.io/art_crop/front/c/d/cd5b9daf-6325-4eb4-a069-4a8cc7807884.jpg?1783906603",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "morbid-opportunist",
+    "scryfallId": "44b14a83-ba66-4c94-8b67-ebe577024532",
+    "name": "Morbid Opportunist",
+    "fullName": "Morbid Opportunist",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Rogue",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever one or more other creatures die, draw a card. This ability triggers only once each turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/4/4/44b14a83-ba66-4c94-8b67-ebe577024532.jpg?1783906271",
+    "art": "https://cards.scryfall.io/art_crop/front/4/4/44b14a83-ba66-4c94-8b67-ebe577024532.jpg?1783906271",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Ladino",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (1/3)."
   },
   {
     "id": "murderous-rider",
@@ -8320,6 +13575,100 @@
     "oraclePt": "Vínculo com a Vida."
   },
   {
+    "id": "professional-face-breaker",
+    "scryfallId": "d5a53791-d4e9-49e9-9daf-c8b378925afe",
+    "name": "Professional Face-Breaker",
+    "fullName": "Professional Face-Breaker",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Warrior",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [
+      "Menace"
+    ],
+    "oracleText": "Menace Whenever one or more creatures you control deal combat damage to a player, create a Treasure token. Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/d/5/d5a53791-d4e9-49e9-9daf-c8b378925afe.jpg?1783906267",
+    "art": "https://cards.scryfall.io/art_crop/front/d/5/d5a53791-d4e9-49e9-9daf-c8b378925afe.jpg?1783906267",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Guerreiro",
+    "keywordsPt": [
+      "Ameaçar"
+    ],
+    "oraclePt": "Ameaçar."
+  },
+  {
+    "id": "propaganda",
+    "scryfallId": "8fdbe10e-4a5c-43ee-abb5-20a8d5be9727",
+    "name": "Propaganda",
+    "fullName": "Propaganda",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/8/f/8fdbe10e-4a5c-43ee-abb5-20a8d5be9727.jpg?1783906281",
+    "art": "https://cards.scryfall.io/art_crop/front/8/f/8fdbe10e-4a5c-43ee-abb5-20a8d5be9727.jpg?1783906281",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
     "id": "traveling-chocobo",
     "scryfallId": "2462df62-fc35-47ed-9571-40452074dc6d",
     "name": "Traveling Chocobo",
@@ -8365,6 +13714,98 @@
     "typeLinePt": "Criatura — Ave",
     "keywordsPt": [],
     "oraclePt": "Ao entrar no campo: coloca 1 terreno básico no campo de batalha."
+  },
+  {
+    "id": "anger",
+    "scryfallId": "484ade24-6c2c-4f7e-b561-da802a80e0bb",
+    "name": "Anger",
+    "fullName": "Anger",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{3}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Incarnation",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [
+      "Haste"
+    ],
+    "oracleText": "Haste As long as this card is in your graveyard and you control a Mountain, creatures you control have haste.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/4/8/484ade24-6c2c-4f7e-b561-da802a80e0bb.jpg?1783906264",
+    "art": "https://cards.scryfall.io/art_crop/front/4/8/484ade24-6c2c-4f7e-b561-da802a80e0bb.jpg?1783906264",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Incarnation",
+    "keywordsPt": [
+      "Ímpeto"
+    ],
+    "oraclePt": "Ímpeto."
+  },
+  {
+    "id": "archmage-emeritus",
+    "scryfallId": "e85c555a-f034-4c79-92d8-610527d16529",
+    "name": "Archmage Emeritus",
+    "fullName": "Archmage Emeritus",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Wizard",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/e/8/e85c555a-f034-4c79-92d8-610527d16529.jpg?1783906279",
+    "art": "https://cards.scryfall.io/art_crop/front/e/8/e85c555a-f034-4c79-92d8-610527d16529.jpg?1783906279",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Mago",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/2)."
   },
   {
     "id": "big-score",
@@ -8413,6 +13854,367 @@
     "oraclePt": "Compre 2 cartas. Cria 2 Tesouros (+2 de mana nesta rodada)."
   },
   {
+    "id": "clever-concealment",
+    "scryfallId": "4836e220-5c89-49fc-8918-a51adf026ab4",
+    "name": "Clever Concealment",
+    "fullName": "Clever Concealment",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.) Any number of target nonland permanents you control phase out. (Treat them and anything attached to them as though they don't exist until your next turn.)",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/4/8/4836e220-5c89-49fc-8918-a51adf026ab4.jpg?1783906290",
+    "art": "https://cards.scryfall.io/art_crop/front/4/8/4836e220-5c89-49fc-8918-a51adf026ab4.jpg?1783906290",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "exsanguinate",
+    "scryfallId": "333c8e71-fe90-408c-aabd-c5b7d83d0f03",
+    "name": "Exsanguinate",
+    "fullName": "Exsanguinate",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{X}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Each opponent loses X life. You gain life equal to the life lost this way.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/3/3/333c8e71-fe90-408c-aabd-c5b7d83d0f03.jpg?1783906272",
+    "art": "https://cards.scryfall.io/art_crop/front/3/3/333c8e71-fe90-408c-aabd-c5b7d83d0f03.jpg?1783906272",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "forgotten-ancient",
+    "scryfallId": "de0f3be6-4e5b-4186-af49-fe3dadadcd01",
+    "name": "Forgotten Ancient",
+    "fullName": "Forgotten Ancient",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{3}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Elemental",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 0,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever a player casts a spell, you may put a +1/+1 counter on this creature. At the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto other creatures.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/d/e/de0f3be6-4e5b-4186-af49-fe3dadadcd01.jpg?1783906259",
+    "art": "https://cards.scryfall.io/art_crop/front/d/e/de0f3be6-4e5b-4186-af49-fe3dadadcd01.jpg?1783906259",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Elemental",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (0/3)."
+  },
+  {
+    "id": "harmonize",
+    "scryfallId": "978410dd-aace-4a70-8028-6dd11c14156e",
+    "name": "Harmonize",
+    "fullName": "Harmonize",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{G}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 2,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Draw three cards.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/9/7/978410dd-aace-4a70-8028-6dd11c14156e.jpg?1783906259",
+    "art": "https://cards.scryfall.io/art_crop/front/9/7/978410dd-aace-4a70-8028-6dd11c14156e.jpg?1783906259",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "pitiless-plunderer",
+    "scryfallId": "8ba8b02a-8a05-40cd-8b83-51fd0cc0a7a5",
+    "name": "Pitiless Plunderer",
+    "fullName": "Pitiless Plunderer",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{3}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Pirate",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 4,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever another creature you control dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/8/b/8ba8b02a-8a05-40cd-8b83-51fd0cc0a7a5.jpg?1783906270",
+    "art": "https://cards.scryfall.io/art_crop/front/8/b/8ba8b02a-8a05-40cd-8b83-51fd0cc0a7a5.jpg?1783906270",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Pirata",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (1/4)."
+  },
+  {
+    "id": "pull-from-tomorrow",
+    "scryfallId": "31d56cda-ee00-4037-a2e3-e17286750b0b",
+    "name": "Pull from Tomorrow",
+    "fullName": "Pull from Tomorrow",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{X}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Draw X cards, then discard a card.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/3/1/31d56cda-ee00-4037-a2e3-e17286750b0b.jpg?1783906275",
+    "art": "https://cards.scryfall.io/art_crop/front/3/1/31d56cda-ee00-4037-a2e3-e17286750b0b.jpg?1783906275",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "rite-of-replication",
+    "scryfallId": "e1d1c0ab-6f75-4144-baab-59b2194742f9",
+    "name": "Rite of Replication",
+    "fullName": "Rite of Replication",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{2}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Kicker {5} (You may pay an additional {5} as you cast this spell.) Create a token that's a copy of target creature. If this spell was kicked, create five of those tokens instead.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/e/1/e1d1c0ab-6f75-4144-baab-59b2194742f9.jpg?1783906278",
+    "art": "https://cards.scryfall.io/art_crop/front/e/1/e1d1c0ab-6f75-4144-baab-59b2194742f9.jpg?1783906278",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "snuff-out",
+    "scryfallId": "a3b1fc65-3620-4052-a1f8-1779d95029c7",
+    "name": "Snuff Out",
+    "fullName": "Snuff Out",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{3}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost. Destroy target nonblack creature. It can't be regenerated.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/a/3/a3b1fc65-3620-4052-a1f8-1779d95029c7.jpg?1783906269",
+    "art": "https://cards.scryfall.io/art_crop/front/a/3/a3b1fc65-3620-4052-a1f8-1779d95029c7.jpg?1783906269",
+    "effect": {
+      "kind": "destroy",
+      "target": "creature"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Destrói a criatura alvo."
+  },
+  {
     "id": "solemn-simulacrum",
     "scryfallId": "64d2d473-9157-408a-b088-1489306c1912",
     "name": "Solemn Simulacrum",
@@ -8455,6 +14257,186 @@
     "typeLinePt": "Criatura Artefato — Golem",
     "keywordsPt": [],
     "oraclePt": "Ao entrar no campo: compre 1 carta; coloca 1 terreno básico no campo de batalha."
+  },
+  {
+    "id": "syphon-mind",
+    "scryfallId": "601be092-2353-4b86-ac01-e8fbdbed29b7",
+    "name": "Syphon Mind",
+    "fullName": "Syphon Mind",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{3}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Each other player discards a card. You draw a card for each card discarded this way.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/6/0/601be092-2353-4b86-ac01-e8fbdbed29b7.jpg?1783906265",
+    "art": "https://cards.scryfall.io/art_crop/front/6/0/601be092-2353-4b86-ac01-e8fbdbed29b7.jpg?1783906265",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "the-darkness-crystal",
+    "scryfallId": "0f93b6ac-54ce-45d0-8549-19307406e6e5",
+    "name": "The Darkness Crystal",
+    "fullName": "The Darkness Crystal",
+    "collab": "Final Fantasy",
+    "set": "FIN",
+    "setName": "Final Fantasy",
+    "manaCost": "{2}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Artifact",
+    "typeLine": "Legendary Artifact",
+    "isLegendary": true,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Black spells you cast cost {1} less to cast. If a nontoken creature an opponent controls would die, instead exile it and you gain 2 life. {4}{B}{B}, {T}: Put target creature card exiled with The Darkness Crystal onto the battlefield tapped under your control with two additional +1/+1 counters on it.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/0/f/0f93b6ac-54ce-45d0-8549-19307406e6e5.jpg?1783906621",
+    "art": "https://cards.scryfall.io/art_crop/front/0/f/0f93b6ac-54ce-45d0-8549-19307406e6e5.jpg?1783906621",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato Lendário",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "the-earth-crystal",
+    "scryfallId": "d585e218-3dc8-4fbd-8ad2-795fbc9b2155",
+    "name": "The Earth Crystal",
+    "fullName": "The Earth Crystal",
+    "collab": "Final Fantasy",
+    "set": "FIN",
+    "setName": "Final Fantasy",
+    "manaCost": "{2}{G}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 2,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Artifact",
+    "typeLine": "Legendary Artifact",
+    "isLegendary": true,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Green spells you cast cost {1} less to cast. If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead. {4}{G}{G}, {T}: Distribute two +1/+1 counters among one or two target creatures you control.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/d/5/d585e218-3dc8-4fbd-8ad2-795fbc9b2155.jpg?1783906588",
+    "art": "https://cards.scryfall.io/art_crop/front/d/5/d585e218-3dc8-4fbd-8ad2-795fbc9b2155.jpg?1783906588",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato Lendário",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "the-fire-crystal",
+    "scryfallId": "ea430b17-2014-4b8e-b53f-43bcfc06f7cd",
+    "name": "The Fire Crystal",
+    "fullName": "The Fire Crystal",
+    "collab": "Final Fantasy",
+    "set": "FIN",
+    "setName": "Final Fantasy",
+    "manaCost": "{2}{R}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 2,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Artifact",
+    "typeLine": "Legendary Artifact",
+    "isLegendary": true,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Red spells you cast cost {1} less to cast. Creatures you control have haste. {4}{R}{R}, {T}: Create a token that's a copy of target creature you control. Sacrifice it at the beginning of the next end step.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/e/a/ea430b17-2014-4b8e-b53f-43bcfc06f7cd.jpg?1783906605",
+    "art": "https://cards.scryfall.io/art_crop/front/e/a/ea430b17-2014-4b8e-b53f-43bcfc06f7cd.jpg?1783906605",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato Lendário",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
   },
   {
     "id": "the-regalia",
@@ -8509,6 +14491,566 @@
     "oraclePt": "Ímpeto.\nAo entrar no campo de batalha: cria ficha Regalia (Veículo) 4/4."
   },
   {
+    "id": "the-water-crystal",
+    "scryfallId": "e0af8436-797b-4e1f-b21a-d8e93701c3c9",
+    "name": "The Water Crystal",
+    "fullName": "The Water Crystal",
+    "collab": "Final Fantasy",
+    "set": "FIN",
+    "setName": "Final Fantasy",
+    "manaCost": "{2}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Artifact",
+    "typeLine": "Legendary Artifact",
+    "isLegendary": true,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Blue spells you cast cost {1} less to cast. If an opponent would mill one or more cards, they mill that many cards plus four instead. {4}{U}{U}, {T}: Each opponent mills cards equal to the number of cards in your hand.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/e/0/e0af8436-797b-4e1f-b21a-d8e93701c3c9.jpg?1783906626",
+    "art": "https://cards.scryfall.io/art_crop/front/e/0/e0af8436-797b-4e1f-b21a-d8e93701c3c9.jpg?1783906626",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato Lendário",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "the-wind-crystal",
+    "scryfallId": "19bd0885-baaa-40f2-9c59-b1ea53807540",
+    "name": "The Wind Crystal",
+    "fullName": "The Wind Crystal",
+    "collab": "Final Fantasy",
+    "set": "FIN",
+    "setName": "Final Fantasy",
+    "manaCost": "{2}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Artifact",
+    "typeLine": "Legendary Artifact",
+    "isLegendary": true,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "White spells you cast cost {1} less to cast. If you would gain life, you gain twice that much life instead. {4}{W}{W}, {T}: Creatures you control gain flying and lifelink until end of turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/1/9/19bd0885-baaa-40f2-9c59-b1ea53807540.jpg?1783906641",
+    "art": "https://cards.scryfall.io/art_crop/front/1/9/19bd0885-baaa-40f2-9c59-b1ea53807540.jpg?1783906641",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato Lendário",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "inexorable-tide",
+    "scryfallId": "a992fad9-1dd1-47fe-b315-a62f7875f3be",
+    "name": "Inexorable Tide",
+    "fullName": "Inexorable Tide",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{3}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever you cast a spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/a/9/a992fad9-1dd1-47fe-b315-a62f7875f3be.jpg?1783906279",
+    "art": "https://cards.scryfall.io/art_crop/front/a/9/a992fad9-1dd1-47fe-b315-a62f7875f3be.jpg?1783906279",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "austere-command",
+    "scryfallId": "93e3dbd9-20f6-47a2-8246-c260b2ead9dc",
+    "name": "Austere Command",
+    "fullName": "Austere Command",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{4}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Choose two — • Destroy all artifacts. • Destroy all enchantments. • Destroy all creatures with mana value 3 or less. • Destroy all creatures with mana value 4 or greater.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/9/3/93e3dbd9-20f6-47a2-8246-c260b2ead9dc.jpg?1783906292",
+    "art": "https://cards.scryfall.io/art_crop/front/9/3/93e3dbd9-20f6-47a2-8246-c260b2ead9dc.jpg?1783906292",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "combustible-gearhulk",
+    "scryfallId": "07cc036d-f46e-490d-adbb-d6974c4e10fd",
+    "name": "Combustible Gearhulk",
+    "fullName": "Combustible Gearhulk",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{4}{R}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 2,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Artifact Creature — Construct",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 6,
+    "toughness": 6,
+    "loyalty": null,
+    "keywords": [
+      "First strike"
+    ],
+    "oracleText": "First strike When this creature enters, target opponent may have you draw three cards. If the player doesn't, you mill three cards, then this creature deals damage to that player equal to the total mana value of those cards.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/0/7/07cc036d-f46e-490d-adbb-d6974c4e10fd.jpg?1783906264",
+    "art": "https://cards.scryfall.io/art_crop/front/0/7/07cc036d-f46e-490d-adbb-d6974c4e10fd.jpg?1783906264",
+    "effect": {
+      "kind": "creature",
+      "etb": {
+        "draw": 1
+      }
+    },
+    "typeLinePt": "Criatura Artefato — Constructo",
+    "keywordsPt": [
+      "Iniciativa"
+    ],
+    "oraclePt": "Iniciativa.\nAo entrar no campo: compre 1 carta."
+  },
+  {
+    "id": "farewell",
+    "scryfallId": "4d8b6418-da30-4c68-b87c-3936eb77620c",
+    "name": "Farewell",
+    "fullName": "Farewell",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{4}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Choose one or more — • Exile all artifacts. • Exile all creatures. • Exile all enchantments. • Exile all graveyards.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/4/d/4d8b6418-da30-4c68-b87c-3936eb77620c.jpg?1783906289",
+    "art": "https://cards.scryfall.io/art_crop/front/4/d/4d8b6418-da30-4c68-b87c-3936eb77620c.jpg?1783906289",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "hellkite-tyrant",
+    "scryfallId": "97ff9946-af2c-4568-847e-b828a71d0217",
+    "name": "Hellkite Tyrant",
+    "fullName": "Hellkite Tyrant",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{4}{R}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 2,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Dragon",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 6,
+    "toughness": 5,
+    "loyalty": null,
+    "keywords": [
+      "Flying",
+      "Trample"
+    ],
+    "oracleText": "Flying, trample Whenever this creature deals combat damage to a player, gain control of all artifacts that player controls. At the beginning of your upkeep, if you control twenty or more artifacts, you win the game.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/9/7/97ff9946-af2c-4568-847e-b828a71d0217.jpg?1783906264",
+    "art": "https://cards.scryfall.io/art_crop/front/9/7/97ff9946-af2c-4568-847e-b828a71d0217.jpg?1783906264",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Dragão",
+    "keywordsPt": [
+      "Voar",
+      "Atropelar"
+    ],
+    "oraclePt": "Voar, Atropelar."
+  },
+  {
+    "id": "sublime-epiphany",
+    "scryfallId": "a71d0330-ae9b-48c4-802b-b2383958e0d4",
+    "name": "Sublime Epiphany",
+    "fullName": "Sublime Epiphany",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{4}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Choose one or more — • Counter target spell. • Counter target activated or triggered ability. • Return target nonland permanent to its owner's hand. • Create a token that's a copy of target creature you control. • Target player draws a card.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/a/7/a71d0330-ae9b-48c4-802b-b2383958e0d4.jpg?1783906277",
+    "art": "https://cards.scryfall.io/art_crop/front/a/7/a71d0330-ae9b-48c4-802b-b2383958e0d4.jpg?1783906277",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "sun-titan",
+    "scryfallId": "e135d544-2a3e-4b22-ae4d-6c2203769e2a",
+    "name": "Sun Titan",
+    "fullName": "Sun Titan",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{4}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Giant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 6,
+    "toughness": 6,
+    "loyalty": null,
+    "keywords": [
+      "Vigilance"
+    ],
+    "oracleText": "Vigilance Whenever this creature enters or attacks, you may return target permanent card with mana value 3 or less from your graveyard to the battlefield.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/e/1/e135d544-2a3e-4b22-ae4d-6c2203769e2a.jpg?1783906282",
+    "art": "https://cards.scryfall.io/art_crop/front/e/1/e135d544-2a3e-4b22-ae4d-6c2203769e2a.jpg?1783906282",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Giant",
+    "keywordsPt": [
+      "Vigilância"
+    ],
+    "oraclePt": "Vigilância."
+  },
+  {
+    "id": "dig-through-time",
+    "scryfallId": "766b2e52-6ba1-4222-a9f4-01a2bf3e9443",
+    "name": "Dig Through Time",
+    "fullName": "Dig Through Time",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{6}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 6
+    },
+    "cmc": 8,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.) Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/6/766b2e52-6ba1-4222-a9f4-01a2bf3e9443.jpg?1783906278",
+    "art": "https://cards.scryfall.io/art_crop/front/7/6/766b2e52-6ba1-4222-a9f4-01a2bf3e9443.jpg?1783906278",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "vanquish-the-horde",
+    "scryfallId": "5bb0f6ec-6448-40bd-a819-b828b85b2118",
+    "name": "Vanquish the Horde",
+    "fullName": "Vanquish the Horde",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{6}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 6
+    },
+    "cmc": 8,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "This spell costs {1} less to cast for each creature on the battlefield. Destroy all creatures.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/5/b/5bb0f6ec-6448-40bd-a819-b828b85b2118.jpg?1783906281",
+    "art": "https://cards.scryfall.io/art_crop/front/5/b/5bb0f6ec-6448-40bd-a819-b828b85b2118.jpg?1783906281",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "rise-of-the-dark-realms",
+    "scryfallId": "953c7338-e30d-452c-89ff-0c5fca690b2f",
+    "name": "Rise of the Dark Realms",
+    "fullName": "Rise of the Dark Realms",
+    "collab": "Final Fantasy",
+    "set": "FIC",
+    "setName": "Final Fantasy Commander",
+    "manaCost": "{7}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 7
+    },
+    "cmc": 9,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Put all creature cards from all graveyards onto the battlefield under your control.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/9/5/953c7338-e30d-452c-89ff-0c5fca690b2f.jpg?1783906272",
+    "art": "https://cards.scryfall.io/art_crop/front/9/5/953c7338-e30d-452c-89ff-0c5fca690b2f.jpg?1783906272",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
     "id": "summon-bahamut",
     "scryfallId": "95318d85-4a08-47ac-a43d-ea83c0bea81c",
     "name": "Summon: Bahamut",
@@ -8557,6 +15099,411 @@
     "oraclePt": "Voar.\nAo entrar no campo: causa 4 de dano ao oponente; destrói a maior criatura inimiga."
   },
   {
+    "id": "pact-of-negation",
+    "scryfallId": "09535dd7-5d14-426e-8bbb-efdfe9b7543d",
+    "name": "Pact of Negation",
+    "fullName": "Pact of Negation",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{0}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 0,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Counter target spell. At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/0/9/09535dd7-5d14-426e-8bbb-efdfe9b7543d.jpg?1783914186",
+    "art": "https://cards.scryfall.io/art_crop/front/0/9/09535dd7-5d14-426e-8bbb-efdfe9b7543d.jpg?1783914186",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "consider",
+    "scryfallId": "1668af50-abd3-4b12-974a-b19fd010dc3e",
+    "name": "Consider",
+    "fullName": "Consider",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Surveil 1. (Look at the top card of your library. You may put it into your graveyard.) Draw a card.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/1/6/1668af50-abd3-4b12-974a-b19fd010dc3e.jpg?1783915952",
+    "art": "https://cards.scryfall.io/art_crop/front/1/6/1668af50-abd3-4b12-974a-b19fd010dc3e.jpg?1783915952",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "delighted-halfling",
+    "scryfallId": "71384418-173a-4f77-adab-56e52fa23692",
+    "name": "Delighted Halfling",
+    "fullName": "Delighted Halfling",
+    "collab": "Lord of the Rings",
+    "set": "LTR",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "manaCost": "{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Halfling Citizen",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "{T}: Add {C}. {T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/1/71384418-173a-4f77-adab-56e52fa23692.jpg?1783916276",
+    "art": "https://cards.scryfall.io/art_crop/front/7/1/71384418-173a-4f77-adab-56e52fa23692.jpg?1783916276",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Pequenino Cidadão",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (1/2)."
+  },
+  {
+    "id": "faithless-looting",
+    "scryfallId": "57102ba6-79ab-4487-a62a-926b30682421",
+    "name": "Faithless Looting",
+    "fullName": "Faithless Looting",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Draw two cards, then discard two cards. Flashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/5/7/57102ba6-79ab-4487-a62a-926b30682421.jpg?1783915937",
+    "art": "https://cards.scryfall.io/art_crop/front/5/7/57102ba6-79ab-4487-a62a-926b30682421.jpg?1783915937",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "preordain",
+    "scryfallId": "6e681c39-aa00-4c6d-b077-affe3b90bed8",
+    "name": "Preordain",
+    "fullName": "Preordain",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/6/e/6e681c39-aa00-4c6d-b077-affe3b90bed8.jpg?1783915948",
+    "art": "https://cards.scryfall.io/art_crop/front/6/e/6e681c39-aa00-4c6d-b077-affe3b90bed8.jpg?1783915948",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "soul-s-attendant",
+    "scryfallId": "8116dc0c-e994-4cfd-8049-e2c82f7c2659",
+    "name": "Soul's Attendant",
+    "fullName": "Soul's Attendant",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Cleric",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever another creature enters, you may gain 1 life.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/8/1/8116dc0c-e994-4cfd-8049-e2c82f7c2659.jpg?1783914187",
+    "art": "https://cards.scryfall.io/art_crop/front/8/1/8116dc0c-e994-4cfd-8049-e2c82f7c2659.jpg?1783914187",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Clérigo",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (1/1)."
+  },
+  {
+    "id": "swan-song",
+    "scryfallId": "67c5aa41-9c40-4bd3-8e74-29f216b9bc77",
+    "name": "Swan Song",
+    "fullName": "Swan Song",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/6/7/67c5aa41-9c40-4bd3-8e74-29f216b9bc77.jpg?1783915948",
+    "art": "https://cards.scryfall.io/art_crop/front/6/7/67c5aa41-9c40-4bd3-8e74-29f216b9bc77.jpg?1783915948",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "arcane-denial",
+    "scryfallId": "7e0cc18d-c6b8-4db1-ac07-0f17ae6d6c95",
+    "name": "Arcane Denial",
+    "fullName": "Arcane Denial",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{1}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep. You draw a card at the beginning of the next turn's upkeep.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/7/e/7e0cc18d-c6b8-4db1-ac07-0f17ae6d6c95.jpg?1783915955",
+    "art": "https://cards.scryfall.io/art_crop/front/7/e/7e0cc18d-c6b8-4db1-ac07-0f17ae6d6c95.jpg?1783915955",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "borne-upon-a-wind",
+    "scryfallId": "a9379675-1a32-4e2b-8aaf-5f908c595f31",
+    "name": "Borne Upon a Wind",
+    "fullName": "Borne Upon a Wind",
+    "collab": "Lord of the Rings",
+    "set": "LTR",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "manaCost": "{1}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "You may cast spells this turn as though they had flash. Draw a card.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/a/9/a9379675-1a32-4e2b-8aaf-5f908c595f31.jpg?1783916321",
+    "art": "https://cards.scryfall.io/art_crop/front/a/9/a9379675-1a32-4e2b-8aaf-5f908c595f31.jpg?1783916321",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
     "id": "call-of-the-ring",
     "scryfallId": "a92a2c5a-e450-494a-b23b-7ac0a6c50535",
     "name": "Call of the Ring",
@@ -8601,6 +15548,97 @@
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
     "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "diabolic-intent",
+    "scryfallId": "0f2917bc-d7db-4b7b-8366-6c992869603f",
+    "name": "Diabolic Intent",
+    "fullName": "Diabolic Intent",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{1}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "As an additional cost to cast this spell, sacrifice a creature. Search your library for a card, put that card into your hand, then shuffle.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/0/f/0f2917bc-d7db-4b7b-8366-6c992869603f.jpg?1783914184",
+    "art": "https://cards.scryfall.io/art_crop/front/0/f/0f2917bc-d7db-4b7b-8366-6c992869603f.jpg?1783914184",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "feed-the-swarm",
+    "scryfallId": "029e2a27-46f2-44fa-ac7c-462c69feab95",
+    "name": "Feed the Swarm",
+    "fullName": "Feed the Swarm",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{1}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Destroy target creature or enchantment an opponent controls. You lose life equal to that permanent's mana value.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/0/2/029e2a27-46f2-44fa-ac7c-462c69feab95.jpg?1783915946",
+    "art": "https://cards.scryfall.io/art_crop/front/0/2/029e2a27-46f2-44fa-ac7c-462c69feab95.jpg?1783915946",
+    "effect": {
+      "kind": "destroy",
+      "target": "creature"
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Destrói a criatura alvo."
   },
   {
     "id": "flowering-of-the-white-tree",
@@ -8692,6 +15730,102 @@
     "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
   },
   {
+    "id": "orcish-bowmasters",
+    "scryfallId": "7c024bae-5631-4e20-ac69-df392ac9e109",
+    "name": "Orcish Bowmasters",
+    "fullName": "Orcish Bowmasters",
+    "collab": "Lord of the Rings",
+    "set": "LTR",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "manaCost": "{1}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Orc Archer",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [
+      "Flash"
+    ],
+    "oracleText": "Flash When this creature enters and whenever an opponent draws a card except the first one they draw in each of their draw steps, this creature deals 1 damage to any target. Then amass Orcs 1.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/c/7c024bae-5631-4e20-ac69-df392ac9e109.jpg?1783916299",
+    "art": "https://cards.scryfall.io/art_crop/front/7/c/7c024bae-5631-4e20-ac69-df392ac9e109.jpg?1783916299",
+    "effect": {
+      "kind": "creature",
+      "etb": {
+        "draw": 1
+      }
+    },
+    "typeLinePt": "Criatura — Orc Archer",
+    "keywordsPt": [
+      "Lampejo"
+    ],
+    "oraclePt": "Lampejo.\nAo entrar no campo: compre 1 carta."
+  },
+  {
+    "id": "reprieve",
+    "scryfallId": "1bd3fa8a-6c50-4f7f-9ae3-0810eec5e3db",
+    "name": "Reprieve",
+    "fullName": "Reprieve",
+    "collab": "Lord of the Rings",
+    "set": "LTR",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Return target spell to its owner's hand. Draw a card.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/1/b/1bd3fa8a-6c50-4f7f-9ae3-0810eec5e3db.jpg?1783916330",
+    "art": "https://cards.scryfall.io/art_crop/front/1/b/1bd3fa8a-6c50-4f7f-9ae3-0810eec5e3db.jpg?1783916330",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
     "id": "slip-on-the-ring",
     "scryfallId": "2e20c2b8-ffe3-4d14-8588-f89719358e3d",
     "name": "Slip On the Ring",
@@ -8737,6 +15871,51 @@
     "oraclePt": "Exila a criatura alvo."
   },
   {
+    "id": "thrill-of-possibility",
+    "scryfallId": "7f81cdab-2a4e-4518-bfc3-7ccda8f2e806",
+    "name": "Thrill of Possibility",
+    "fullName": "Thrill of Possibility",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{1}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "As an additional cost to cast this spell, discard a card. Draw two cards.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/7/f/7f81cdab-2a4e-4518-bfc3-7ccda8f2e806.jpg?1783915927",
+    "art": "https://cards.scryfall.io/art_crop/front/7/f/7f81cdab-2a4e-4518-bfc3-7ccda8f2e806.jpg?1783915927",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
     "id": "and-ril-flame-of-the-west",
     "scryfallId": "7e7b9eea-a224-4db1-a089-cb385f7af20c",
     "name": "Andúril, Flame of the West",
@@ -8780,6 +15959,51 @@
     "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
   },
   {
+    "id": "beast-within",
+    "scryfallId": "2baf505b-ea99-470b-ac87-fd4fb8f5f322",
+    "name": "Beast Within",
+    "fullName": "Beast Within",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{2}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/2/b/2baf505b-ea99-470b-ac87-fd4fb8f5f322.jpg?1783915927",
+    "art": "https://cards.scryfall.io/art_crop/front/2/b/2baf505b-ea99-470b-ac87-fd4fb8f5f322.jpg?1783915927",
+    "effect": {
+      "kind": "destroy",
+      "target": "creature"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Destrói a criatura alvo."
+  },
+  {
     "id": "bilbo-s-ring",
     "scryfallId": "91dbeac4-1c39-4a4f-84e7-1b71f7468c8f",
     "name": "Bilbo's Ring",
@@ -8821,6 +16045,230 @@
     "typeLinePt": "Artefato Lendário — Equipamento",
     "keywordsPt": [],
     "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+  },
+  {
+    "id": "combat-celebrant",
+    "scryfallId": "0be1c60b-511b-4d88-93d3-7910c082245a",
+    "name": "Combat Celebrant",
+    "fullName": "Combat Celebrant",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Warrior",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 4,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/0/b/0be1c60b-511b-4d88-93d3-7910c082245a.jpg?1783915939",
+    "art": "https://cards.scryfall.io/art_crop/front/0/b/0be1c60b-511b-4d88-93d3-7910c082245a.jpg?1783915939",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Guerreiro",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (4/1)."
+  },
+  {
+    "id": "fiery-inscription",
+    "scryfallId": "8c321159-43e5-40fc-9f0c-4ecc4f6cfd20",
+    "name": "Fiery Inscription",
+    "fullName": "Fiery Inscription",
+    "collab": "Lord of the Rings",
+    "set": "LTR",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this enchantment enters, the Ring tempts you. Whenever you cast an instant or sorcery spell, this enchantment deals 2 damage to each opponent.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/8/c/8c321159-43e5-40fc-9f0c-4ecc4f6cfd20.jpg?1783916287",
+    "art": "https://cards.scryfall.io/art_crop/front/8/c/8c321159-43e5-40fc-9f0c-4ecc4f6cfd20.jpg?1783916287",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "forge-anew",
+    "scryfallId": "56274b88-6e3f-4538-bb0c-eb5e52a58ef3",
+    "name": "Forge Anew",
+    "fullName": "Forge Anew",
+    "collab": "Lord of the Rings",
+    "set": "LTR",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "manaCost": "{2}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this enchantment enters, return target Equipment card from your graveyard to the battlefield. During your turn, you may activate equip abilities any time you could cast an instant. You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/5/6/56274b88-6e3f-4538-bb0c-eb5e52a58ef3.jpg?1783916332",
+    "art": "https://cards.scryfall.io/art_crop/front/5/6/56274b88-6e3f-4538-bb0c-eb5e52a58ef3.jpg?1783916332",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "guttersnipe",
+    "scryfallId": "d1ade999-a59c-4594-a787-b68fbf90bbb2",
+    "name": "Guttersnipe",
+    "fullName": "Guttersnipe",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Goblin Shaman",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever you cast an instant or sorcery spell, this creature deals 2 damage to each opponent.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/d/1/d1ade999-a59c-4594-a787-b68fbf90bbb2.jpg?1783915932",
+    "art": "https://cards.scryfall.io/art_crop/front/d/1/d1ade999-a59c-4594-a787-b68fbf90bbb2.jpg?1783915932",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Goblin Xamã",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/2)."
+  },
+  {
+    "id": "mentor-of-the-meek",
+    "scryfallId": "baaf85d2-3595-45ec-8257-f7bc301d308b",
+    "name": "Mentor of the Meek",
+    "fullName": "Mentor of the Meek",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{2}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Soldier",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever another creature you control with power 2 or less enters, you may pay {1}. If you do, draw a card.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/b/a/baaf85d2-3595-45ec-8257-f7bc301d308b.jpg?1783915961",
+    "art": "https://cards.scryfall.io/art_crop/front/b/a/baaf85d2-3595-45ec-8257-f7bc301d308b.jpg?1783915961",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Soldado",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/2)."
   },
   {
     "id": "mithril-coat",
@@ -9015,6 +16463,52 @@
     "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
   },
   {
+    "id": "rising-of-the-day",
+    "scryfallId": "d4fbcac6-8ac9-44a8-9d1a-03d0799ac253",
+    "name": "Rising of the Day",
+    "fullName": "Rising of the Day",
+    "collab": "Lord of the Rings",
+    "set": "LTR",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Creatures you control have haste. Legendary creatures you control get +1/+0.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/d/4/d4fbcac6-8ac9-44a8-9d1a-03d0799ac253.jpg?1783916282",
+    "art": "https://cards.scryfall.io/art_crop/front/d/4/d4fbcac6-8ac9-44a8-9d1a-03d0799ac253.jpg?1783916282",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
     "id": "saruman-s-trickery",
     "scryfallId": "8eb6c23b-e52e-4533-9625-884eb0a4d866",
     "name": "Saruman's Trickery",
@@ -9107,6 +16601,373 @@
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
     "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "shared-animosity",
+    "scryfallId": "7e735f1a-3925-43f8-bc95-2cadcd44d5e0",
+    "name": "Shared Animosity",
+    "fullName": "Shared Animosity",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever a creature you control attacks, it gets +1/+0 until end of turn for each other attacking creature that shares a creature type with it.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/e/7e735f1a-3925-43f8-bc95-2cadcd44d5e0.jpg?1783915930",
+    "art": "https://cards.scryfall.io/art_crop/front/7/e/7e735f1a-3925-43f8-bc95-2cadcd44d5e0.jpg?1783915930",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "shiny-impetus",
+    "scryfallId": "a02cac8f-6d0f-439d-bd0e-e76514c1a685",
+    "name": "Shiny Impetus",
+    "fullName": "Shiny Impetus",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{2}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Enchant creature Enchanted creature gets +2/+2 and is goaded. (It attacks each combat if able and attacks a player other than you if able.) Whenever enchanted creature attacks, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/a/0/a02cac8f-6d0f-439d-bd0e-e76514c1a685.jpg?1783915930",
+    "art": "https://cards.scryfall.io/art_crop/front/a/0/a02cac8f-6d0f-439d-bd0e-e76514c1a685.jpg?1783915930",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "tireless-provisioner",
+    "scryfallId": "995938ee-3ba7-42c9-9e0f-76b4a105f55e",
+    "name": "Tireless Provisioner",
+    "fullName": "Tireless Provisioner",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{2}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Elf Scout",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 3,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Landfall — Whenever a land you control enters, create a Food token or a Treasure token. (Food is an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\" Treasure is an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/9/9/995938ee-3ba7-42c9-9e0f-76b4a105f55e.jpg?1783915909",
+    "art": "https://cards.scryfall.io/art_crop/front/9/9/995938ee-3ba7-42c9-9e0f-76b4a105f55e.jpg?1783915909",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Elfo Batedor",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (3/2)."
+  },
+  {
+    "id": "toxic-deluge",
+    "scryfallId": "dc988247-1072-4e47-a656-8c5b1391dfca",
+    "name": "Toxic Deluge",
+    "fullName": "Toxic Deluge",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{2}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "As an additional cost to cast this spell, pay X life. All creatures get -X/-X until end of turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/d/c/dc988247-1072-4e47-a656-8c5b1391dfca.jpg?1783915939",
+    "art": "https://cards.scryfall.io/art_crop/front/d/c/dc988247-1072-4e47-a656-8c5b1391dfca.jpg?1783915939",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "unbreakable-formation",
+    "scryfallId": "d5da52b2-cc09-49ac-8091-737f23a77165",
+    "name": "Unbreakable Formation",
+    "fullName": "Unbreakable Formation",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{2}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Creatures you control gain indestructible until end of turn. Addendum — If you cast this spell during your main phase, put a +1/+1 counter on each of those creatures and they gain vigilance until end of turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/d/5/d5da52b2-cc09-49ac-8091-737f23a77165.jpg?1783915958",
+    "art": "https://cards.scryfall.io/art_crop/front/d/5/d5da52b2-cc09-49ac-8091-737f23a77165.jpg?1783915958",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "deep-analysis",
+    "scryfallId": "801d2482-f35a-4155-9925-335d5f4adfd9",
+    "name": "Deep Analysis",
+    "fullName": "Deep Analysis",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{3}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Target player draws two cards. Flashback—{1}{U}, Pay 3 life. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/8/0/801d2482-f35a-4155-9925-335d5f4adfd9.jpg?1783915950",
+    "art": "https://cards.scryfall.io/art_crop/front/8/0/801d2482-f35a-4155-9925-335d5f4adfd9.jpg?1783915950",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "fact-or-fiction",
+    "scryfallId": "74d189fc-48fe-40f5-ae56-34b4dfc068d0",
+    "name": "Fact or Fiction",
+    "fullName": "Fact or Fiction",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{3}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/7/4/74d189fc-48fe-40f5-ae56-34b4dfc068d0.jpg?1783915950",
+    "art": "https://cards.scryfall.io/art_crop/front/7/4/74d189fc-48fe-40f5-ae56-34b4dfc068d0.jpg?1783915950",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "mirkwood-bats",
+    "scryfallId": "15f035df-784a-4dc8-b7f5-77139a4e6e99",
+    "name": "Mirkwood Bats",
+    "fullName": "Mirkwood Bats",
+    "collab": "Lord of the Rings",
+    "set": "LTR",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "manaCost": "{3}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Bat",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [
+      "Flying"
+    ],
+    "oracleText": "Flying Whenever you create or sacrifice a token, each opponent loses 1 life.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/1/5/15f035df-784a-4dc8-b7f5-77139a4e6e99.jpg?1783916303",
+    "art": "https://cards.scryfall.io/art_crop/front/1/5/15f035df-784a-4dc8-b7f5-77139a4e6e99.jpg?1783916303",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Bat",
+    "keywordsPt": [
+      "Voar"
+    ],
+    "oraclePt": "Voar."
   },
   {
     "id": "one-ring-to-rule-them-all",
@@ -9202,6 +17063,282 @@
     "oraclePt": "Indestrutível.\nAo entrar no campo de batalha: compre 2 cartas; ganhe +3 pontos de vida; você fica protegido contra todo dano até seu próximo turno."
   },
   {
+    "id": "fumigate",
+    "scryfallId": "50a2bca4-8bac-4b8d-970e-1f438c9ee6bb",
+    "name": "Fumigate",
+    "fullName": "Fumigate",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{3}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Destroy all creatures. You gain 1 life for each creature destroyed this way.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/5/0/50a2bca4-8bac-4b8d-970e-1f438c9ee6bb.jpg?1783915963",
+    "art": "https://cards.scryfall.io/art_crop/front/5/0/50a2bca4-8bac-4b8d-970e-1f438c9ee6bb.jpg?1783915963",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "l-rien-revealed",
+    "scryfallId": "0ce44270-a684-4489-9077-521456e6dfaa",
+    "name": "Lórien Revealed",
+    "fullName": "Lórien Revealed",
+    "collab": "Lord of the Rings",
+    "set": "LTR",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "manaCost": "{3}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Draw three cards. Islandcycling {1} ({1}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/0/c/0ce44270-a684-4489-9077-521456e6dfaa.jpg?1783916314",
+    "art": "https://cards.scryfall.io/art_crop/front/0/c/0ce44270-a684-4489-9077-521456e6dfaa.jpg?1783916314",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "mystic-confluence",
+    "scryfallId": "9ba59aaf-d2f8-4f26-a58b-5245d686714d",
+    "name": "Mystic Confluence",
+    "fullName": "Mystic Confluence",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{3}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Choose three. You may choose the same mode more than once. • Counter target spell unless its controller pays {3}. • Return target creature to its owner's hand. • Draw a card.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/9/b/9ba59aaf-d2f8-4f26-a58b-5245d686714d.jpg?1783915948",
+    "art": "https://cards.scryfall.io/art_crop/front/9/b/9ba59aaf-d2f8-4f26-a58b-5245d686714d.jpg?1783915948",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "raise-the-palisade",
+    "scryfallId": "7966eb7a-0ef7-470f-9769-0d5f45f0395b",
+    "name": "Raise the Palisade",
+    "fullName": "Raise the Palisade",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{4}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Choose a creature type. Return all creatures that aren't of the chosen type to their owners' hands.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/9/7966eb7a-0ef7-470f-9769-0d5f45f0395b.jpg?1783916033",
+    "art": "https://cards.scryfall.io/art_crop/front/7/9/7966eb7a-0ef7-470f-9769-0d5f45f0395b.jpg?1783916033",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "sanguine-bond",
+    "scryfallId": "61248b5d-3f4b-4329-a1af-7252443883a0",
+    "name": "Sanguine Bond",
+    "fullName": "Sanguine Bond",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{3}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever you gain life, target opponent loses that much life.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/6/1/61248b5d-3f4b-4329-a1af-7252443883a0.jpg?1783915940",
+    "art": "https://cards.scryfall.io/art_crop/front/6/1/61248b5d-3f4b-4329-a1af-7252443883a0.jpg?1783915940",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "scourge-of-the-throne",
+    "scryfallId": "89b46f36-6115-4d86-82a3-9397a123091c",
+    "name": "Scourge of the Throne",
+    "fullName": "Scourge of the Throne",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{4}{R}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 2,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Dragon",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 5,
+    "toughness": 5,
+    "loyalty": null,
+    "keywords": [
+      "Flying"
+    ],
+    "oracleText": "Flying Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.) Whenever this creature attacks for the first time each turn, if it's attacking the player with the most life or tied for most life, untap all attacking creatures. After this phase, there is an additional combat phase.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/8/9/89b46f36-6115-4d86-82a3-9397a123091c.jpg?1783915930",
+    "art": "https://cards.scryfall.io/art_crop/front/8/9/89b46f36-6115-4d86-82a3-9397a123091c.jpg?1783915930",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Dragão",
+    "keywordsPt": [
+      "Voar"
+    ],
+    "oraclePt": "Voar."
+  },
+  {
     "id": "storm-of-saruman",
     "scryfallId": "52884e67-c742-4799-9afd-55bc70b2cf40",
     "name": "Storm of Saruman",
@@ -9250,6 +17387,149 @@
       "Salvaguarda"
     ],
     "oraclePt": "Salvaguarda.\nSuas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "cavern-hoard-dragon",
+    "scryfallId": "c67e509e-a219-4f7f-b7eb-8c446cc0620a",
+    "name": "Cavern-Hoard Dragon",
+    "fullName": "Cavern-Hoard Dragon",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{7}{R}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 2,
+      "G": 0,
+      "C": 0,
+      "generic": 7
+    },
+    "cmc": 9,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Dragon",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 6,
+    "toughness": 6,
+    "loyalty": null,
+    "keywords": [
+      "Flying",
+      "Haste",
+      "Trample"
+    ],
+    "oracleText": "This spell costs {X} less to cast, where X is the greatest number of artifacts an opponent controls. Flying, trample, haste Whenever this creature deals combat damage to a player, you create a Treasure token for each artifact that player controls.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/c/6/c67e509e-a219-4f7f-b7eb-8c446cc0620a.jpg?1783916028",
+    "art": "https://cards.scryfall.io/art_crop/front/c/6/c67e509e-a219-4f7f-b7eb-8c446cc0620a.jpg?1783916028",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Dragão",
+    "keywordsPt": [
+      "Voar",
+      "Ímpeto",
+      "Atropelar"
+    ],
+    "oraclePt": "Voar, Ímpeto, Atropelar."
+  },
+  {
+    "id": "dusk",
+    "scryfallId": "13aab303-8693-4d67-87af-09188a3f617c",
+    "name": "Dusk",
+    "fullName": "Dusk // Dawn",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{2}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 9,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/1/3/13aab303-8693-4d67-87af-09188a3f617c.jpg?1783915965",
+    "art": "https://cards.scryfall.io/art_crop/front/1/3/13aab303-8693-4d67-87af-09188a3f617c.jpg?1783915965",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "the-great-henge",
+    "scryfallId": "064efadf-fdba-41fb-bf2f-ef42b274e934",
+    "name": "The Great Henge",
+    "fullName": "The Great Henge",
+    "collab": "Lord of the Rings",
+    "set": "LTC",
+    "setName": "Tales of Middle-earth Commander",
+    "manaCost": "{7}{G}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 2,
+      "C": 0,
+      "generic": 7
+    },
+    "cmc": 9,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Artifact",
+    "typeLine": "Legendary Artifact",
+    "isLegendary": true,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "This spell costs {X} less to cast, where X is the greatest power among creatures you control. {T}: Add {G}{G}. You gain 2 life. Whenever a nontoken creature you control enters, put a +1/+1 counter on it and draw a card.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/0/6/064efadf-fdba-41fb-bf2f-ef42b274e934.jpg?1783915849",
+    "art": "https://cards.scryfall.io/art_crop/front/0/6/064efadf-fdba-41fb-bf2f-ef42b274e934.jpg?1783915849",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato Lendário",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
   },
   {
     "id": "elvish-mystic",
@@ -11140,51 +19420,6 @@
     "oraclePt": "Voar.\nAo entrar no campo de batalha: compre 1 carta."
   },
   {
-    "id": "murder",
-    "scryfallId": "1f29d9e4-3100-43cb-9723-7d5c23f89b12",
-    "name": "Murder",
-    "fullName": "Murder",
-    "collab": "Multiverse Staples",
-    "set": "J25",
-    "setName": "Foundations Jumpstart",
-    "manaCost": "{1}{B}{B}",
-    "mana": {
-      "W": 0,
-      "U": 0,
-      "B": 2,
-      "R": 0,
-      "G": 0,
-      "C": 0,
-      "generic": 1
-    },
-    "cmc": 3,
-    "colors": [
-      "B"
-    ],
-    "colorIdentity": [
-      "B"
-    ],
-    "type": "Instant",
-    "typeLine": "Instant",
-    "isLegendary": false,
-    "canBeCommander": false,
-    "power": null,
-    "toughness": null,
-    "loyalty": null,
-    "keywords": [],
-    "oracleText": "Destroy target creature.",
-    "rarity": "common",
-    "img": "https://cards.scryfall.io/normal/front/1/f/1f29d9e4-3100-43cb-9723-7d5c23f89b12.jpg?1783908723",
-    "art": "https://cards.scryfall.io/art_crop/front/1/f/1f29d9e4-3100-43cb-9723-7d5c23f89b12.jpg?1783908723",
-    "effect": {
-      "kind": "destroy",
-      "target": "creature"
-    },
-    "typeLinePt": "Mágica Instantânea",
-    "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
-  },
-  {
     "id": "thopter-spy-network",
     "scryfallId": "8628d622-d682-4264-87d7-ad8434bb4328",
     "name": "Thopter Spy Network",
@@ -11329,6 +19564,52 @@
     "oraclePt": "Indestrutível, Atropelar."
   },
   {
+    "id": "heroes-hangout",
+    "scryfallId": "4148d7e8-6371-468c-858b-35254995409a",
+    "name": "Heroes' Hangout",
+    "fullName": "Heroes' Hangout",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Choose one — • Date Night — Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card. • Patrol Night — One or two target creatures each get +1/+0 and gain first strike until end of turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/4/1/4148d7e8-6371-468c-858b-35254995409a.jpg?1783905337",
+    "art": "https://cards.scryfall.io/art_crop/front/4/1/4148d7e8-6371-468c-858b-35254995409a.jpg?1783905337",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
     "id": "peter-parker-s-camera",
     "scryfallId": "47875dff-c046-4cb0-b1e3-f926cbe25b59",
     "name": "Peter Parker's Camera",
@@ -11368,6 +19649,102 @@
     "typeLinePt": "Artefato",
     "keywordsPt": [],
     "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "radioactive-spider",
+    "scryfallId": "f2d267f5-7f12-45f8-8fcb-e0ba3fbdeddc",
+    "name": "Radioactive Spider",
+    "fullName": "Radioactive Spider",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Spider",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 1,
+    "loyalty": null,
+    "keywords": [
+      "Reach",
+      "Deathtouch"
+    ],
+    "oracleText": "Reach, deathtouch Fateful Bite — {2}, Sacrifice this creature: Search your library for a Spider Hero card, reveal it, put it into your hand, then shuffle. Activate only as a sorcery.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/f/2/f2d267f5-7f12-45f8-8fcb-e0ba3fbdeddc.jpg?1783905323",
+    "art": "https://cards.scryfall.io/art_crop/front/f/2/f2d267f5-7f12-45f8-8fcb-e0ba3fbdeddc.jpg?1783905323",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Aranha",
+    "keywordsPt": [
+      "Alcance",
+      "Toque Mortífero"
+    ],
+    "oraclePt": "Alcance, Toque Mortífero."
+  },
+  {
+    "id": "secret-identity",
+    "scryfallId": "37a31d84-e87b-406e-9249-fae1b5e23e72",
+    "name": "Secret Identity",
+    "fullName": "Secret Identity",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Choose one — • Conceal — Until end of turn, target creature you control becomes a Citizen with base power and toughness 1/1 and gains hexproof. • Reveal — Until end of turn, target creature you control becomes a Hero with base power and toughness 3/4 and gains flying and vigilance.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/3/7/37a31d84-e87b-406e-9249-fae1b5e23e72.jpg?1783905350",
+    "art": "https://cards.scryfall.io/art_crop/front/3/7/37a31d84-e87b-406e-9249-fae1b5e23e72.jpg?1783905350",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
   },
   {
     "id": "shock",
@@ -11416,6 +19793,141 @@
     "oraclePt": "Causa 2 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
   },
   {
+    "id": "costume-closet",
+    "scryfallId": "cc641f4a-ddbe-4f7d-bb55-eabf11f8b7fb",
+    "name": "Costume Closet",
+    "fullName": "Costume Closet",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Artifact",
+    "typeLine": "Artifact",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "This artifact enters with two +1/+1 counters on it. {T}: Move a +1/+1 counter from this artifact onto target creature you control. Activate only as a sorcery. Whenever a modified creature you control leaves the battlefield, put a +1/+1 counter on this artifact. (Equipment, Auras you control, and counters are modifications.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/c/c/cc641f4a-ddbe-4f7d-bb55-eabf11f8b7fb.jpg?1783905363",
+    "art": "https://cards.scryfall.io/art_crop/front/c/c/cc641f4a-ddbe-4f7d-bb55-eabf11f8b7fb.jpg?1783905363",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "pumpkin-bombs",
+    "scryfallId": "6e9a83b6-2881-4ba3-96d4-0fd89110837d",
+    "name": "Pumpkin Bombs",
+    "fullName": "Pumpkin Bombs",
+    "collab": "Spider-Man",
+    "set": "SPE",
+    "setName": "Marvel's Spider-Man Eternal",
+    "manaCost": "{1}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Artifact",
+    "typeLine": "Artifact",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "{T}, Discard two cards: Draw three cards, then put a fuse counter on this artifact. It deals damage equal to the number of fuse counters on it to target opponent. They gain control of this artifact.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/6/e/6e9a83b6-2881-4ba3-96d4-0fd89110837d.jpg?1783905367",
+    "art": "https://cards.scryfall.io/art_crop/front/6/e/6e9a83b6-2881-4ba3-96d4-0fd89110837d.jpg?1783905367",
+    "effect": {
+      "kind": "etbArtifact",
+      "draw": 1
+    },
+    "typeLinePt": "Artefato",
+    "keywordsPt": [],
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "romantic-rendezvous",
+    "scryfallId": "38120361-153f-414e-8a45-f86bb2e35a17",
+    "name": "Romantic Rendezvous",
+    "fullName": "Romantic Rendezvous",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{1}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 1,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Discard a card, then draw two cards.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/3/8/38120361-153f-414e-8a45-f86bb2e35a17.jpg?1783905333",
+    "art": "https://cards.scryfall.io/art_crop/front/3/8/38120361-153f-414e-8a45-f86bb2e35a17.jpg?1783905333",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
     "id": "shadow-of-the-goblin",
     "scryfallId": "854b6898-c480-435b-8952-a077c7977cec",
     "name": "Shadow of the Goblin",
@@ -11461,6 +19973,51 @@
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
     "oraclePt": "Suas criaturas recebem +1/+0 enquanto este encantamento estiver em campo.\nAo entrar em campo, causa 2 de dano ao oponente."
+  },
+  {
+    "id": "spectacular-tactics",
+    "scryfallId": "836b4246-f1f2-4495-8664-650dda70ed4f",
+    "name": "Spectacular Tactics",
+    "fullName": "Spectacular Tactics",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Choose one — • Put a +1/+1 counter on target creature you control. It gains hexproof until end of turn. • Destroy target creature with power 4 or greater.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/8/3/836b4246-f1f2-4495-8664-650dda70ed4f.jpg?1783905361",
+    "art": "https://cards.scryfall.io/art_crop/front/8/3/836b4246-f1f2-4495-8664-650dda70ed4f.jpg?1783905361",
+    "effect": {
+      "kind": "destroy",
+      "target": "creature"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Destrói a criatura alvo."
   },
   {
     "id": "spider-manifestation",
@@ -11511,6 +20068,52 @@
       "Alcance"
     ],
     "oraclePt": "Alcance."
+  },
+  {
+    "id": "spider-man-no-more",
+    "scryfallId": "72dbab11-96ed-43db-8b59-ceca47c8cd22",
+    "name": "Spider-Man No More",
+    "fullName": "Spider-Man No More",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{1}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Enchant creature Enchanted creature is a Citizen with base power and toughness 1/1. It has defender and loses all other abilities. (It also loses all other creature types.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/7/2/72dbab11-96ed-43db-8b59-ceca47c8cd22.jpg?1783905348",
+    "art": "https://cards.scryfall.io/art_crop/front/7/2/72dbab11-96ed-43db-8b59-ceca47c8cd22.jpg?1783905348",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
   },
   {
     "id": "spider-sense",
@@ -11607,6 +20210,51 @@
     "oraclePt": "A criatura aliada alvo recebe +3/+3 e ganha Indestrutível até o final do turno."
   },
   {
+    "id": "sudden-strike",
+    "scryfallId": "6eea2718-93d2-4d83-9b5d-eb943a0f1d11",
+    "name": "Sudden Strike",
+    "fullName": "Sudden Strike",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Destroy target attacking or blocking creature.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/6/e/6eea2718-93d2-4d83-9b5d-eb943a0f1d11.jpg?1783905359",
+    "art": "https://cards.scryfall.io/art_crop/front/6/e/6eea2718-93d2-4d83-9b5d-eb943a0f1d11.jpg?1783905359",
+    "effect": {
+      "kind": "destroy",
+      "target": "creature"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Destrói a criatura alvo."
+  },
+  {
     "id": "the-soul-stone",
     "scryfallId": "1982f910-a9bd-4e94-a187-84381b22aacc",
     "name": "The Soul Stone",
@@ -11655,6 +20303,51 @@
       "Indestrutível"
     ],
     "oraclePt": "Indestrutível.\n{T}: Adiciona 1 mana de qualquer cor."
+  },
+  {
+    "id": "unstable-experiment",
+    "scryfallId": "be9d5985-0a39-4ee3-80de-30d17d08f404",
+    "name": "Unstable Experiment",
+    "fullName": "Unstable Experiment",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{1}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Target player draws a card, then up to one target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/b/e/be9d5985-0a39-4ee3-80de-30d17d08f404.jpg?1783905348",
+    "art": "https://cards.scryfall.io/art_crop/front/b/e/be9d5985-0a39-4ee3-80de-30d17d08f404.jpg?1783905348",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
   },
   {
     "id": "amazing-acrobatics",
@@ -11749,6 +20442,235 @@
     "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
   },
   {
+    "id": "kapow",
+    "scryfallId": "cec575f6-43c9-41c6-a996-bb806bf82185",
+    "name": "Kapow!",
+    "fullName": "Kapow!",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{2}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Put a +1/+1 counter on target creature you control. It fights target creature an opponent controls. (Each deals damage equal to its power to the other.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/c/e/cec575f6-43c9-41c6-a996-bb806bf82185.jpg?1783905326",
+    "art": "https://cards.scryfall.io/art_crop/front/c/e/cec575f6-43c9-41c6-a996-bb806bf82185.jpg?1783905326",
+    "effect": {
+      "kind": "damage",
+      "amount": 3,
+      "target": "any"
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+  },
+  {
+    "id": "parker-luck",
+    "scryfallId": "e375bcf0-7fcb-4fe4-a7e8-a4cbf9b23e3c",
+    "name": "Parker Luck",
+    "fullName": "Parker Luck",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{2}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "At the beginning of your end step, two target players each reveal the top card of their library. They each lose life equal to the mana value of the card revealed by the other player. Then they each put the card they revealed into their hand.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/e/3/e375bcf0-7fcb-4fe4-a7e8-a4cbf9b23e3c.jpg?1783905343",
+    "art": "https://cards.scryfall.io/art_crop/front/e/3/e375bcf0-7fcb-4fe4-a7e8-a4cbf9b23e3c.jpg?1783905343",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "risky-research",
+    "scryfallId": "1f8aa705-6177-42e9-95cb-e7f880c186e3",
+    "name": "Risky Research",
+    "fullName": "Risky Research",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{2}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Surveil 2, then draw two cards. You lose 2 life. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/1/f/1f8aa705-6177-42e9-95cb-e7f880c186e3.jpg?1783905342",
+    "art": "https://cards.scryfall.io/art_crop/front/1/f/1f8aa705-6177-42e9-95cb-e7f880c186e3.jpg?1783905342",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
+  },
+  {
+    "id": "the-death-of-gwen-stacy",
+    "scryfallId": "690f1f31-f8c5-4336-9ec9-72ff761e3adc",
+    "name": "The Death of Gwen Stacy",
+    "fullName": "The Death of Gwen Stacy",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{2}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Saga",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) I — Destroy target creature. II — Each player may discard a card. Each player who doesn't loses 3 life. III — Exile any number of target players' graveyards.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/6/9/690f1f31-f8c5-4336-9ec9-72ff761e3adc.jpg?1783905346",
+    "art": "https://cards.scryfall.io/art_crop/front/6/9/690f1f31-f8c5-4336-9ec9-72ff761e3adc.jpg?1783905346",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Saga",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "web-up",
+    "scryfallId": "1ab7c1e6-54af-4002-8a81-23a1ccafa3ff",
+    "name": "Web Up",
+    "fullName": "Web Up",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{2}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/1/a/1ab7c1e6-54af-4002-8a81-23a1ccafa3ff.jpg?1783905358",
+    "art": "https://cards.scryfall.io/art_crop/front/1/a/1ab7c1e6-54af-4002-8a81-23a1ccafa3ff.jpg?1783905358",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
     "id": "interdimensional-web-watch",
     "scryfallId": "87a8e112-e72f-413f-88a3-e7ce72c2ec53",
     "name": "Interdimensional Web Watch",
@@ -11788,6 +20710,144 @@
     "typeLinePt": "Artefato",
     "keywordsPt": [],
     "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+  },
+  {
+    "id": "the-clone-saga",
+    "scryfallId": "976432b3-bc17-4edb-86d6-00fd1baf9670",
+    "name": "The Clone Saga",
+    "fullName": "The Clone Saga",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{3}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Saga",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) I — Surveil 3. II — When you next cast a creature spell this turn, copy it, except the copy isn't legendary. III — Choose a card name. Whenever a creature with the chosen name deals combat damage to a player this turn, draw a card.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/9/7/976432b3-bc17-4edb-86d6-00fd1baf9670.jpg?1783905356",
+    "art": "https://cards.scryfall.io/art_crop/front/9/7/976432b3-bc17-4edb-86d6-00fd1baf9670.jpg?1783905356",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Saga",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "wall-crawl",
+    "scryfallId": "97a2a1ab-57ec-4210-9412-765ae4f02db0",
+    "name": "Wall Crawl",
+    "fullName": "Wall Crawl",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{3}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 1,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "When this enchantment enters, create a 2/1 green Spider creature token with reach, then you gain 1 life for each Spider you control. Spiders you control get +1/+1 and can't be blocked by creatures with defender.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/9/7/97a2a1ab-57ec-4210-9412-765ae4f02db0.jpg?1783905321",
+    "art": "https://cards.scryfall.io/art_crop/front/9/7/97a2a1ab-57ec-4210-9412-765ae4f02db0.jpg?1783905321",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "with-great-power",
+    "scryfallId": "f717c096-e161-426e-a8d7-c93b117e16b9",
+    "name": "With Great Power . . .",
+    "fullName": "With Great Power . . .",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{3}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment — Aura",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Enchant creature you control Enchanted creature gets +2/+2 for each Aura and Equipment attached to it. All damage that would be dealt to you is dealt to enchanted creature instead.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/f/7/f717c096-e161-426e-a8d7-c93b117e16b9.jpg?1783905357",
+    "art": "https://cards.scryfall.io/art_crop/front/f/7/f717c096-e161-426e-a8d7-c93b117e16b9.jpg?1783905357",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento — Aura",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
   },
   {
     "id": "maximum-carnage",
@@ -11835,6 +20895,237 @@
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
     "oraclePt": "Suas criaturas recebem +2/+0 enquanto este encantamento estiver em campo.\nAo entrar em campo, causa 3 de dano ao oponente."
+  },
+  {
+    "id": "spider-verse",
+    "scryfallId": "f8779eb2-1210-430d-8d42-3077053441ee",
+    "name": "Spider-Verse",
+    "fullName": "Spider-Verse",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{3}{R}{R}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 2,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "R"
+    ],
+    "colorIdentity": [
+      "R"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "The \"legend rule\" doesn't apply to Spiders you control. Whenever you cast a spell from anywhere other than your hand, you may copy it. If you do, you may choose new targets for the copy. If the copy is a permanent spell, it gains haste. Do this only once each turn.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/f/8/f8779eb2-1210-430d-8d42-3077053441ee.jpg?1783905331",
+    "art": "https://cards.scryfall.io/art_crop/front/f/8/f8779eb2-1210-430d-8d42-3077053441ee.jpg?1783905331",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "villainous-wrath",
+    "scryfallId": "d78e36fd-5817-4c4a-8880-dabe6dd4ba81",
+    "name": "Villainous Wrath",
+    "fullName": "Villainous Wrath",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{3}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Target opponent loses life equal to the number of creatures they control. Then destroy all creatures.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/d/7/d78e36fd-5817-4c4a-8880-dabe6dd4ba81.jpg?1783905338",
+    "art": "https://cards.scryfall.io/art_crop/front/d/7/d78e36fd-5817-4c4a-8880-dabe6dd4ba81.jpg?1783905338",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "impostor-syndrome",
+    "scryfallId": "08da9f92-0e25-4f39-aaa4-d8974af81a41",
+    "name": "Impostor Syndrome",
+    "fullName": "Impostor Syndrome",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{4}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 6,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever a nontoken creature you control deals combat damage to a player, create a token that's a copy of it, except it isn't legendary.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/0/8/08da9f92-0e25-4f39-aaa4-d8974af81a41.jpg?1783905354",
+    "art": "https://cards.scryfall.io/art_crop/front/0/8/08da9f92-0e25-4f39-aaa4-d8974af81a41.jpg?1783905354",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1,
+      "draw": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo.\nAo entrar em campo, compre 1 carta."
+  },
+  {
+    "id": "behold-the-sinister-six",
+    "scryfallId": "1919bfec-1906-4178-ad32-d4589842e563",
+    "name": "Behold the Sinister Six!",
+    "fullName": "Behold the Sinister Six!",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{6}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 6
+    },
+    "cmc": 7,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Return up to six target creature cards with different names from your graveyard to the battlefield.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/1/9/1919bfec-1906-4178-ad32-d4589842e563.jpg?1783905348",
+    "art": "https://cards.scryfall.io/art_crop/front/1/9/1919bfec-1906-4178-ad32-d4589842e563.jpg?1783905348",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "web-of-life-and-destiny",
+    "scryfallId": "3b3c609e-f7c9-4fe5-84d9-4f4c76020a4b",
+    "name": "Web of Life and Destiny",
+    "fullName": "Web of Life and Destiny",
+    "collab": "Spider-Man",
+    "set": "SPM",
+    "setName": "Marvel's Spider-Man",
+    "manaCost": "{6}{G}{G}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 2,
+      "C": 0,
+      "generic": 6
+    },
+    "cmc": 8,
+    "colors": [
+      "G"
+    ],
+    "colorIdentity": [
+      "G"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.) At the beginning of combat on your turn, look at the top five cards of your library. You may put a creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+    "rarity": "mythic",
+    "img": "https://cards.scryfall.io/normal/front/3/b/3b3c609e-f7c9-4fe5-84d9-4f4c76020a4b.jpg?1783905321",
+    "art": "https://cards.scryfall.io/art_crop/front/3/b/3b3c609e-f7c9-4fe5-84d9-4f4c76020a4b.jpg?1783905321",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
   },
   {
     "id": "brainstorm",
@@ -11928,6 +21219,144 @@
     "oraclePt": "Adiciona {B}{B}{B} à sua reserva de mana neste turno."
   },
   {
+    "id": "darkness",
+    "scryfallId": "ed94c73e-25d3-43bb-bdaa-b05f9b972216",
+    "name": "Darkness",
+    "fullName": "Darkness",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Prevent all combat damage that would be dealt this turn.",
+    "rarity": "common",
+    "img": "https://cards.scryfall.io/normal/front/e/d/ed94c73e-25d3-43bb-bdaa-b05f9b972216.jpg?1783920791",
+    "art": "https://cards.scryfall.io/art_crop/front/e/d/ed94c73e-25d3-43bb-bdaa-b05f9b972216.jpg?1783920791",
+    "effect": {
+      "kind": "damage",
+      "amount": 3,
+      "target": "any"
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+  },
+  {
+    "id": "defile",
+    "scryfallId": "ae79f72a-0f44-4a79-a640-582282706a1b",
+    "name": "Defile",
+    "fullName": "Defile",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 1,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 0
+    },
+    "cmc": 1,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Target creature gets -1/-1 until end of turn for each Swamp you control.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/a/e/ae79f72a-0f44-4a79-a640-582282706a1b.jpg?1783920788",
+    "art": "https://cards.scryfall.io/art_crop/front/a/e/ae79f72a-0f44-4a79-a640-582282706a1b.jpg?1783920788",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "and-they-shall-know-no-fear",
+    "scryfallId": "84d1bcef-907c-4c3a-8b52-6e633fa19667",
+    "name": "And They Shall Know No Fear",
+    "fullName": "And They Shall Know No Fear",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{1}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 1
+    },
+    "cmc": 2,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Choose a creature type. Creatures you control of the chosen type get +1/+0 and gain indestructible until end of turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/8/4/84d1bcef-907c-4c3a-8b52-6e633fa19667.jpg?1783920949",
+    "art": "https://cards.scryfall.io/art_crop/front/8/4/84d1bcef-907c-4c3a-8b52-6e633fa19667.jpg?1783920949",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
     "id": "explore",
     "scryfallId": "b6838782-079a-47d0-bdab-cdcc975feab4",
     "name": "Explore",
@@ -11974,49 +21403,139 @@
     "oraclePt": "Você pode baixar +1 terreno adicional da sua mão neste turno. Compre 1 carta."
   },
   {
-    "id": "go-for-the-throat",
-    "scryfallId": "e915e66d-4531-41f0-bc4f-ad9cd8851a05",
-    "name": "Go for the Throat",
-    "fullName": "Go for the Throat",
+    "id": "bastion-protector",
+    "scryfallId": "ba272fed-6e1f-47a6-96f5-2ccefbccfa01",
+    "name": "Bastion Protector",
+    "fullName": "Bastion Protector",
     "collab": "Warhammer 40K",
     "set": "40K",
     "setName": "Warhammer 40,000 Commander",
-    "manaCost": "{1}{B}",
+    "manaCost": "{2}{W}",
     "mana": {
-      "W": 0,
+      "W": 1,
       "U": 0,
-      "B": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Soldier",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 3,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Commander creatures you control get +2/+2 and have indestructible.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/b/a/ba272fed-6e1f-47a6-96f5-2ccefbccfa01.jpg?1783920804",
+    "art": "https://cards.scryfall.io/art_crop/front/b/a/ba272fed-6e1f-47a6-96f5-2ccefbccfa01.jpg?1783920804",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Soldado",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (3/3)."
+  },
+  {
+    "id": "collective-effort",
+    "scryfallId": "75958e64-6d12-4c80-b321-9bc0cceb17fd",
+    "name": "Collective Effort",
+    "fullName": "Collective Effort",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{1}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
       "R": 0,
       "G": 0,
       "C": 0,
       "generic": 1
     },
-    "cmc": 2,
+    "cmc": 3,
     "colors": [
-      "B"
+      "W"
     ],
     "colorIdentity": [
-      "B"
+      "W"
     ],
-    "type": "Instant",
-    "typeLine": "Instant",
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
     "isLegendary": false,
     "canBeCommander": false,
     "power": null,
     "toughness": null,
     "loyalty": null,
     "keywords": [],
-    "oracleText": "Destroy target nonartifact creature.",
-    "rarity": "common",
-    "img": "https://cards.scryfall.io/normal/front/e/9/e915e66d-4531-41f0-bc4f-ad9cd8851a05.jpg?1783920785",
-    "art": "https://cards.scryfall.io/art_crop/front/e/9/e915e66d-4531-41f0-bc4f-ad9cd8851a05.jpg?1783920785",
+    "oracleText": "Escalate—Tap an untapped creature you control. (Pay this cost for each mode chosen beyond the first.) Choose one or more — • Destroy target creature with power 4 or greater. • Destroy target enchantment. • Put a +1/+1 counter on each creature target player controls.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/5/75958e64-6d12-4c80-b321-9bc0cceb17fd.jpg?1783920803",
+    "art": "https://cards.scryfall.io/art_crop/front/7/5/75958e64-6d12-4c80-b321-9bc0cceb17fd.jpg?1783920803",
     "effect": {
       "kind": "destroy",
       "target": "creature"
     },
-    "typeLinePt": "Mágica Instantânea",
+    "typeLinePt": "Feitiço",
     "keywordsPt": [],
     "oraclePt": "Destrói a criatura alvo."
+  },
+  {
+    "id": "fabricate",
+    "scryfallId": "3a45e3c3-6825-4cfa-88e0-e390cc06a747",
+    "name": "Fabricate",
+    "fullName": "Fabricate",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{2}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Search your library for an artifact card, reveal it, put it into your hand, then shuffle.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/3/a/3a45e3c3-6825-4cfa-88e0-e390cc06a747.jpg?1783920804",
+    "art": "https://cards.scryfall.io/art_crop/front/3/a/3a45e3c3-6825-4cfa-88e0-e390cc06a747.jpg?1783920804",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
   },
   {
     "id": "harrow",
@@ -12066,54 +21585,101 @@
     "oraclePt": "Escolha até 2 terrenos do seu grimório e coloque direto no campo de batalha. Depois embaralhe."
   },
   {
-    "id": "inspiring-call",
-    "scryfallId": "a0c450e4-3ae4-4d69-a40e-cf29c383e5c3",
-    "name": "Inspiring Call",
-    "fullName": "Inspiring Call",
+    "id": "out-of-the-tombs",
+    "scryfallId": "f1170bfa-9623-44c3-a15e-bd8c2627fe6e",
+    "name": "Out of the Tombs",
+    "fullName": "Out of the Tombs",
     "collab": "Warhammer 40K",
     "set": "40K",
     "setName": "Warhammer 40,000 Commander",
-    "manaCost": "{2}{G}",
+    "manaCost": "{2}{B}",
     "mana": {
       "W": 0,
       "U": 0,
-      "B": 0,
+      "B": 1,
       "R": 0,
-      "G": 1,
+      "G": 0,
       "C": 0,
       "generic": 2
     },
     "cmc": 3,
     "colors": [
-      "G"
+      "B"
     ],
     "colorIdentity": [
-      "G"
+      "B"
     ],
-    "type": "Instant",
-    "typeLine": "Instant",
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
     "isLegendary": false,
     "canBeCommander": false,
     "power": null,
     "toughness": null,
     "loyalty": null,
     "keywords": [],
-    "oracleText": "Draw a card for each creature you control with a +1/+1 counter on it. Those creatures gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
-    "rarity": "uncommon",
-    "img": "https://cards.scryfall.io/normal/front/a/0/a0c450e4-3ae4-4d69-a40e-cf29c383e5c3.jpg?1783920772",
-    "art": "https://cards.scryfall.io/art_crop/front/a/0/a0c450e4-3ae4-4d69-a40e-cf29c383e5c3.jpg?1783920772",
+    "oracleText": "At the beginning of your upkeep, put two eon counters on this enchantment, then mill cards equal to the number of eon counters on it. If you would draw a card while your library has no cards in it, instead return a creature card from your graveyard to the battlefield. If you can't, you lose the game.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/f/1/f1170bfa-9623-44c3-a15e-bd8c2627fe6e.jpg?1783920916",
+    "art": "https://cards.scryfall.io/art_crop/front/f/1/f1170bfa-9623-44c3-a15e-bd8c2627fe6e.jpg?1783920916",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2,
-      "draw": 1,
-      "grantKeywords": [
-        "Indestructible"
-      ]
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
     },
-    "typeLinePt": "Mágica Instantânea",
+    "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 e ganha Indestrutível até o final do turno. Compre 1 carta."
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "sicarian-infiltrator",
+    "scryfallId": "cc0aa0eb-dc26-49d8-bbff-74fb3d597a72",
+    "name": "Sicarian Infiltrator",
+    "fullName": "Sicarian Infiltrator",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{2}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 3,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Artifact Creature — Human Soldier",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 1,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [
+      "Flash"
+    ],
+    "oracleText": "Flash Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.) Benediction of the Omnissiah — When this creature enters, draw a card.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/c/c/cc0aa0eb-dc26-49d8-bbff-74fb3d597a72.jpg?1783920932",
+    "art": "https://cards.scryfall.io/art_crop/front/c/c/cc0aa0eb-dc26-49d8-bbff-74fb3d597a72.jpg?1783920932",
+    "effect": {
+      "kind": "creature",
+      "etb": {
+        "draw": 1
+      }
+    },
+    "typeLinePt": "Criatura Artefato — Humano Soldado",
+    "keywordsPt": [
+      "Lampejo"
+    ],
+    "oraclePt": "Lampejo.\nAo entrar no campo: compre 1 carta."
   },
   {
     "id": "aetherize",
@@ -12158,6 +21724,606 @@
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
     "oraclePt": "Devolve TODAS as criaturas do oponente para a mão dele."
+  },
+  {
+    "id": "biotransference",
+    "scryfallId": "75a787a3-5838-4121-bbaf-745d22c4b0bc",
+    "name": "Biotransference",
+    "fullName": "Biotransference",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{2}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Creatures you control are artifacts in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield. Whenever you cast an artifact spell, you lose 1 life and create a 2/2 black Necron Warrior artifact creature token.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/5/75a787a3-5838-4121-bbaf-745d22c4b0bc.jpg?1783920930",
+    "art": "https://cards.scryfall.io/art_crop/front/7/5/75a787a3-5838-4121-bbaf-745d22c4b0bc.jpg?1783920930",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "dread-return",
+    "scryfallId": "6a73b481-8e62-4742-bbd0-33b8048602d7",
+    "name": "Dread Return",
+    "fullName": "Dread Return",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{2}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Return target creature card from your graveyard to the battlefield. Flashback—Sacrifice three creatures. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/6/a/6a73b481-8e62-4742-bbd0-33b8048602d7.jpg?1783920787",
+    "art": "https://cards.scryfall.io/art_crop/front/6/a/6a73b481-8e62-4742-bbd0-33b8048602d7.jpg?1783920787",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "entrapment-maneuver",
+    "scryfallId": "7643bb9a-49b3-4163-9b24-0fefffc69b56",
+    "name": "Entrapment Maneuver",
+    "fullName": "Entrapment Maneuver",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{3}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Instant",
+    "typeLine": "Instant",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Target player sacrifices an attacking creature of their choice. You create X 1/1 white Soldier creature tokens, where X is that creature's toughness.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/6/7643bb9a-49b3-4163-9b24-0fefffc69b56.jpg?1783920801",
+    "art": "https://cards.scryfall.io/art_crop/front/7/6/7643bb9a-49b3-4163-9b24-0fefffc69b56.jpg?1783920801",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Mágica Instantânea",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "genestealer-locus",
+    "scryfallId": "4cdc3172-6df0-48a8-85d6-c4b727202f83",
+    "name": "Genestealer Locus",
+    "fullName": "Genestealer Locus",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{3}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Tyranid Human",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 3,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Neurotraumal Rod — Whenever a creature attacks you, it gets -1/-0 until end of turn. Whenever a creature attacks one of your opponents, it gets +0/+1 until end of turn.",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/4/c/4cdc3172-6df0-48a8-85d6-c4b727202f83.jpg?1783920939",
+    "art": "https://cards.scryfall.io/art_crop/front/4/c/4cdc3172-6df0-48a8-85d6-c4b727202f83.jpg?1783920939",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Tyranid Humano",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (3/3)."
+  },
+  {
+    "id": "mutilate",
+    "scryfallId": "b931c7cb-ef83-440c-9195-ace311f4a601",
+    "name": "Mutilate",
+    "fullName": "Mutilate",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{2}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "All creatures get -1/-1 until end of turn for each Swamp you control.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/b/9/b931c7cb-ef83-440c-9195-ace311f4a601.jpg?1783920785",
+    "art": "https://cards.scryfall.io/art_crop/front/b/9/b931c7cb-ef83-440c-9195-ace311f4a601.jpg?1783920785",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "reconnaissance-mission",
+    "scryfallId": "009f7603-a6a3-461b-bc73-810db1ab2898",
+    "name": "Reconnaissance Mission",
+    "fullName": "Reconnaissance Mission",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{2}{U}{U}",
+    "mana": {
+      "W": 0,
+      "U": 2,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 2
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Enchantment",
+    "typeLine": "Enchantment",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Whenever a creature you control deals combat damage to a player, you may draw a card. Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/0/0/009f7603-a6a3-461b-bc73-810db1ab2898.jpg?1783920792",
+    "art": "https://cards.scryfall.io/art_crop/front/0/0/009f7603-a6a3-461b-bc73-810db1ab2898.jpg?1783920792",
+    "effect": {
+      "kind": "enchantment",
+      "teamPower": 1,
+      "teamToughness": 1
+    },
+    "typeLinePt": "Encantamento",
+    "keywordsPt": [],
+    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+  },
+  {
+    "id": "ultramarines-honour-guard",
+    "scryfallId": "8e1915c3-6dda-49fd-be5e-9d4713f00cfd",
+    "name": "Ultramarines Honour Guard",
+    "fullName": "Ultramarines Honour Guard",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{3}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Astartes Warrior",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 2,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.) Other creatures you control get +1/+1.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/8/e/8e1915c3-6dda-49fd-be5e-9d4713f00cfd.jpg?1783920940",
+    "art": "https://cards.scryfall.io/art_crop/front/8/e/8e1915c3-6dda-49fd-be5e-9d4713f00cfd.jpg?1783920940",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Astartes Guerreiro",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (2/2)."
+  },
+  {
+    "id": "vanguard-suppressor",
+    "scryfallId": "3331d7dd-95c8-4813-a1eb-3966a2c08502",
+    "name": "Vanguard Suppressor",
+    "fullName": "Vanguard Suppressor",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{3}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Astartes Warrior",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 3,
+    "toughness": 2,
+    "loyalty": null,
+    "keywords": [
+      "Flying"
+    ],
+    "oracleText": "Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.) Flying Suppressing Fire — Whenever this creature deals combat damage to a player, draw a card.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/3/3/3331d7dd-95c8-4813-a1eb-3966a2c08502.jpg?1783920932",
+    "art": "https://cards.scryfall.io/art_crop/front/3/3/3331d7dd-95c8-4813-a1eb-3966a2c08502.jpg?1783920932",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Astartes Guerreiro",
+    "keywordsPt": [
+      "Voar"
+    ],
+    "oraclePt": "Voar."
+  },
+  {
+    "id": "vexilus-praetor",
+    "scryfallId": "6584cc58-c88e-4cf6-9983-5e08fd8609c3",
+    "name": "Vexilus Praetor",
+    "fullName": "Vexilus Praetor",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{3}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 4,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Custodes Warrior",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 3,
+    "toughness": 4,
+    "loyalty": null,
+    "keywords": [
+      "Vigilance",
+      "Flash"
+    ],
+    "oracleText": "Flash Vigilance Aegis of the Emperor — Commanders you control have protection from everything.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/6/5/6584cc58-c88e-4cf6-9983-5e08fd8609c3.jpg?1783920939",
+    "art": "https://cards.scryfall.io/art_crop/front/6/5/6584cc58-c88e-4cf6-9983-5e08fd8609c3.jpg?1783920939",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Custodes Guerreiro",
+    "keywordsPt": [
+      "Vigilância",
+      "Lampejo"
+    ],
+    "oraclePt": "Vigilância, Lampejo."
+  },
+  {
+    "id": "beacon-of-unrest",
+    "scryfallId": "e313ae8b-f77b-47a4-9202-305bf6deb3dc",
+    "name": "Beacon of Unrest",
+    "fullName": "Beacon of Unrest",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{3}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 3
+    },
+    "cmc": 5,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Put target artifact or creature card from a graveyard onto the battlefield under your control. Shuffle Beacon of Unrest into its owner's library.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/e/3/e313ae8b-f77b-47a4-9202-305bf6deb3dc.jpg?1783920793",
+    "art": "https://cards.scryfall.io/art_crop/front/e/3/e313ae8b-f77b-47a4-9202-305bf6deb3dc.jpg?1783920793",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "fell-the-mighty",
+    "scryfallId": "7b28bdec-927a-4737-9b55-d5565c5c69f2",
+    "name": "Fell the Mighty",
+    "fullName": "Fell the Mighty",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{4}{W}",
+    "mana": {
+      "W": 1,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Destroy all creatures with power greater than target creature's power.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/7/b/7b28bdec-927a-4737-9b55-d5565c5c69f2.jpg?1783920801",
+    "art": "https://cards.scryfall.io/art_crop/front/7/b/7b28bdec-927a-4737-9b55-d5565c5c69f2.jpg?1783920801",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "genestealer-patriarch",
+    "scryfallId": "a0df01d1-6131-4ef7-abea-ba084f3b0954",
+    "name": "Genestealer Patriarch",
+    "fullName": "Genestealer Patriarch",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{4}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Tyranid",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 4,
+    "toughness": 4,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Genestealer's Kiss — Whenever this creature attacks, put an infection counter on target creature defending player controls. Children of the Cult — Whenever a creature with an infection counter on it dies, you create a token that's a copy of that creature, except it's a Tyranid in addition to its other types.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/a/0/a0df01d1-6131-4ef7-abea-ba084f3b0954.jpg?1783920938",
+    "art": "https://cards.scryfall.io/art_crop/front/a/0/a0df01d1-6131-4ef7-abea-ba084f3b0954.jpg?1783920938",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Tyranid",
+    "keywordsPt": [],
+    "oraclePt": "Criatura de combate (4/4)."
+  },
+  {
+    "id": "heralds-of-tzeentch",
+    "scryfallId": "0aeba983-c525-42d0-997d-1b678ea30d82",
+    "name": "Heralds of Tzeentch",
+    "fullName": "Heralds of Tzeentch",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{4}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Demon",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 3,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [
+      "Flying"
+    ],
+    "oracleText": "Flying Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+    "rarity": "uncommon",
+    "img": "https://cards.scryfall.io/normal/front/0/a/0aeba983-c525-42d0-997d-1b678ea30d82.jpg?1783920937",
+    "art": "https://cards.scryfall.io/art_crop/front/0/a/0aeba983-c525-42d0-997d-1b678ea30d82.jpg?1783920937",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Demônio",
+    "keywordsPt": [
+      "Voar"
+    ],
+    "oraclePt": "Voar."
   },
   {
     "id": "living-death",
@@ -12205,29 +22371,77 @@
     "oraclePt": "Destrói todas as criaturas em campo e reanima a criatura mais forte do seu cemitério."
   },
   {
-    "id": "blasphemous-act",
-    "scryfallId": "23ed787e-8034-45c7-b4cf-1a05d300beea",
-    "name": "Blasphemous Act",
-    "fullName": "Blasphemous Act",
+    "id": "sister-of-silence",
+    "scryfallId": "15d56042-db45-40dc-a197-e2b7a3e6ab06",
+    "name": "Sister of Silence",
+    "fullName": "Sister of Silence",
     "collab": "Warhammer 40K",
     "set": "40K",
     "setName": "Warhammer 40,000 Commander",
-    "manaCost": "{8}{R}",
+    "manaCost": "{4}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 4
+    },
+    "cmc": 5,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Human Knight",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 3,
+    "toughness": 3,
+    "loyalty": null,
+    "keywords": [
+      "Flash"
+    ],
+    "oracleText": "Flash Psychic Abomination — When this creature enters, counter target instant spell, sorcery spell, activated ability, or triggered ability.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/1/5/15d56042-db45-40dc-a197-e2b7a3e6ab06.jpg?1783920931",
+    "art": "https://cards.scryfall.io/art_crop/front/1/5/15d56042-db45-40dc-a197-e2b7a3e6ab06.jpg?1783920931",
+    "effect": {
+      "kind": "creature"
+    },
+    "typeLinePt": "Criatura — Humano Cavaleiro",
+    "keywordsPt": [
+      "Lampejo"
+    ],
+    "oraclePt": "Lampejo."
+  },
+  {
+    "id": "their-name-is-death",
+    "scryfallId": "ea5ddc28-dfc1-4b96-b6e2-590fcb1f83ef",
+    "name": "Their Name Is Death",
+    "fullName": "Their Name Is Death",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{3}{B}{B}{B}",
     "mana": {
       "W": 0,
       "U": 0,
-      "B": 0,
-      "R": 1,
+      "B": 3,
+      "R": 0,
       "G": 0,
       "C": 0,
-      "generic": 8
+      "generic": 3
     },
-    "cmc": 9,
+    "cmc": 6,
     "colors": [
-      "R"
+      "B"
     ],
     "colorIdentity": [
-      "R"
+      "B"
     ],
     "type": "Sorcery",
     "typeLine": "Sorcery",
@@ -12237,17 +22451,162 @@
     "toughness": null,
     "loyalty": null,
     "keywords": [],
-    "oracleText": "This spell costs {1} less to cast for each creature on the battlefield. Blasphemous Act deals 13 damage to each creature.",
+    "oracleText": "Destroy all nonartifact creatures.",
     "rarity": "rare",
-    "img": "https://cards.scryfall.io/normal/front/2/3/23ed787e-8034-45c7-b4cf-1a05d300beea.jpg?1783920784",
-    "art": "https://cards.scryfall.io/art_crop/front/2/3/23ed787e-8034-45c7-b4cf-1a05d300beea.jpg?1783920784",
+    "img": "https://cards.scryfall.io/normal/front/e/a/ea5ddc28-dfc1-4b96-b6e2-590fcb1f83ef.jpg?1783920903",
+    "art": "https://cards.scryfall.io/art_crop/front/e/a/ea5ddc28-dfc1-4b96-b6e2-590fcb1f83ef.jpg?1783920903",
     "effect": {
-      "kind": "wipe",
-      "damageAll": 13
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Destrói TODAS as criaturas no campo de batalha."
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "deploy-to-the-front",
+    "scryfallId": "aa5f9580-4ee8-49bc-9524-44072d6b3a8b",
+    "name": "Deploy to the Front",
+    "fullName": "Deploy to the Front",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{5}{W}{W}",
+    "mana": {
+      "W": 2,
+      "U": 0,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 5
+    },
+    "cmc": 7,
+    "colors": [
+      "W"
+    ],
+    "colorIdentity": [
+      "W"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Create X 1/1 white Soldier creature tokens, where X is the number of creatures on the battlefield.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/a/a/aa5f9580-4ee8-49bc-9524-44072d6b3a8b.jpg?1783920801",
+    "art": "https://cards.scryfall.io/art_crop/front/a/a/aa5f9580-4ee8-49bc-9524-44072d6b3a8b.jpg?1783920801",
+    "effect": {
+      "kind": "pump",
+      "power": 2,
+      "toughness": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+  },
+  {
+    "id": "lord-of-change",
+    "scryfallId": "f9099d82-c13a-480d-b4bc-ecf8b810427c",
+    "name": "Lord of Change",
+    "fullName": "Lord of Change",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{6}{U}",
+    "mana": {
+      "W": 0,
+      "U": 1,
+      "B": 0,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 6
+    },
+    "cmc": 7,
+    "colors": [
+      "U"
+    ],
+    "colorIdentity": [
+      "U"
+    ],
+    "type": "Creature",
+    "typeLine": "Creature — Demon",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": 6,
+    "toughness": 6,
+    "loyalty": null,
+    "keywords": [
+      "Flying",
+      "Ward"
+    ],
+    "oracleText": "Flying, ward {3} Architect of Deception — When this creature enters, draw three cards.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/f/9/f9099d82-c13a-480d-b4bc-ecf8b810427c.jpg?1783920935",
+    "art": "https://cards.scryfall.io/art_crop/front/f/9/f9099d82-c13a-480d-b4bc-ecf8b810427c.jpg?1783920935",
+    "effect": {
+      "kind": "creature",
+      "etb": {
+        "draw": 1
+      }
+    },
+    "typeLinePt": "Criatura — Demônio",
+    "keywordsPt": [
+      "Voar",
+      "Salvaguarda"
+    ],
+    "oraclePt": "Voar, Salvaguarda.\nAo entrar no campo: compre 1 carta."
+  },
+  {
+    "id": "decree-of-pain",
+    "scryfallId": "458b4f09-7c59-4e72-b37f-f1a69ec0fb05",
+    "name": "Decree of Pain",
+    "fullName": "Decree of Pain",
+    "collab": "Warhammer 40K",
+    "set": "40K",
+    "setName": "Warhammer 40,000 Commander",
+    "manaCost": "{6}{B}{B}",
+    "mana": {
+      "W": 0,
+      "U": 0,
+      "B": 2,
+      "R": 0,
+      "G": 0,
+      "C": 0,
+      "generic": 6
+    },
+    "cmc": 8,
+    "colors": [
+      "B"
+    ],
+    "colorIdentity": [
+      "B"
+    ],
+    "type": "Sorcery",
+    "typeLine": "Sorcery",
+    "isLegendary": false,
+    "canBeCommander": false,
+    "power": null,
+    "toughness": null,
+    "loyalty": null,
+    "keywords": [],
+    "oracleText": "Destroy all creatures. They can't be regenerated. Draw a card for each creature destroyed this way. Cycling {3}{B}{B} ({3}{B}{B}, Discard this card: Draw a card.) When you cycle this card, all creatures get -2/-2 until end of turn.",
+    "rarity": "rare",
+    "img": "https://cards.scryfall.io/normal/front/4/5/458b4f09-7c59-4e72-b37f-f1a69ec0fb05.jpg?1783920790",
+    "art": "https://cards.scryfall.io/art_crop/front/4/5/458b4f09-7c59-4e72-b37f-f1a69ec0fb05.jpg?1783920790",
+    "effect": {
+      "kind": "draw",
+      "amount": 2
+    },
+    "typeLinePt": "Feitiço",
+    "keywordsPt": [],
+    "oraclePt": "Compre 2 cartas."
   }
 ];
 

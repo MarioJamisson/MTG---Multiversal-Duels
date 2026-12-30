@@ -14,7 +14,9 @@
     botDeckId: 'deck-spm-web',
     personality: 'balanced',
     first: 'random',
-    unlockAll: true
+    unlockAll: true,
+    collabFilter: 'ALL',
+    colorFilter: 'ALL'
   };
 
   const commanderState = {
@@ -157,7 +159,8 @@
     if (currentRoute === 'collabs') {
       const map = {
         'Final Fantasy': 'crystal', 'Spider-Man': 'web', 'Lord of the Rings': 'ember',
-        'Fallout': 'waste', "Assassin's Creed": 'creed', 'Magic 2015': 'wild'
+        'Fallout': 'waste', "Assassin's Creed": 'creed', 'Warhammer 40K': 'imperium',
+        'Doctor Who': 'crystal', 'Magic 2015': 'wild'
       };
       return map[activeCollabTab] || 'gold';
     }
@@ -319,6 +322,12 @@
     });
 
     // Free Play (Skirmish)
+    root.querySelectorAll('[data-sk-collab]').forEach(function (el) {
+      el.addEventListener('click', function () { MtgGame.SFX.click(); skirmishState.collabFilter = el.getAttribute('data-sk-collab'); renderScreen(); });
+    });
+    root.querySelectorAll('[data-sk-color]').forEach(function (el) {
+      el.addEventListener('click', function () { MtgGame.SFX.click(); skirmishState.colorFilter = el.getAttribute('data-sk-color'); renderScreen(); });
+    });
     root.querySelectorAll('[data-sk-diff]').forEach(function (el) {
       el.addEventListener('click', function () { MtgGame.SFX.click(); skirmishState.difficulty = el.getAttribute('data-sk-diff'); renderScreen(); });
     });

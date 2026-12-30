@@ -47,6 +47,10 @@
     creed: {
       id: 'creed', name: 'Irmandade', scene: 'creed', pattern: 'creed', icon: 'feather',
       showcase: ['ezio-auditore-da-firenze', 'hidden-blade', 'alta-r-ibn-la-ahad']
+    },
+    imperium: {
+      id: 'imperium', name: 'Império 40K', scene: 'imperium', pattern: 'imperium', icon: 'swords-emblem',
+      showcase: ['marneus-calgar', 'magnus-the-red', 'celestine-the-living-saint']
     }
   };
 
@@ -67,7 +71,8 @@
   };
   const THEME_BY_COLLAB = {
     'Final Fantasy': 'crystal', 'Spider-Man': 'web', 'Lord of the Rings': 'ember',
-    'Fallout': 'waste', "Assassin's Creed": 'creed', 'Magic 2015': 'wild'
+    'Fallout': 'waste', "Assassin's Creed": 'creed', 'Warhammer 40K': 'imperium',
+    'Doctor Who': 'crystal', 'Magic 2015': 'wild'
   };
 
   function themeIdForDeck(deck) {

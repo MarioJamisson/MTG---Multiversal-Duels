@@ -23,8 +23,12 @@
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (!raw) return defaultProfile();
-      return Object.assign(defaultProfile(), JSON.parse(raw));
+      const prof = raw ? Object.assign(defaultProfile(), JSON.parse(raw)) : defaultProfile();
+      // Ensure every deck marked unlockedByDefault is available even for existing saves
+      (MtgGame.DECKS || []).forEach(function (d) {
+        if (d.unlockedByDefault && prof.unlockedDecks.indexOf(d.id) === -1) prof.unlockedDecks.push(d.id);
+      });
+      return prof;
     } catch (e) {
       return defaultProfile();
     }

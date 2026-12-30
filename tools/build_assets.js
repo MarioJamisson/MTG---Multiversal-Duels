@@ -186,12 +186,31 @@ function goldCorner() {
   return svg(300, 300, b);
 }
 
+// ---------- IMPERIUM (WARHAMMER 40K — Gótico Imperial / Warp) ----------
+function imperiumPattern() {
+  const S = 140; let b = '';
+  b += '<path d="M0 70 Q35 20 70 0 Q105 20 140 70 Q105 120 70 140 Q35 120 0 70Z" fill="none" stroke="#d4af37" stroke-opacity=".09" stroke-width="1.2"/>';
+  b += '<path d="M70 0 V140 M0 70 H140" stroke="#a855f7" stroke-opacity=".06" stroke-width="1"/>';
+  b += '<polygon points="70,46 94,70 70,94 46,70" fill="none" stroke="#d4af37" stroke-opacity=".11" stroke-width="1"/>';
+  return svg(S, S, b);
+}
+function imperiumCorner() {
+  const defs = '<linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e08a"/><stop offset=".5" stop-color="#b88628"/><stop offset="1" stop-color="#3a194a"/></linearGradient>';
+  let b = '<path d="M0 0 H280 L250 30 H62 L30 62 V250 L0 280 Z" fill="#12091c" stroke="url(#ig)" stroke-width="3"/>';
+  b += '<path d="M16 16 H236 M16 16 V236" stroke="#d4af37" stroke-width="2" stroke-opacity=".85"/>';
+  b += '<polygon points="44,44 76,22 92,44 76,66 44,66 22,44" fill="url(#ig)" stroke="#240b30" stroke-width="1.5"/>';
+  b += '<circle cx="132" cy="22" r="5" fill="#a855f7" stroke="#f6e08a" stroke-width="1.5"/><circle cx="22" cy="132" r="5" fill="#a855f7" stroke="#f6e08a" stroke-width="1.5"/>';
+  b += '<path d="M62 62 L130 62 L110 82 L82 82 L82 110 L62 130 Z" fill="none" stroke="#d4af37" stroke-opacity=".55" stroke-width="1.6"/>';
+  return svg(300, 300, b, defs);
+}
+
 write('pattern-web', webPattern()); write('corner-web', webCorner('#e9f1ff'));
 write('pattern-crystal', crystalPattern()); write('corner-crystal', crystalCorner());
 write('pattern-wild', wildPattern()); write('corner-wild', wildCorner());
 write('pattern-ember', emberPattern()); write('corner-ember', emberCorner());
 write('pattern-waste', wastePattern()); write('corner-waste', wasteCorner());
 write('pattern-creed', creedPattern()); write('corner-creed', creedCorner());
+write('pattern-imperium', imperiumPattern()); write('corner-imperium', imperiumCorner());
 write('pattern-gold', goldPattern()); write('corner-gold', goldCorner());
 
 // ---------- ICONES (game-icons.net, CC BY 3.0) -> sprite inline ----------

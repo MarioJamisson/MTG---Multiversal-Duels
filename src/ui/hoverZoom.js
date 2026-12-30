@@ -92,7 +92,7 @@
     const card = item && MtgGame.CARDS_BY_ID[item.id];
     if (!card || !inspectorEl) return;
     const accent = MtgGame.Art.getPrimaryColorHex(card);
-    const theme = MtgGame.THEMES && (card.collab === 'Final Fantasy' ? 'crystal' : card.collab === 'Spider-Man' ? 'web' : card.collab === 'Lord of the Rings' ? 'ember' : card.collab === 'Fallout' ? 'waste' : card.collab === "Assassin's Creed" ? 'creed' : card.collab === 'Magic 2015' ? 'wild' : 'gold');
+    const theme = MtgGame.THEMES && (card.collab === 'Final Fantasy' ? 'crystal' : card.collab === 'Spider-Man' ? 'web' : card.collab === 'Lord of the Rings' ? 'ember' : card.collab === 'Fallout' ? 'waste' : card.collab === "Assassin's Creed" ? 'creed' : card.collab === 'Warhammer 40K' ? 'imperium' : card.collab === 'Magic 2015' ? 'wild' : 'gold');
     inspectorEl.setAttribute('data-theme', theme || 'gold');
     inspectorEl.style.setProperty('--zoom-accent', accent);
 
@@ -109,10 +109,13 @@
     kwsPt.forEach(function (k) { stats += '<span class="zoom-stat-pill" style="color:' + accent + ';border-color:' + accent + ';">' + esc(k) + '</span>'; });
     if (card.canBeCommander) stats += '<span class="zoom-stat-pill" style="color:#ffd37a;border-color:#ffd37a;">Comandante Lendário</span>';
 
+    const baseImg = getCardImageSrc(card);
+    const hiImg = baseImg.indexOf('/normal/') !== -1 ? baseImg.replace('/normal/', '/large/') : '';
+
     inspectorEl.innerHTML =
       (inspectorList.length > 1 ? '<button class="btn btn-icon inspector-nav prev" data-insp="prev" title="Anterior">' + MtgGame.icon('back-forth') + '</button><button class="btn btn-icon inspector-nav next" data-insp="next" title="Próxima">' + MtgGame.icon('back-forth') + '</button>' : '') +
       '<div class="inspector-stage"><div class="inspector-card" id="insp-card">' +
-        '<img src="' + getCardImageSrc(card).replace('/normal/', '/large/') + '" alt="' + esc(card.name) + '" onerror="this.onerror=null;this.src=\'' + getCardImageSrc(card) + '\'"/>' +
+        '<img id="insp-img" src="' + baseImg + '" alt="' + esc(card.name) + '"/>' +
         '<div class="sheen"></div>' +
       '</div></div>' +
       '<div class="inspector-panel">' +
@@ -126,6 +129,17 @@
         '<div class="i-actions"><a class="btn btn-sm" target="_blank" rel="noopener" href="https://scryfall.com/search?q=!%22' + encodeURIComponent(card.name) + '%22">' + MtgGame.icon('world') + ' Ver no Scryfall</a></div>' +
       '</div>' +
       '<div class="inspector-hint">SETAS PARA NAVEGAR · ESC PARA FECHAR · MOVA O MOUSE SOBRE A CARTA</div>';
+
+    if (hiImg) {
+      const targetId = card.id;
+      const hiLoader = new Image();
+      hiLoader.onload = function () {
+        const cur = inspectorList[inspectorIdx];
+        const imgNode = inspectorEl && inspectorEl.querySelector('#insp-img');
+        if (imgNode && cur && cur.id === targetId) imgNode.src = hiImg;
+      };
+      hiLoader.src = hiImg;
+    }
 
     const cardEl = inspectorEl.querySelector('#insp-card');
     const stage = inspectorEl.querySelector('.inspector-stage');

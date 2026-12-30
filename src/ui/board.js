@@ -92,7 +92,14 @@
     let recentLungeUids = {};
     let recentDrawnUids = {};
     let combatAnimating = false;
+    let suppressClickAfterDrag = false;
+    let activeDrag = null;
     let lastActionDelay = 750;
+
+    function isMobileUI() {
+      return window.innerWidth <= 900 || window.innerHeight <= 540 ||
+        (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches);
+    }
 
     function clearTimer() { if (botTimer) { clearTimeout(botTimer); botTimer = null; } }
 
@@ -600,7 +607,8 @@
       if (state.phase === 'MAIN1') {
         const can = state.players[0].battlefield.some(function (x) { return MtgGame.Engine.canCreatureAttack(state, 0, x); });
         return {
-          label: 'FASE PRINCIPAL', prompt: 'Baixe 1 terreno, conjure cartas ou avance ao combate.',
+          label: 'FASE PRINCIPAL',
+          prompt: isMobileUI() ? 'Toque para Zoom · Arraste para cima para Jogar.' : 'Baixe 1 terreno, conjure cartas ou avance ao combate.',
           btn: can ? B('enter-combat', 'crossed-swords', 'IR AO COMBATE', 'btn-primary btn-action') : B('end-turn', 'fast-forward-button', 'PASSAR TURNO', 'btn-gold btn-action')
         };
       }
@@ -730,12 +738,13 @@
       const root = document.getElementById('app-view');
       if (!root || !state) return;
       const info = getPhaseInfo();
+      const mobMode = isMobileUI();
       const logHtml = state.log.slice(-26).reverse().map(function (e) { return '<div class="log-line log-' + e.kind + '"><span>T' + e.turn + '</span>' + esc(e.text) + '</div>'; }).join('');
       const maxPerms = Math.max(state.players[0].battlefield.length, state.players[1].battlefield.length);
       const dense = maxPerms >= 10 ? ' dense-3' : (maxPerms >= 7 ? ' dense-2' : (maxPerms >= 5 ? ' dense-1' : ''));
 
       root.innerHTML =
-        '<section class="arena' + (state.mode === 'commander' ? ' mode-commander' : '') + dense + (mobileZoomMode ? ' zoom-mode-on' : '') + '" data-theme="' + matchCfg.themeMe + '">' +
+        '<section class="arena' + (state.mode === 'commander' ? ' mode-commander' : '') + dense + (mobileZoomMode ? ' zoom-mode-on' : '') + (mobMode ? ' is-mobile-touch' : '') + '" data-theme="' + matchCfg.themeMe + '">' +
           '<div class="arena-bg"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div></div>' +
 
           '<aside class="side side-left">' + renderPCard(1) + renderPCard(0) + '</aside>' +
@@ -864,48 +873,189 @@
       });
       on('#end-turn', function () { MtgGame.SFX.click(); pendingCast = null; pendingEquipUid = null; openPwUid = null; MtgGame.Engine.endTurn(state); after(); });
 
+      function executeHandCardPlay(uid, dropTarget) {
+        const inst = state.players[0].hand.find(function (c) { return c.uid === uid; });
+        if (!inst) return;
+        const def = MtgGame.CARDS_BY_ID[inst.cardId];
+        if (!def) return;
+        if (def.type === 'Land') {
+          if (MtgGame.Engine.playLand(state, 0, uid)) { const fx = processEventsAndSFX(); render(); runPostRenderFX(fx); }
+          else app.toast('Você só pode baixar 1 terreno por turno, na sua fase principal.');
+          return;
+        }
+        if (!MtgGame.Engine.canCastCardNow(state, 0, def, false)) { app.toast('Mana insuficiente ou fase inválida para ' + def.name + '.'); return; }
+        if (needsTarget(def)) {
+          const k = def.effect.kind;
+          const oppC = state.players[1].battlefield.filter(function (x) { const d = getCardDef(x); return d && d.type === 'Creature' && !MtgGame.Engine.hasKeyword(state, 1, x, 'Hexproof'); });
+          const myC = state.players[0].battlefield.filter(function (x) { const d = getCardDef(x); return d && d.type === 'Creature'; });
+          // If dragged directly onto a valid target creature or opponent portrait, cast immediately!
+          if (dropTarget) {
+            if (dropTarget.type === 'player' && k === 'damage' && dropTarget.ownerIdx === 1) {
+              MtgGame.Engine.castCard(state, 0, uid, { target: dropTarget });
+              const fx = processEventsAndSFX(); render(); runPostRenderFX(fx);
+              return;
+            }
+            if (dropTarget.type === 'creature') {
+              const validPump = (k === 'pump' && dropTarget.ownerIdx === 0);
+              const validOpp = ((k === 'damage' || k === 'destroy' || k === 'exile' || k === 'counterOrBounce') && dropTarget.ownerIdx === 1);
+              if (validPump || validOpp) {
+                MtgGame.Engine.castCard(state, 0, uid, { target: dropTarget });
+                const fx = processEventsAndSFX(); render(); runPostRenderFX(fx);
+                return;
+              }
+            }
+          }
+          if (k === 'pump' && !myC.length) { app.toast('Você precisa de uma criatura em campo.'); return; }
+          if ((k === 'destroy' || k === 'exile') && !oppC.length) { app.toast('Nenhuma criatura inimiga disponível como alvo.'); return; }
+          if (k === 'counterOrBounce' && !oppC.length) { MtgGame.Engine.castCard(state, 0, uid, {}); const fx = processEventsAndSFX(); render(); runPostRenderFX(fx); return; }
+          pendingCast = { uid: uid, cardDef: def, fromCommandZone: false };
+          pendingEquipUid = null; openPwUid = null;
+          MtgGame.SFX.click(); render();
+          return;
+        }
+        if (MtgGame.Engine.castCard(state, 0, uid, {})) { const fx = processEventsAndSFX(); render(); runPostRenderFX(fx); }
+      }
+
+      function executeCommanderCast(uid) {
+        const inst = state.players[0].commandZone[0];
+        if (!inst || inst.uid !== uid) return;
+        const def = MtgGame.CARDS_BY_ID[inst.cardId];
+        if (!MtgGame.Engine.canCastCardNow(state, 0, def, true)) {
+          const tax = state.players[0].commanderCasts * 2;
+          app.toast('Mana insuficiente para ' + def.name + (tax > 0 ? ' (inclui taxa de +' + tax + ')' : '') + '.');
+          return;
+        }
+        if (MtgGame.Engine.castCard(state, 0, uid, { fromCommandZone: true })) { const fx = processEventsAndSFX(); render(); runPostRenderFX(fx); }
+      }
+
+      // Mobile & Touch Drag-to-Play (arrastar carta da mão ou Zona de Comando para a mesa!)
+      function attachDragHandler(el, kind, uid, cardDef) {
+        el.addEventListener('pointerdown', function (ev) {
+          if (ev.button && ev.button !== 0) return;
+          if (!cardDef) return;
+          const startX = ev.clientX;
+          const startY = ev.clientY;
+          let dragging = false;
+          let ghost = null;
+          let hintBanner = null;
+          const handEl = root.querySelector('.hand');
+          const tableEl = root.querySelector('.table');
+
+          function cleanupDrag() {
+            if (ghost && ghost.parentNode) ghost.remove();
+            if (hintBanner && hintBanner.parentNode) hintBanner.remove();
+            el.classList.remove('dragging-source');
+            if (tableEl) tableEl.classList.remove('drop-zone-active');
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
+            activeDrag = null;
+          }
+
+          function onMove(mv) {
+            const dx = mv.clientX - startX;
+            const dy = mv.clientY - startY;
+            if (!dragging) {
+              // Let horizontal swipes scroll the hand naturally; dragging UPward (or >16px on Commander) starts drag!
+              const pulledUp = (kind === 'hand') ? (dy < -16 && Math.abs(dy) > Math.abs(dx) * 0.75) : (Math.hypot(dx, dy) > 14);
+              if (!pulledUp) return;
+              dragging = true;
+              activeDrag = { kind: kind, uid: uid };
+              el.classList.add('dragging-source');
+              if (tableEl) tableEl.classList.add('drop-zone-active');
+
+              ghost = document.createElement('div');
+              ghost.className = 'drag-card-ghost';
+              const imgSrc = MtgGame.HoverZoom.getCardImageSrc(cardDef);
+              ghost.innerHTML = imgSrc ? '<img src="' + imgSrc + '" alt=""/>' : '<span>' + esc(cardDef.name) + '</span>';
+              document.body.appendChild(ghost);
+
+              hintBanner = document.createElement('div');
+              hintBanner.className = 'drag-drop-banner';
+              hintBanner.textContent = cardDef.type === 'Land' ? 'SOLTE NA MESA PARA BAIXAR TERRENO' : 'SOLTE NA MESA PARA CONJURAR ' + cardDef.name.toUpperCase();
+              document.body.appendChild(hintBanner);
+              MtgGame.SFX.hover();
+            }
+            if (dragging && ghost) {
+              mv.preventDefault();
+              ghost.style.left = mv.clientX + 'px';
+              ghost.style.top = mv.clientY + 'px';
+            }
+          }
+
+          function onUp(up) {
+            if (!dragging) { cleanupDrag(); return; }
+            suppressClickAfterDrag = true;
+            setTimeout(function () { suppressClickAfterDrag = false; }, 120);
+
+            const cx = up.clientX;
+            const cy = up.clientY;
+            const handRect = handEl ? handEl.getBoundingClientRect() : null;
+            const droppedInZone = kind === 'commander'
+              ? true
+              : (!handRect || cy < handRect.top - 8);
+
+            // Detect direct drop onto creature or opponent portrait
+            let dropTarget = null;
+            if (ghost) ghost.style.display = 'none';
+            const els = document.elementsFromPoint ? document.elementsFromPoint(cx, cy) : [];
+            for (let i = 0; i < els.length; i++) {
+              const permEl = els[i].closest ? els[i].closest('[data-perm-uid]') : null;
+              if (permEl) {
+                dropTarget = { type: 'creature', ownerIdx: parseInt(permEl.getAttribute('data-perm-owner'), 10), uid: permEl.getAttribute('data-perm-uid') };
+                break;
+              }
+              const faceEl = els[i].closest ? els[i].closest('#portrait-p1, .mob-opp .mob-hud-strip') : null;
+              if (faceEl) {
+                dropTarget = { type: 'player', ownerIdx: 1 };
+                break;
+              }
+            }
+
+            cleanupDrag();
+            if (droppedInZone) {
+              if (kind === 'hand') executeHandCardPlay(uid, dropTarget);
+              else if (kind === 'commander') executeCommanderCast(uid);
+            }
+          }
+
+          window.addEventListener('pointermove', onMove, { passive: false });
+          window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
+        });
+      }
+
       root.querySelectorAll('[data-hand-uid]').forEach(function (el) {
+        const uid = el.getAttribute('data-hand-uid');
+        const inst = state.players[0].hand.find(function (c) { return c.uid === uid; });
+        const def = inst ? MtgGame.CARDS_BY_ID[inst.cardId] : null;
+        if (def) attachDragHandler(el, 'hand', uid, def);
+
         el.addEventListener('click', function () {
-          if (mobileZoomMode) { MtgGame.HoverZoom.openInspector(el); return; }
-          const uid = el.getAttribute('data-hand-uid');
-          const inst = state.players[0].hand.find(function (c) { return c.uid === uid; });
-          if (!inst) return;
-          const def = MtgGame.CARDS_BY_ID[inst.cardId];
-          if (!def) return;
-          if (def.type === 'Land') {
-            if (MtgGame.Engine.playLand(state, 0, uid)) { const fx = processEventsAndSFX(); render(); runPostRenderFX(fx); }
-            else app.toast('Você só pode baixar 1 terreno por turno, na sua fase principal.');
+          if (suppressClickAfterDrag) return;
+          // On Mobile: tapping a card ALWAYS opens full-screen Zoom! Drag upward to play!
+          if (isMobileUI() || mobileZoomMode) {
+            MtgGame.HoverZoom.openInspector(el);
             return;
           }
-          if (!MtgGame.Engine.canCastCardNow(state, 0, def, false)) { app.toast('Mana insuficiente ou fase inválida para ' + def.name + '.'); return; }
-          if (needsTarget(def)) {
-            const k = def.effect.kind;
-            const oppC = state.players[1].battlefield.filter(function (x) { const d = getCardDef(x); return d && d.type === 'Creature' && !MtgGame.Engine.hasKeyword(state, 1, x, 'Hexproof'); });
-            const myC = state.players[0].battlefield.filter(function (x) { const d = getCardDef(x); return d && d.type === 'Creature'; });
-            if (k === 'pump' && !myC.length) { app.toast('Você precisa de uma criatura em campo.'); return; }
-            if ((k === 'destroy' || k === 'exile') && !oppC.length) { app.toast('Nenhuma criatura inimiga disponível como alvo.'); return; }
-            if (k === 'counterOrBounce' && !oppC.length) { MtgGame.Engine.castCard(state, 0, uid, {}); const fx = processEventsAndSFX(); render(); runPostRenderFX(fx); return; }
-            pendingCast = { uid: uid, cardDef: def, fromCommandZone: false };
-            pendingEquipUid = null; openPwUid = null;
-            MtgGame.SFX.click(); render();
-            return;
-          }
-          if (MtgGame.Engine.castCard(state, 0, uid, {})) { const fx = processEventsAndSFX(); render(); runPostRenderFX(fx); }
+          executeHandCardPlay(uid, null);
         });
       });
 
       root.querySelectorAll('[data-cast-commander]').forEach(function (el) {
+        const uid = el.getAttribute('data-cast-commander');
+        const inst = state.players[0].commandZone[0];
+        const def = inst ? MtgGame.CARDS_BY_ID[inst.cardId] : null;
+        if (def) attachDragHandler(el, 'commander', uid, def);
+
         el.addEventListener('click', function () {
-          const uid = el.getAttribute('data-cast-commander');
-          const inst = state.players[0].commandZone[0];
-          if (!inst || inst.uid !== uid) return;
-          const def = MtgGame.CARDS_BY_ID[inst.cardId];
-          if (!MtgGame.Engine.canCastCardNow(state, 0, def, true)) {
-            const tax = state.players[0].commanderCasts * 2;
-            app.toast('Mana insuficiente para ' + def.name + (tax > 0 ? ' (inclui taxa de +' + tax + ')' : '') + '.');
+          if (suppressClickAfterDrag) return;
+          if (isMobileUI() && el.classList.contains('mtg-card')) {
+            MtgGame.HoverZoom.openInspector(el);
             return;
           }
-          if (MtgGame.Engine.castCard(state, 0, uid, { fromCommandZone: true })) { const fx = processEventsAndSFX(); render(); runPostRenderFX(fx); }
+          if (mobileZoomMode) { MtgGame.HoverZoom.openInspector(el); return; }
+          executeCommanderCast(uid);
         });
       });
 
@@ -935,6 +1085,7 @@
 
       root.querySelectorAll('[data-perm-uid]').forEach(function (el) {
         el.addEventListener('click', function () {
+          if (suppressClickAfterDrag) return;
           if (mobileZoomMode) { MtgGame.HoverZoom.openInspector(el); return; }
           const uid = el.getAttribute('data-perm-uid');
           const ownerIdx = parseInt(el.getAttribute('data-perm-owner'), 10);
@@ -977,6 +1128,11 @@
                 app.toast('Essa criatura não pode bloquear (precisa de Voar ou Alcance contra Voar).');
               }
             }
+            return;
+          }
+          // On mobile: tapping any battlefield card outside combat/targeting opens full-screen Zoom!
+          if (isMobileUI()) {
+            MtgGame.HoverZoom.openInspector(el);
           }
         });
       });
