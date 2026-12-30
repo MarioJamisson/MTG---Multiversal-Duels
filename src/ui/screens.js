@@ -25,7 +25,8 @@
     return first ? first.id : 'cloud-ex-soldier';
   }
 
-  function renderDeckBoxTile(d, dataAttr, isSelected, isCmd) {
+  function renderDeckBoxTile(d, dataAttr, isSelected, isCmd, opts) {
+    opts = opts || {};
     const heroId = deckHeroId(d);
     const artUrl = cardArt(heroId);
     const pips = (d.colors || []).slice(0, 5).map(function (c) { return MtgGame.manaImg(c, 'inline'); }).join('');
@@ -33,6 +34,7 @@
       '<button class="m15-choice deck-box-card' + (isSelected ? ' selected' : '') + '" ' + dataAttr + '="' + d.id + '" data-theme="' + MtgGame.themeIdForDeck(d) + '">' +
         '<div class="deck-box-bg" style="background-image:url(\'' + artUrl + '\');"></div>' +
         '<div class="deck-box-scrim"></div>' +
+        (isSelected && opts.showEquippedSeal ? '<div class="deck-equipped-ribbon">' + ic('laurel-crown') + ' EQUIPADO</div>' : '') +
         '<div class="deck-box-thumb" style="background-image:url(\'' + artUrl + '\');" data-zoom-card="' + heroId + '"></div>' +
         '<div class="deck-box-info">' +
           '<div class="deck-box-top">' +
@@ -46,13 +48,74 @@
     );
   }
 
+  const PLANE_SIGNATURES = {
+    'ch-shandalar': {
+      roman: 'I', shortPlane: 'SHANDALAR', icon: 'wolf-head', theme: 'wild',
+      coords: 'PLANO ORIGEM · M15', aura: 'Feras Primordiais & Maldição do Véu'
+    },
+    'ch-midgar': {
+      roman: 'II', shortPlane: 'MIDGAR', icon: 'crystal-shine', theme: 'crystal',
+      coords: 'SETOR 7 · REATOR MAKO', aura: 'Lifestream, Equipamentos & Limit Break'
+    },
+    'ch-newyork': {
+      roman: 'III', shortPlane: 'NOVA YORK', icon: 'claw-slashes', theme: 'symbiote',
+      coords: 'TERRA-616 · TORRE OSCORP', aura: 'Simbiontes, Teias & Caos Urbano'
+    },
+    'ch-mordor': {
+      roman: 'IV', shortPlane: 'MORDOR', icon: 'ring', theme: 'ember',
+      coords: 'BARAD-DÛR · MONTANHA DA PERDIÇÃO', aura: 'O Um Anel, Nazgûl & Chamas Sombrias'
+    },
+    'ch-wasteland': {
+      roman: 'V', shortPlane: 'WASTELAND', icon: 'radioactive', theme: 'waste',
+      coords: 'COMMONWEALTH · VAULT-TEC', aura: 'Duelo Commander · 40 PV & Zona de Comando'
+    },
+    'ch-vortex': {
+      roman: 'VI', shortPlane: 'O VÓRTICE', icon: 'feather', theme: 'void',
+      coords: 'CONVERGÊNCIA FINAL · SUPERNOVA', aura: 'Chefe Supremo · Arquimago Nível 4'
+    }
+  };
+
+  const COLLAB_ICONS = {
+    'ALL': 'magic-portal',
+    'Final Fantasy': 'crystal-shine',
+    'Spider-Man': 'spider-web',
+    'Lord of the Rings': 'ring',
+    'Fallout': 'radioactive',
+    "Assassin's Creed": 'feather',
+    'Warhammer 40K': 'swords-emblem',
+    'Magic 2015': 'wolf-head',
+    'Doctor Who': 'hourglass'
+  };
+
+  function deckSignatureCards(deck, excludeId, maxCount) {
+    if (!deck || !deck.cards) return [];
+    const seen = {};
+    if (excludeId) seen[excludeId] = true;
+    const list = [];
+    deck.cards.forEach(function (entry) {
+      const c = MtgGame.CARDS_BY_ID[entry.id];
+      if (!c || c.type === 'Land' || seen[c.id]) return;
+      seen[c.id] = true;
+      list.push(c);
+    });
+    list.sort(function (a, b) {
+      const sa = (a.isLegendary ? 10 : 0) + (a.rarity === 'mythic' ? 5 : (a.rarity === 'rare' ? 3 : 0)) + (a.cmc || 0);
+      const sb = (b.isLegendary ? 10 : 0) + (b.rarity === 'mythic' ? 5 : (b.rarity === 'rare' ? 3 : 0)) + (b.cmc || 0);
+      return sb - sa;
+    });
+    return list.slice(0, maxCount || 4);
+  }
+
   /**
-   * MODO HISTÓRIA — MAPA PLANAR (ESTILO MAGIC 2015)
+   * MODO HISTÓRIA — ATLAS PLANAR & ARSENAL CONTEXTUAL
    */
-  function renderCampaign(app) {
+  function renderCampaign(app, campState) {
+    campState = campState || {};
     const profile = app.getProfile();
+    const chapters = MtgGame.CAMPAIGN_CHAPTERS;
+
     const stdDecks = MtgGame.Storage.getStandardDecks(profile).filter(function (d) {
-      return d.id === 'deck-custom-std' || profile.unlockedDecks.indexOf(d.id) !== -1;
+      return d.id === 'deck-custom-std' || d.unlockedByDefault || profile.unlockedDecks.indexOf(d.id) !== -1;
     });
     const cmdDecks = MtgGame.Storage.getCommanderDecks(profile);
 
@@ -60,67 +123,355 @@
       profile.selectedDeckId = stdDecks[0].id;
       MtgGame.Storage.save(profile);
     }
+    if (!cmdDecks.some(function (d) { return d.id === profile.selectedCommanderDeckId; })) {
+      profile.selectedCommanderDeckId = cmdDecks[0].id;
+      MtgGame.Storage.save(profile);
+    }
 
-    const deckSelector = stdDecks.map(function (d) {
-      return renderDeckBoxTile(d, 'data-pick-camp-deck', d.id === profile.selectedDeckId, false);
-    }).join('');
+    const isChapterUnlocked = function (ch) {
+      return ch.stage === 1 || profile.beatenChapters.indexOf(chapters[ch.stage - 2].id) !== -1;
+    };
+    const isChapterBeaten = function (ch) {
+      return profile.beatenChapters.indexOf(ch.id) !== -1;
+    };
 
-    const cmdSelector = cmdDecks.map(function (d) {
-      return renderDeckBoxTile(d, 'data-pick-camp-cmd', d.id === profile.selectedCommanderDeckId, true);
-    }).join('');
+    // Determine active frontier chapter (first unlocked & unbeaten, or final chapter if all conquered)
+    let frontierCh = chapters[chapters.length - 1];
+    for (let i = 0; i < chapters.length; i++) {
+      if (isChapterUnlocked(chapters[i]) && !isChapterBeaten(chapters[i])) {
+        frontierCh = chapters[i];
+        break;
+      }
+    }
 
-    const cardsHtml = MtgGame.CAMPAIGN_CHAPTERS.map(function (ch) {
-      const beaten = profile.beatenChapters.indexOf(ch.id) !== -1;
-      const unlocked = ch.stage === 1 || profile.beatenChapters.indexOf(MtgGame.CAMPAIGN_CHAPTERS[ch.stage - 2].id) !== -1;
-      const diff = MtgGame.DIFFICULTIES[ch.difficulty];
+    if (!campState.selectedChapterId || !MtgGame.CHAPTERS_BY_ID[campState.selectedChapterId]) {
+      campState.selectedChapterId = frontierCh.id;
+    }
+
+    const activeCh = MtgGame.CHAPTERS_BY_ID[campState.selectedChapterId] || frontierCh;
+    const activeSig = PLANE_SIGNATURES[activeCh.id] || PLANE_SIGNATURES['ch-shandalar'];
+    const activeUnlocked = isChapterUnlocked(activeCh);
+    const activeBeaten = isChapterBeaten(activeCh);
+    const prevCh = activeCh.stage > 1 ? chapters[activeCh.stage - 2] : null;
+    const activeDiff = MtgGame.DIFFICULTIES[activeCh.difficulty];
+    const bossDeck = MtgGame.DECKS_BY_ID[activeCh.deckId];
+    const bossCard = MtgGame.CARDS_BY_ID[activeCh.bossCardId];
+    const bossThreats = deckSignatureCards(bossDeck, activeCh.bossCardId, 4);
+
+    // Contextual deck binding: Chapter 5 uses Commander (40 PV), Chapters 1-4 & 6 use Standard (20 PV)
+    const chapterNeedsCmd = activeCh.mode === 'commander';
+    const equippedDeck = chapterNeedsCmd
+      ? (cmdDecks.find(function (d) { return d.id === profile.selectedCommanderDeckId; }) || cmdDecks[0])
+      : (stdDecks.find(function (d) { return d.id === profile.selectedDeckId; }) || stdDecks[0]);
+    const equippedHeroId = deckHeroId(equippedDeck);
+    const equippedHeroCard = MtgGame.CARDS_BY_ID[equippedHeroId];
+    const equippedTheme = MtgGame.themeIdForDeck(equippedDeck);
+    const equippedKeyCards = deckSignatureCards(equippedDeck, equippedHeroId, 3);
+    const equippedPips = (equippedDeck.colors || []).map(function (c) { return MtgGame.manaImg(c, 'inline'); }).join('');
+
+    // Progress metrics for Planar Track
+    const beatenCount = chapters.filter(isChapterBeaten).length;
+    let highestUnlockedIdx = 0;
+    chapters.forEach(function (c, idx) { if (isChapterUnlocked(c)) highestUnlockedIdx = idx; });
+    const trackFillPct = Math.round((highestUnlockedIdx / Math.max(1, chapters.length - 1)) * 100);
+
+    // 1. Planar Constellation Nodes (I -> VI)
+    const nodesHtml = chapters.map(function (ch) {
+      const sig = PLANE_SIGNATURES[ch.id] || PLANE_SIGNATURES['ch-shandalar'];
+      const unlocked = isChapterUnlocked(ch);
+      const beaten = isChapterBeaten(ch);
+      const isFocused = ch.id === activeCh.id;
+      const isFrontier = ch.id === frontierCh.id && !beaten;
       const artUrl = cardArt(ch.bossCardId);
 
+      let stateClass = beaten ? 'is-beaten' : (isFrontier ? 'is-frontier' : (unlocked ? 'is-unlocked' : 'is-locked'));
+      let statusLabel = beaten
+        ? (ic('laurel-crown') + ' CONQUISTADO')
+        : (isFrontier ? (ic('magic-portal') + ' ALVO ATUAL') : (unlocked ? 'ABERTO' : (ic('padlock') + ' SELADO')));
+
       return (
-        '<div class="m15-plane-card ' + (unlocked ? '' : 'locked') + (beaten ? ' beaten' : '') + '" data-theme="' + MtgGame.themeIdForDeck(MtgGame.DECKS_BY_ID[ch.deckId]) + '">' +
-          '<div class="plane-art-banner" style="background-image:url(\'' + artUrl + '\');">' +
-            '<div class="plane-art-overlay"></div>' +
-            '<div class="plane-stage-pill">' + esc(ch.realmTag) + '</div>' +
-            (beaten ? '<div class="plane-beaten-pill">CONQUISTADO ' + ic('laurel-crown') + '</div>' : '') +
-            '<div class="plane-name">' + esc(ch.plane) + '</div>' +
+        '<button class="planar-node ' + stateClass + (isFocused ? ' is-active' : '') + '" ' +
+          'data-select-chapter="' + ch.id + '" data-theme="' + sig.theme + '" title="' + esc(ch.plane + ' — ' + ch.name) + '">' +
+          '<div class="pnode-top-tags">' +
+            '<span class="pnode-roman">PLANO ' + sig.roman + '</span>' +
+            (ch.mode === 'commander' ? '<span class="pnode-mode-chip cmd">' + ic('crown') + ' 40 PV</span>' : (ch.stage === 6 ? '<span class="pnode-mode-chip boss">FINAL</span>' : '')) +
           '</div>' +
-          '<div class="plane-body">' +
-            '<div class="plane-meta-row">' +
-              '<strong>' + esc(ch.name) + '</strong>' +
-              '<span class="pill" style="color:' + diff.color + ';">IA: ' + esc(diff.name) + '</span>' +
-              (ch.mode === 'commander' ? '<span class="pill" style="color:#f59e0b;">' + ic('crown') + ' COMMANDER 40 PV</span>' : '') +
-            '</div>' +
-            '<div class="plane-quote">"' + esc(ch.quotes.intro) + '"</div>' +
-            '<div class="plane-bio">' + esc(ch.bio) + '</div>' +
-            '<div class="plane-reward">' + ic('falling-star') + ' Recompensa: ' + esc(ch.rewardText) + '</div>' +
-            '<div class="plane-actions">' +
-              (unlocked
-                ? '<button class="btn ' + (beaten ? 'btn-gold' : 'btn-primary') + '" data-launch-chapter="' + ch.id + '">' + (beaten ? 'DUELAR NOVAMENTE' : 'VIAJAR AO PLANO ' + ic('crossed-swords') + '') + '</button>'
-                : '<button class="btn" disabled>' + ic('padlock') + ' BLOQUEADO</button>') +
-            '</div>' +
+          '<div class="pnode-medallion-wrap">' +
+            '<div class="pnode-medallion" style="background-image:url(\'' + artUrl + '\');"></div>' +
+            '<div class="pnode-sigil">' + ic(sig.icon) + '</div>' +
           '</div>' +
+          '<div class="pnode-plane">' + esc(sig.shortPlane) + '</div>' +
+          '<div class="pnode-boss">' + esc(ch.name) + '</div>' +
+          '<div class="pnode-status">' + statusLabel + '</div>' +
+        '</button>'
+      );
+    }).join('');
+
+    // 2. Boss Threats Strip
+    const bossThreatsHtml = bossThreats.map(function (c) {
+      return (
+        '<div class="stage-mini-card" data-zoom-card="' + c.id + '" data-inspect-card="' + c.id + '" title="' + esc(c.name) + '">' +
+          '<img src="' + c.img + '" alt="' + esc(c.name) + '" loading="lazy"/>' +
+          '<span>' + esc(c.name) + '</span>' +
         '</div>'
       );
     }).join('');
 
+    // 3. Player Equipped Deck Signature Strip
+    const playerKeyHtml = equippedKeyCards.map(function (c) {
+      return (
+        '<div class="stage-mini-card" data-zoom-card="' + c.id + '" data-inspect-card="' + c.id + '" title="' + esc(c.name) + '">' +
+          '<img src="' + c.img + '" alt="' + esc(c.name) + '" loading="lazy"/>' +
+          '<span>' + esc(c.name) + '</span>' +
+        '</div>'
+      );
+    }).join('');
+
+    // 4. Contextual Armory Filtering
+    const armoryFormat = campState.armoryFormatOverride || (chapterNeedsCmd ? 'commander' : 'standard');
+    const armoryIsCmd = armoryFormat === 'commander';
+    const rawPool = armoryIsCmd ? cmdDecks : stdDecks;
+    const collabFilter = campState.collabFilter || 'ALL';
+    const colorFilter = campState.colorFilter || 'ALL';
+    const searchQ = (campState.search || '').trim().toLowerCase();
+
+    // Available collabs in current format pool
+    const collabCounts = { ALL: rawPool.length };
+    rawPool.forEach(function (d) {
+      const k = d.collab || 'Magic 2015';
+      collabCounts[k] = (collabCounts[k] || 0) + 1;
+    });
+    const collabOrder = ['ALL', 'Final Fantasy', 'Spider-Man', 'Lord of the Rings', 'Fallout', "Assassin's Creed", 'Warhammer 40K', 'Magic 2015', 'Doctor Who']
+      .filter(function (c) { return c === 'ALL' || collabCounts[c] > 0; });
+
+    const filteredDecks = rawPool.filter(function (d) {
+      if (collabFilter !== 'ALL' && d.collab !== collabFilter) return false;
+      if (colorFilter !== 'ALL' && (!d.colors || d.colors.indexOf(colorFilter) === -1)) return false;
+      if (searchQ) {
+        const hay = ((d.name || '') + ' ' + (d.archetype || '') + ' ' + (d.collab || '') + ' ' + (d.description || '')).toLowerCase();
+        if (hay.indexOf(searchQ) === -1) return false;
+      }
+      return true;
+    });
+
+    const activePickAttr = armoryIsCmd ? 'data-pick-camp-cmd' : 'data-pick-camp-deck';
+    const activeSelectedId = armoryIsCmd ? profile.selectedCommanderDeckId : profile.selectedDeckId;
+    const armoryCardsHtml = filteredDecks.length
+      ? filteredDecks.map(function (d) {
+          return renderDeckBoxTile(d, activePickAttr, d.id === activeSelectedId, armoryIsCmd, { showEquippedSeal: true });
+        }).join('')
+      : '<div class="armory-empty">' + ic('magnifying-glass') + ' Nenhum grimório encontrado com esses filtros. <button class="btn btn-sm btn-gold" data-camp-clear-filters="1">Limpar Filtros</button></div>';
+
+    const armoryOpen = campState.armoryOpen !== false;
+
     return (
-      '<div class="container">' +
-        '<div class="m15-page-head">' +
-          '<div>' +
-            '<div class="m15-page-kicker">MAGIC 2015 · MAPA PLANAR</div>' +
-            '<h2 class="section-title">MODO HISTÓRIA: A CAÇADA PELO MULTIVERSO</h2>' +
-            '<p class="section-sub">Atravesse 6 planos — de Shandalar a Midgar, Nova York, Mordor, Wasteland e o Vórtice Final!</p>' +
+      '<div class="container camp-atlas-wrap">' +
+        /* ---- CABEÇALHO DA ODISSEIA PLANAR ---- */
+        '<div class="camp-atlas-head">' +
+          '<div class="camp-title-block">' +
+            '<div class="m15-page-kicker">' + ic('treasure-map') + ' MAGIC 2015 · ODISSEIA PELO MULTIVERSO</div>' +
+            '<h2 class="section-title">CAÇADA PLANAR: CRÔNICAS DOS SEIS MUNDOS</h2>' +
           '</div>' +
-          '<button class="btn btn-sm btn-danger" data-reset-progress="1">RESETAR CAMPANHA</button>' +
+          '<div class="camp-progress-cluster">' +
+            '<div class="camp-progress-pill" title="Planos conquistados na campanha">' +
+              '<div class="cpp-top"><span>' + ic('laurel-crown') + ' PROGRESSO PLANAR</span><strong>' + beatenCount + ' / ' + chapters.length + ' CONQUISTADOS</strong></div>' +
+              '<div class="cpp-bar"><div class="cpp-fill" style="width:' + Math.round((beatenCount / chapters.length) * 100) + '%;"></div></div>' +
+            '</div>' +
+            '<button class="btn btn-sm btn-danger" data-reset-progress="1" title="Reiniciar progresso da campanha">' + ic('cycle') + ' RESETAR</button>' +
+          '</div>' +
         '</div>' +
 
-        '<div class="m15-panel" style="margin-bottom:18px;">' +
-          '<div class="zone-mini-label"><span>SEU DECK PADRÃO PARA A HISTÓRIA (CAP. 1-4 &amp; 6)</span><span>' + stdDecks.length + ' DISPONÍVEIS</span></div>' +
-          '<div class="deck-list-grid">' + deckSelector + '</div>' +
-          '<div class="zone-mini-label" style="margin-top:14px;"><span>SEU COMANDANTE PARA O CAPÍTULO 5 (WASTELAND COMMANDER)</span></div>' +
-          '<div class="deck-list-grid">' + cmdSelector + '</div>' +
-        '</div>' +
+        /* ---- TRILHA DE CONSTELAÇÃO DOS 6 PLANOS ---- */
+        '<section class="planar-constellation" aria-label="Seleção de Capítulo">' +
+          '<div class="planar-conduit"><div class="planar-conduit-fill" style="width:' + trackFillPct + '%;"></div></div>' +
+          '<div class="planar-nodes-row">' + nodesHtml + '</div>' +
+        '</section>' +
 
-        '<div class="plane-grid">' + cardsHtml + '</div>' +
+        /* ---- PALCO CINEMATOGRÁFICO DE CONFRONTO (PLANO & CHEFE vs SEU GRIMÓRIO EQUIPADO) ---- */
+        '<section class="planar-stage ' + (activeUnlocked ? 'stage-unlocked' : 'stage-locked') + (activeBeaten ? ' stage-beaten' : '') + '" data-theme="' + activeSig.theme + '">' +
+          '<div class="stage-backdrop-art" style="background-image:url(\'' + cardArt(activeCh.bossCardId) + '\');"></div>' +
+          '<div class="stage-pattern-layer"></div>' +
+          '<div class="stage-corner tl"></div><div class="stage-corner tr"></div><div class="stage-corner bl"></div><div class="stage-corner br"></div>' +
+          '<div class="stage-watermark-sigil">' + ic(activeSig.icon) + '</div>' +
+
+          '<div class="stage-nav-arrows">' +
+            '<button class="btn btn-sm btn-icon" data-camp-step="-1" title="Plano Anterior (←)" ' + (activeCh.stage <= 1 ? 'disabled' : '') + '>‹</button>' +
+            '<span class="stage-coords">' + ic(activeSig.icon) + ' ' + esc(activeSig.coords) + '</span>' +
+            '<button class="btn btn-sm btn-icon" data-camp-step="1" title="Próximo Plano (→)" ' + (activeCh.stage >= chapters.length ? 'disabled' : '') + '>›</button>' +
+          '</div>' +
+
+          '<div class="stage-theater-grid">' +
+            /* ALA ESQUERDA: O PLANO & GUARDIÃO INIMIGO */
+            '<div class="stage-wing boss-wing">' +
+              '<div class="wing-meta-pills">' +
+                '<span class="stage-realm-pill">' + esc(activeCh.realmTag) + '</span>' +
+                '<span class="stage-diff-pill" style="--diff-c:' + activeDiff.color + ';">' + ic('skull-crossed-bones') + ' IA: ' + esc(activeDiff.name) + ' · ' + esc(activeDiff.badge) + '</span>' +
+                (chapterNeedsCmd
+                  ? '<span class="stage-rule-pill cmd">' + ic('crown') + ' COMMANDER · 40 PV</span>'
+                  : '<span class="stage-rule-pill std">' + ic('crossed-swords') + ' PADRÃO · 20 PV</span>') +
+                (activeBeaten ? '<span class="stage-beaten-seal">' + ic('laurel-crown') + ' PLANO CONQUISTADO</span>' : '') +
+              '</div>' +
+
+              '<div class="boss-hero-layout">' +
+                '<div class="boss-card-pedestal" data-zoom-card="' + activeCh.bossCardId + '" data-inspect-card="' + activeCh.bossCardId + '" title="Clique para inspecionar ' + esc(bossCard ? bossCard.name : activeCh.name) + ' em 3D">' +
+                  (bossCard ? '<img src="' + bossCard.img + '" alt="' + esc(bossCard.name) + '"/>' : '') +
+                  '<div class="pedestal-zoom-chip">' + ic('magnifying-glass') + ' ZOOM 3D</div>' +
+                '</div>' +
+
+                '<div class="boss-dossier">' +
+                  '<div class="plane-display-name">' + esc(activeCh.plane) + '</div>' +
+                  '<div class="boss-identity-line">' +
+                    '<strong>' + esc(activeCh.name) + '</strong>' +
+                    '<span>' + esc(activeCh.title) + '</span>' +
+                  '</div>' +
+                  '<blockquote class="boss-planar-quote">“' + esc(activeCh.quotes.intro) + '”</blockquote>' +
+                  '<p class="boss-planar-bio">' + esc(activeCh.bio) + '</p>' +
+
+                  '<div class="sig-cards-block">' +
+                    '<div class="sig-cards-label">' + ic('eye-target') + ' AMEAÇAS DO GRIMÓRIO INIMIGO <span>(PASSE O MOUSE OU TOQUE PARA LER)</span></div>' +
+                    '<div class="sig-cards-row">' + bossThreatsHtml + '</div>' +
+                  '</div>' +
+
+                  '<div class="stage-spoils-box' + (activeBeaten ? ' claimed' : '') + '">' +
+                    '<div class="spoils-ico">' + ic(activeBeaten ? 'trophy' : 'falling-star') + '</div>' +
+                    '<div class="spoils-copy">' +
+                      '<span class="spoils-kicker">' + (activeBeaten ? 'ESPÓLIO JÁ CONQUISTADO' : 'ESPÓLIO DA VITÓRIA') + '</span>' +
+                      '<strong>' + esc(activeCh.rewardText) + '</strong>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            /* DIVISOR CENTRAL: FENDA PLANAR VS */
+            '<div class="stage-vs-rift" aria-hidden="true">' +
+              '<div class="rift-line"></div>' +
+              '<div class="rift-medallion"><span>VS</span></div>' +
+              '<div class="rift-line"></div>' +
+            '</div>' +
+
+            /* ALA DIREITA: SEU GRIMÓRIO EQUIPADO & PORTAL DE DUELO */
+            '<div class="stage-wing loadout-wing" data-theme="' + equippedTheme + '">' +
+              '<div class="loadout-wing-bg" style="background-image:url(\'' + cardArt(equippedHeroId) + '\');"></div>' +
+              '<div class="loadout-wing-inner">' +
+                '<div class="loadout-head-row">' +
+                  '<span class="loadout-slot-kicker">' +
+                    (chapterNeedsCmd
+                      ? (ic('crown') + ' SEU COMANDANTE EQUIPADO (CAP. V · 40 PV)')
+                      : (ic('spell-book') + ' SEU GRIMÓRIO EQUIPADO (20 PV)')) +
+                  '</span>' +
+                  '<span class="loadout-pips">' + equippedPips + '</span>' +
+                '</div>' +
+
+                '<div class="loadout-showcase">' +
+                  '<div class="loadout-hero-card" data-zoom-card="' + equippedHeroId + '" data-inspect-card="' + equippedHeroId + '" title="Ampliar carta-chefe do seu deck">' +
+                    (equippedHeroCard ? '<img src="' + equippedHeroCard.img + '" alt="' + esc(equippedHeroCard.name) + '"/>' : '') +
+                    '<div class="pedestal-zoom-chip">' + ic('magnifying-glass') + ' ZOOM</div>' +
+                  '</div>' +
+                  '<div class="loadout-meta">' +
+                    '<div class="loadout-collab-tag">' + ic(COLLAB_ICONS[equippedDeck.collab] || 'magic-portal') + ' ' + esc(equippedDeck.collab || 'Multiverso') + '</div>' +
+                    '<h3 class="loadout-deck-name">' + esc(equippedDeck.name) + '</h3>' +
+                    '<div class="loadout-archetype">' + esc(equippedDeck.archetype) + '</div>' +
+                    '<p class="loadout-desc">' + esc(equippedDeck.description || '') + '</p>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="sig-cards-block compact">' +
+                  '<div class="sig-cards-label">' + ic('star-formation') + ' CARTAS-CHAVE DO SEU DECK</div>' +
+                  '<div class="sig-cards-row">' + playerKeyHtml + '</div>' +
+                '</div>' +
+
+                '<div class="loadout-cta-stack">' +
+                  (activeUnlocked
+                    ? '<button class="btn ' + (activeBeaten ? 'btn-gold' : 'btn-primary') + ' btn-lg stage-launch-btn" data-launch-chapter="' + activeCh.id + '">' +
+                        ic(activeBeaten ? 'crossed-swords' : 'magic-portal') +
+                        (activeBeaten ? ' DUELAR NOVAMENTE EM ' + esc(activeSig.shortPlane) : ' ATRAVESSAR A FENDA · INICIAR DUELO') +
+                      '</button>'
+                    : '<div class="stage-lock-notice">' +
+                        ic('padlock') +
+                        '<div><strong>FENDA PLANAR SELADA</strong><span>Vença <em>' + esc(prevCh ? prevCh.plane + ' (' + prevCh.name + ')' : 'o plano anterior') + '</em> para romper este selo.</span></div>' +
+                      '</div>') +
+
+                  '<button class="btn stage-swap-deck-btn" data-open-armory="1">' +
+                    ic('card-draw') +
+                    ' TROCAR ' + (chapterNeedsCmd ? 'COMANDANTE (' + cmdDecks.length + ' DISPONÍVEIS)' : 'GRIMÓRIO (' + stdDecks.length + ' DISPONÍVEIS)') +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        /* ---- ARSENAL PLANAR CONTEXTUAL (FILTROS POR COLLAB, COR & BUSCA) ---- */
+        '<section class="planar-armory m15-panel" id="planar-armory">' +
+          '<div class="armory-header">' +
+            '<div class="armory-title-group">' +
+              '<div class="armory-kicker">' + ic('blacksmith') + ' ARSENAL DO PLANESWALKER · SELEÇÃO INTUITIVA</div>' +
+              '<h3 class="armory-heading">' +
+                (armoryIsCmd
+                  ? 'ESCOLHA SEU COMANDANTE LENDÁRIO (40 PV · CAPÍTULO V)'
+                  : 'ESCOLHA SEU GRIMÓRIO PADRÃO (20 PV · CAPÍTULOS I–IV &amp; VI)') +
+              '</h3>' +
+            '</div>' +
+            '<div class="armory-header-controls">' +
+              '<div class="armory-format-tabs" role="tablist">' +
+                '<button class="armory-fmt-tab' + (!armoryIsCmd ? ' active' : '') + '" data-camp-format="standard">' +
+                  ic('crossed-swords') + ' Decks Padrão <span>' + stdDecks.length + '</span>' +
+                '</button>' +
+                '<button class="armory-fmt-tab' + (armoryIsCmd ? ' active' : '') + '" data-camp-format="commander">' +
+                  ic('crown') + ' Comandantes Cap. V <span>' + cmdDecks.length + '</span>' +
+                '</button>' +
+              '</div>' +
+              '<button class="btn btn-sm" data-toggle-armory="1">' + (armoryOpen ? 'RECOLHER ARSENAL ▲' : 'EXPANDIR ARSENAL ▼') + '</button>' +
+            '</div>' +
+          '</div>' +
+
+          (armoryOpen
+            ? ('<div class="armory-toolbar">' +
+                '<div class="armory-collab-pills">' +
+                  collabOrder.map(function (c) {
+                    const active = collabFilter === c;
+                    const label = c === 'ALL' ? 'Todas Collabs' : c;
+                    return (
+                      '<button class="armory-pill' + (active ? ' active' : '') + '" data-camp-collab="' + esc(c) + '">' +
+                        ic(COLLAB_ICONS[c] || 'magic-portal') +
+                        '<span>' + esc(label) + '</span>' +
+                        '<em>' + (collabCounts[c] || 0) + '</em>' +
+                      '</button>'
+                    );
+                  }).join('') +
+                '</div>' +
+
+                '<div class="armory-subfilters">' +
+                  '<div class="armory-mana-orbs">' +
+                    '<button class="mana-filter-orb' + (colorFilter === 'ALL' ? ' active' : '') + '" data-camp-color="ALL" title="Todas as cores">TODAS</button>' +
+                    ['W', 'U', 'B', 'R', 'G'].map(function (m) {
+                      const cname = MtgGame.MANA_COLORS[m] ? MtgGame.MANA_COLORS[m].name : m;
+                      return (
+                        '<button class="mana-filter-orb' + (colorFilter === m ? ' active' : '') + '" data-camp-color="' + m + '" title="Filtrar por ' + esc(cname) + '">' +
+                          MtgGame.manaImg(m, 'inline') + '<span>' + esc(cname) + '</span>' +
+                        '</button>'
+                      );
+                    }).join('') +
+                  '</div>' +
+                  '<div class="armory-search-wrap">' +
+                    ic('magnifying-glass') +
+                    '<input type="text" id="camp-deck-search" class="armory-search-input" placeholder="Buscar deck, personagem ou estratégia..." value="' + esc(campState.search || '') + '"/>' +
+                    ((collabFilter !== 'ALL' || colorFilter !== 'ALL' || searchQ)
+                      ? '<button class="armory-clear-btn" data-camp-clear-filters="1" title="Limpar filtros">Limpar</button>'
+                      : '') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="armory-results-meta">' +
+                '<span>Exibindo <strong>' + filteredDecks.length + '</strong> de ' + rawPool.length + ' grimórios ' + (armoryIsCmd ? 'Commander' : 'Padrão') + '</span>' +
+                '<span>Clique em um grimório para equipá-lo imediatamente no palco acima</span>' +
+              '</div>' +
+
+              '<div class="armory-deck-grid">' + armoryCardsHtml + '</div>')
+            : '') +
+        '</section>' +
       '</div>'
     );
   }

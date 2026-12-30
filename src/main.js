@@ -25,6 +25,15 @@
     botDeckId: 'cmd-spiderman'
   };
 
+  const campaignState = {
+    selectedChapterId: null,
+    armoryFormatOverride: null,
+    collabFilter: 'ALL',
+    colorFilter: 'ALL',
+    search: '',
+    armoryOpen: true
+  };
+
   const deckViewState = {
     deckId: 'deck-ff-midgar',
     collab: 'ALL',
@@ -150,6 +159,13 @@
       return MtgGame.themeIdForDeck(MtgGame.Storage.getDeckById(profile, commanderState.playerDeckId));
     }
     if (currentRoute === 'campaign') {
+      const chMap = {
+        'ch-shandalar': 'wild', 'ch-midgar': 'crystal', 'ch-newyork': 'symbiote',
+        'ch-mordor': 'ember', 'ch-wasteland': 'waste', 'ch-vortex': 'void'
+      };
+      if (campaignState.selectedChapterId && chMap[campaignState.selectedChapterId]) {
+        return chMap[campaignState.selectedChapterId];
+      }
       return MtgGame.themeIdForDeck(MtgGame.Storage.getDeckById(profile, profile.selectedDeckId));
     }
     if (currentRoute === 'decks') {
@@ -217,7 +233,8 @@
       if (MtgGame.MenuCanvas) MtgGame.MenuCanvas.start('m15-menu-canvas', startScene);
       updateXboxFocus();
     } else if (currentRoute === 'campaign') {
-      root.innerHTML = MtgGame.Screens.renderCampaign(app);
+      root.innerHTML = MtgGame.Screens.renderCampaign(app, campaignState);
+      syncBodyClasses();
     } else if (currentRoute === 'skirmish') {
       root.innerHTML = MtgGame.Screens.renderSkirmish(app, skirmishState);
     } else if (currentRoute === 'commander') {
@@ -289,9 +306,102 @@
     const homeMute = document.getElementById('home-btn-mute');
     if (homeMute) homeMute.addEventListener('click', function () { MtgGame.SFX.toggleMute(); renderScreen(); renderNav(); });
 
-    // Campaign
-    root.querySelectorAll('[data-pick-camp-deck]').forEach(function (el) {
+    // Campaign (Planar Atlas & Contextual Armory)
+    root.querySelectorAll('[data-select-chapter]').forEach(function (el) {
       el.addEventListener('click', function () {
+        const cid = el.getAttribute('data-select-chapter');
+        if (!cid || campaignState.selectedChapterId === cid) return;
+        MtgGame.SFX.click();
+        campaignState.selectedChapterId = cid;
+        campaignState.armoryFormatOverride = null; // auto-sync Armory format with selected Plane!
+        renderScreen();
+      });
+    });
+    root.querySelectorAll('[data-camp-step]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const dir = parseInt(el.getAttribute('data-camp-step'), 10) || 0;
+        const chs = MtgGame.CAMPAIGN_CHAPTERS;
+        const curIdx = Math.max(0, chs.findIndex(function (c) { return c.id === campaignState.selectedChapterId; }));
+        const nextIdx = Math.max(0, Math.min(chs.length - 1, curIdx + dir));
+        if (nextIdx !== curIdx) {
+          MtgGame.SFX.hover();
+          campaignState.selectedChapterId = chs[nextIdx].id;
+          campaignState.armoryFormatOverride = null;
+          renderScreen();
+        }
+      });
+    });
+    root.querySelectorAll('[data-open-armory]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        MtgGame.SFX.click();
+        const ch = MtgGame.CHAPTERS_BY_ID[campaignState.selectedChapterId];
+        campaignState.armoryFormatOverride = ch && ch.mode === 'commander' ? 'commander' : 'standard';
+        campaignState.armoryOpen = true;
+        renderScreen();
+        requestAnimationFrame(function () {
+          const arm = document.getElementById('planar-armory');
+          if (arm) {
+            arm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            arm.classList.add('armory-pulse');
+            setTimeout(function () { arm.classList.remove('armory-pulse'); }, 950);
+          }
+        });
+      });
+    });
+    root.querySelectorAll('[data-toggle-armory]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        MtgGame.SFX.click();
+        campaignState.armoryOpen = !campaignState.armoryOpen;
+        renderScreen();
+      });
+    });
+    root.querySelectorAll('[data-camp-format]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        MtgGame.SFX.click();
+        campaignState.armoryFormatOverride = el.getAttribute('data-camp-format');
+        campaignState.armoryOpen = true;
+        renderScreen();
+      });
+    });
+    root.querySelectorAll('[data-camp-collab]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        MtgGame.SFX.click();
+        campaignState.collabFilter = el.getAttribute('data-camp-collab');
+        renderScreen();
+      });
+    });
+    root.querySelectorAll('[data-camp-color]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        MtgGame.SFX.click();
+        campaignState.colorFilter = el.getAttribute('data-camp-color');
+        renderScreen();
+      });
+    });
+    root.querySelectorAll('[data-camp-clear-filters]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        MtgGame.SFX.click();
+        campaignState.collabFilter = 'ALL';
+        campaignState.colorFilter = 'ALL';
+        campaignState.search = '';
+        renderScreen();
+      });
+    });
+    const campSearch = root.querySelector('#camp-deck-search');
+    if (campSearch) {
+      campSearch.addEventListener('input', function () {
+        campaignState.search = campSearch.value;
+        const pos = campSearch.selectionStart;
+        renderScreen();
+        const nextInput = document.getElementById('camp-deck-search');
+        if (nextInput) {
+          nextInput.focus();
+          try { nextInput.setSelectionRange(pos, pos); } catch (e) {}
+        }
+      });
+    }
+    root.querySelectorAll('[data-pick-camp-deck]').forEach(function (el) {
+      el.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('[data-zoom-card]')) return;
         MtgGame.SFX.click();
         profile.selectedDeckId = el.getAttribute('data-pick-camp-deck');
         MtgGame.Storage.save(profile);
@@ -299,7 +409,8 @@
       });
     });
     root.querySelectorAll('[data-pick-camp-cmd]').forEach(function (el) {
-      el.addEventListener('click', function () {
+      el.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('[data-zoom-card]')) return;
         MtgGame.SFX.click();
         profile.selectedCommanderDeckId = el.getAttribute('data-pick-camp-cmd');
         MtgGame.Storage.save(profile);
@@ -316,6 +427,7 @@
     if (resetBtn) resetBtn.addEventListener('click', function () {
       if (confirm('Resetar todo o progresso da Campanha?')) {
         profile = MtgGame.Storage.reset();
+        campaignState.selectedChapterId = null;
         app.toast('Progresso da Campanha reiniciado.');
         renderScreen();
       }
@@ -508,6 +620,18 @@
       } else if (ev.key === 'y' || ev.key === 'Y') {
         MtgGame.SFX.click();
         app.openRulesModal();
+      }
+    } else if (currentRoute === 'campaign' && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) {
+      const chs = MtgGame.CAMPAIGN_CHAPTERS;
+      const curIdx = Math.max(0, chs.findIndex(function (c) { return c.id === campaignState.selectedChapterId; }));
+      const delta = ev.key === 'ArrowRight' ? 1 : -1;
+      const nextIdx = Math.max(0, Math.min(chs.length - 1, curIdx + delta));
+      if (nextIdx !== curIdx) {
+        MtgGame.SFX.hover();
+        campaignState.selectedChapterId = chs[nextIdx].id;
+        campaignState.armoryFormatOverride = null;
+        renderScreen();
+        ev.preventDefault();
       }
     } else if (currentRoute !== 'match' && ev.key === 'Escape') {
       MtgGame.SFX.click();
