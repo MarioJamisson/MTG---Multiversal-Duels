@@ -392,86 +392,318 @@
                         '<div><strong>FENDA PLANAR SELADA</strong><span>Vença <em>' + esc(prevCh ? prevCh.plane + ' (' + prevCh.name + ')' : 'o plano anterior') + '</em> para romper este selo.</span></div>' +
                       '</div>') +
 
-                  '<button class="btn stage-swap-deck-btn" data-open-armory="1">' +
+                  '<button class="btn btn-gold stage-swap-deck-btn" data-open-deck-picker="' + (chapterNeedsCmd ? 'commander' : 'standard') + '">' +
                     ic('card-draw') +
-                    ' TROCAR ' + (chapterNeedsCmd ? 'COMANDANTE (' + cmdDecks.length + ' DISPONÍVEIS)' : 'GRIMÓRIO (' + stdDecks.length + ' DISPONÍVEIS)') +
+                    ' ESCOLHER OUTRO ' + (chapterNeedsCmd ? 'COMANDANTE (' + cmdDecks.length + ' DECKS)' : 'GRIMÓRIO POR COLLAB & COR (' + stdDecks.length + ' DECKS)') + ' →' +
                   '</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
         '</section>' +
+      '</div>'
+    );
+  }
 
-        /* ---- ARSENAL PLANAR CONTEXTUAL (FILTROS POR COLLAB, COR & BUSCA) ---- */
-        '<section class="planar-armory m15-panel" id="planar-armory">' +
-          '<div class="armory-header">' +
-            '<div class="armory-title-group">' +
-              '<div class="armory-kicker">' + ic('blacksmith') + ' ARSENAL DO PLANESWALKER · SELEÇÃO INTUITIVA</div>' +
-              '<h3 class="armory-heading">' +
-                (armoryIsCmd
-                  ? 'ESCOLHA SEU COMANDANTE LENDÁRIO (40 PV · CAPÍTULO V)'
-                  : 'ESCOLHA SEU GRIMÓRIO PADRÃO (20 PV · CAPÍTULOS I–IV &amp; VI)') +
-              '</h3>' +
+  const MANA_PILLAR_META = {
+    W: { code: 'W', name: 'BRANCO', subtitle: 'Luz, Ordem & Proteção', accent: '#f6e09c', bg: 'rgba(246, 224, 156, 0.14)' },
+    U: { code: 'U', name: 'AZUL', subtitle: 'Arcano, Evasão & Controle', accent: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)' },
+    B: { code: 'B', name: 'PRETO', subtitle: 'Sombras, Remoção & Dreno', accent: '#c084fc', bg: 'rgba(192, 132, 252, 0.15)' },
+    R: { code: 'R', name: 'VERMELHO', subtitle: 'Fúria, Ímpeto & Chama', accent: '#f87171', bg: 'rgba(248, 113, 113, 0.15)' },
+    G: { code: 'G', name: 'VERDE', subtitle: 'Selva, Ramp & Titãs', accent: '#4ade80', bg: 'rgba(74, 222, 128, 0.15)' },
+    MULTI: { code: 'MULTI', name: 'MULTICOR / LENDÁRIO', subtitle: 'Assinatura do Universo', accent: '#fbbf24', bg: 'rgba(251, 191, 36, 0.15)' }
+  };
+
+  const COLLAB_SHOWCASE_META = {
+    'Final Fantasy': { label: 'Final Fantasy', sub: 'Cristais, SOLDIER & Lifestream', theme: 'crystal', hero: 'cloud-ex-soldier' },
+    'Spider-Man': { label: 'Spider-Man', sub: 'Aranhaverso & Simbiontes', theme: 'web', hero: 'cosmic-spider-man' },
+    'Lord of the Rings': { label: 'Senhor dos Anéis', sub: 'Terra-Média & O Um Anel', theme: 'ember', hero: 'sauron-the-dark-lord' },
+    'Fallout': { label: 'Fallout', sub: 'Sobreviventes da Wasteland', theme: 'waste', hero: 'dogmeat-ever-loyal' },
+    "Assassin's Creed": { label: "Assassin's Creed", sub: 'Irmandade & Relíquias Isu', theme: 'creed', hero: 'ezio-auditore-da-firenze' },
+    'Warhammer 40K': { label: 'Warhammer 40K', sub: 'Império, Necrons & Caos', theme: 'imperium', hero: 'marneus-calgar' },
+    'Magic 2015': { label: 'Magic 2015', sub: 'Clássico Planar de Garruk', theme: 'wild', hero: 'garruk-apex-predator' },
+    'Doctor Who': { label: 'Doctor Who', sub: 'Senhores do Tempo & TARDIS', theme: 'crystal', hero: 'the-thirteenth-doctor' },
+    'ALL': { label: 'Todas as Collabs', sub: 'Visão Geral do Multiverso', theme: 'gold', hero: 'garruk-apex-predator' }
+  };
+
+  function getDeckColorBucket(d) {
+    const cols = d.colors || [];
+    if (cols.length === 1 && MANA_PILLAR_META[cols[0]]) return cols[0];
+    return 'MULTI';
+  }
+
+  function renderColorPillarDeckCard(d, selectedId, unlocked, isCmd) {
+    const bucket = getDeckColorBucket(d);
+    const meta = MANA_PILLAR_META[bucket] || MANA_PILLAR_META.MULTI;
+    const isEquipped = d.id === selectedId;
+    const heroId = deckHeroId(d);
+    const heroCard = MtgGame.CARDS_BY_ID[heroId];
+    const artUrl = cardArt(heroId);
+    const keyCards = deckSignatureCards(d, heroId, 3);
+    const pipsHtml = (d.colors || []).map(function (c) { return MtgGame.manaImg(c, 'inline'); }).join('');
+    const shortTitle = (d.name || '').replace(/^[^:]+:\s*(Branco|Azul|Preto|Vermelho|Verde)\s*/i, '').replace(/^\((.+)\)$/, '$1') || d.name;
+
+    return (
+      '<article class="dp-color-card' + (isEquipped ? ' is-equipped' : '') + (unlocked ? '' : ' is-locked') + '" ' +
+        'style="--mana-c:' + meta.accent + ';--mana-bg:' + meta.bg + ';" data-theme="' + MtgGame.themeIdForDeck(d) + '">' +
+        /* Cabeçalho da Cor de Mana */
+        '<div class="dp-color-crest">' +
+          '<div class="dp-crest-left">' +
+            '<span class="dp-crest-pips">' + (pipsHtml || ic('star-formation')) + '</span>' +
+            '<div class="dp-crest-titles">' +
+              '<strong>' + (bucket === 'MULTI' ? (isCmd ? 'COMANDANTE' : 'MULTICOR') : meta.name) + '</strong>' +
+              '<span>' + esc(d.collab || meta.subtitle) + '</span>' +
             '</div>' +
-            '<div class="armory-header-controls">' +
-              '<div class="armory-format-tabs" role="tablist">' +
-                '<button class="armory-fmt-tab' + (!armoryIsCmd ? ' active' : '') + '" data-camp-format="standard">' +
-                  ic('crossed-swords') + ' Decks Padrão <span>' + stdDecks.length + '</span>' +
-                '</button>' +
-                '<button class="armory-fmt-tab' + (armoryIsCmd ? ' active' : '') + '" data-camp-format="commander">' +
-                  ic('crown') + ' Comandantes Cap. V <span>' + cmdDecks.length + '</span>' +
-                '</button>' +
-              '</div>' +
-              '<button class="btn btn-sm" data-toggle-armory="1">' + (armoryOpen ? 'RECOLHER ARSENAL ▲' : 'EXPANDIR ARSENAL ▼') + '</button>' +
+          '</div>' +
+          (isEquipped
+            ? '<span class="dp-equipped-pill">' + ic('laurel-crown') + ' EQUIPADO</span>'
+            : (!unlocked ? '<span class="dp-locked-pill">' + ic('padlock') + ' BLOQUEADO</span>' : '')) +
+        '</div>' +
+
+        /* Arte Principal & Carta-Chefe */
+        '<div class="dp-art-stage">' +
+          '<div class="dp-art-backdrop" style="background-image:url(\'' + artUrl + '\');"></div>' +
+          '<div class="dp-art-scrim"></div>' +
+          '<div class="dp-hero-thumb" data-zoom-card="' + heroId + '" data-inspect-card="' + heroId + '" title="Ampliar ' + esc(heroCard ? heroCard.name : d.name) + '">' +
+            (heroCard ? '<img src="' + heroCard.img + '" alt="' + esc(heroCard.name) + '" loading="lazy"/>' : '') +
+            '<span class="dp-zoom-tag">' + ic('magnifying-glass') + '</span>' +
+          '</div>' +
+          '<div class="dp-hero-summary">' +
+            '<h4 class="dp-deck-title">' + esc(d.name) + '</h4>' +
+            '<div class="dp-deck-arch">' + esc(d.archetype || shortTitle) + '</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* Estratégia & Cartas-Chave */
+        '<div class="dp-card-body">' +
+          '<p class="dp-deck-desc">' + esc(unlocked ? (d.description || '') : (d.unlockHint || 'Conquiste planos na Campanha para desbloquear este grimório.')) + '</p>' +
+          (keyCards.length
+            ? ('<div class="dp-key-strip">' +
+                keyCards.map(function (kc) {
+                  return (
+                    '<div class="dp-key-chip" data-zoom-card="' + kc.id + '" data-inspect-card="' + kc.id + '" title="' + esc(kc.name) + '">' +
+                      '<img src="' + kc.img + '" alt="' + esc(kc.name) + '" loading="lazy"/>' +
+                      '<span>' + esc(kc.name) + '</span>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>')
+            : '') +
+
+          '<div class="dp-card-foot">' +
+            (unlocked
+              ? '<button class="btn ' + (isEquipped ? 'btn-gold' : 'btn-primary') + ' dp-equip-btn" data-dp-equip="' + d.id + '">' +
+                  ic(isEquipped ? 'laurel-crown' : 'crossed-swords') +
+                  (isEquipped ? ' EQUIPADO · VOLTAR' : ' EQUIPAR ESTE GRIMÓRIO') +
+                '</button>'
+              : '<button class="btn dp-equip-btn" disabled>' + ic('padlock') + ' BLOQUEADO NA HISTÓRIA</button>') +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  /**
+   * TELA DEDICADA DE SELEÇÃO DE DECK — FILTRADA POR COLLAB & EXIBIDA POR COR DE MANA
+   */
+  function renderDeckPicker(app, dpState) {
+    dpState = dpState || {};
+    const profile = app.getProfile();
+    const isCmd = dpState.mode === 'commander';
+    const isCampaignSlot = (dpState.targetSlot || 'campaign') === 'campaign';
+    const allowLocked = !isCampaignSlot && dpState.unlockAll;
+
+    const allStd = MtgGame.Storage.getStandardDecks(profile);
+    const allCmd = MtgGame.Storage.getCommanderDecks(profile);
+    const pool = isCmd ? allCmd : allStd;
+
+    const isDeckUnlocked = function (d) {
+      if (isCmd || allowLocked) return true;
+      return d.id === 'deck-custom-std' || d.unlockedByDefault || profile.unlockedDecks.indexOf(d.id) !== -1;
+    };
+
+    const selectedId = dpState.currentDeckId || (isCmd ? profile.selectedCommanderDeckId : profile.selectedDeckId);
+    const equippedDeck = pool.find(function (d) { return d.id === selectedId; }) || pool[0];
+
+    // Count decks per collab in current format
+    const collabCounts = { ALL: pool.length };
+    pool.forEach(function (d) {
+      const c = d.collab || 'Magic 2015';
+      collabCounts[c] = (collabCounts[c] || 0) + 1;
+    });
+
+    const collabOrder = ['Final Fantasy', 'Spider-Man', 'Lord of the Rings', 'Fallout', "Assassin's Creed", 'Warhammer 40K', 'Magic 2015', 'Doctor Who', 'ALL']
+      .filter(function (c) { return c === 'ALL' || collabCounts[c] > 0; });
+
+    if (!dpState.collab || (dpState.collab !== 'ALL' && !collabCounts[dpState.collab])) {
+      dpState.collab = (equippedDeck && equippedDeck.collab && collabCounts[equippedDeck.collab]) ? equippedDeck.collab : collabOrder[0];
+    }
+    const activeCollab = dpState.collab;
+    const activeColor = dpState.color || 'ALL';
+    const activeCollabMeta = COLLAB_SHOWCASE_META[activeCollab] || COLLAB_SHOWCASE_META['ALL'];
+
+    // Filter decks by active collab + active color
+    const collabFiltered = pool.filter(function (d) {
+      if (activeCollab !== 'ALL' && (d.collab || 'Magic 2015') !== activeCollab) return false;
+      return true;
+    });
+
+    // Color counts inside active Collab!
+    const colorCounts = { ALL: collabFiltered.length, W: 0, U: 0, B: 0, R: 0, G: 0, MULTI: 0 };
+    collabFiltered.forEach(function (d) {
+      const b = getDeckColorBucket(d);
+      colorCounts[b] = (colorCounts[b] || 0) + 1;
+    });
+
+    const visibleDecks = collabFiltered.filter(function (d) {
+      if (activeColor === 'ALL') return true;
+      if (activeColor === 'MULTI') return getDeckColorBucket(d) === 'MULTI';
+      return (d.colors || []).indexOf(activeColor) !== -1;
+    });
+
+    // Separate Mono-Color Elemental Pillars (W -> U -> B -> R -> G) vs Multicolor/Legendary Signature Decks
+    const colorOrder = { W: 1, U: 2, B: 3, R: 4, G: 5, MULTI: 6 };
+    const monoDecks = visibleDecks
+      .filter(function (d) { return getDeckColorBucket(d) !== 'MULTI'; })
+      .sort(function (a, b) { return (colorOrder[getDeckColorBucket(a)] || 9) - (colorOrder[getDeckColorBucket(b)] || 9); });
+    const multiDecks = visibleDecks.filter(function (d) { return getDeckColorBucket(d) === 'MULTI'; });
+
+    const returnLabel = dpState.returnLabel || 'VOLTAR AO CAPÍTULO';
+
+    // Left Rail: Collab Selector Cards
+    const collabRailHtml = collabOrder.map(function (c) {
+      const meta = COLLAB_SHOWCASE_META[c] || { label: c, sub: '', theme: 'gold', hero: 'cloud-ex-soldier' };
+      const active = activeCollab === c;
+      const art = cardArt(meta.hero);
+      return (
+        '<button class="dp-collab-tile' + (active ? ' active' : '') + '" data-dp-collab="' + esc(c) + '" data-theme="' + meta.theme + '">' +
+          '<div class="dp-ct-bg" style="background-image:url(\'' + art + '\');"></div>' +
+          '<div class="dp-ct-scrim"></div>' +
+          '<div class="dp-ct-ico">' + ic(COLLAB_ICONS[c] || 'magic-portal') + '</div>' +
+          '<div class="dp-ct-info">' +
+            '<strong>' + esc(meta.label) + '</strong>' +
+            '<span>' + esc(meta.sub) + '</span>' +
+          '</div>' +
+          '<em class="dp-ct-count">' + (collabCounts[c] || 0) + '</em>' +
+        '</button>'
+      );
+    }).join('');
+
+    // Top Mana Color Wheel Bar
+    const colorTabs = [
+      { id: 'ALL', label: 'Todas as Cores', pip: null, count: colorCounts.ALL },
+      { id: 'W', label: 'Branco', pip: 'W', count: colorCounts.W },
+      { id: 'U', label: 'Azul', pip: 'U', count: colorCounts.U },
+      { id: 'B', label: 'Preto', pip: 'B', count: colorCounts.B },
+      { id: 'R', label: 'Vermelho', pip: 'R', count: colorCounts.R },
+      { id: 'G', label: 'Verde', pip: 'G', count: colorCounts.G },
+      { id: 'MULTI', label: 'Multicor', pip: null, count: colorCounts.MULTI }
+    ].filter(function (t) { return t.id === 'ALL' || t.count > 0 || ['W', 'U', 'B', 'R', 'G'].indexOf(t.id) !== -1; });
+
+    const colorBarHtml = colorTabs.map(function (t) {
+      const mMeta = MANA_PILLAR_META[t.id];
+      const style = mMeta ? ('style="--orb-c:' + mMeta.accent + ';"') : '';
+      return (
+        '<button class="dp-mana-tab' + (activeColor === t.id ? ' active' : '') + '" data-dp-color="' + t.id + '" ' + style + '>' +
+          (t.pip ? MtgGame.manaImg(t.pip, 'inline') : ic(t.id === 'MULTI' ? 'crown' : 'star-formation')) +
+          '<span>' + esc(t.label) + '</span>' +
+          '<em>' + (t.id === 'ALL' ? collabFiltered.length : (t.id === 'MULTI' ? colorCounts.MULTI : collabFiltered.filter(function (d) { return (d.colors || []).indexOf(t.id) !== -1; }).length)) + '</em>' +
+        '</button>'
+      );
+    }).join('');
+
+    let stageContentHtml = '';
+    if (visibleDecks.length === 0) {
+      stageContentHtml =
+        '<div class="dp-empty-state">' +
+          ic('magnifying-glass') +
+          '<h4>Nenhum grimório desta cor em ' + esc(activeCollabMeta.label) + '</h4>' +
+          '<p>Experimente selecionar "Todas as Cores" ou escolher outra Collab ao lado.</p>' +
+          '<button class="btn btn-gold" data-dp-color="ALL">Mostrar Todas as Cores de ' + esc(activeCollabMeta.label) + '</button>' +
+        '</div>';
+    } else {
+      if (monoDecks.length > 0) {
+        stageContentHtml +=
+          '<div class="dp-section-block">' +
+            '<div class="dp-section-head">' +
+              '<span class="dp-sec-title">' + ic('star-formation') + ' GRIMÓRIOS POR COR DE MANA — ' + esc(activeCollabMeta.label).toUpperCase() + '</span>' +
+              '<span class="dp-sec-sub">1 deck dedicado para cada identidade elemental (Branco · Azul · Preto · Vermelho · Verde)</span>' +
+            '</div>' +
+            '<div class="dp-pillars-grid">' +
+              monoDecks.map(function (d) { return renderColorPillarDeckCard(d, selectedId, isDeckUnlocked(d), isCmd); }).join('') +
+            '</div>' +
+          '</div>';
+      }
+      if (multiDecks.length > 0) {
+        stageContentHtml +=
+          '<div class="dp-section-block">' +
+            '<div class="dp-section-head">' +
+              '<span class="dp-sec-title">' + ic('crown') + (isCmd ? ' COMANDANTES LENDÁRIOS — ' : ' GRIMÓRIOS MULTICORES &amp; LENDÁRIOS — ') + esc(activeCollabMeta.label).toUpperCase() + '</span>' +
+              '<span class="dp-sec-sub">Decks assinatura que combinam múltiplas cores de mana</span>' +
+            '</div>' +
+            '<div class="dp-pillars-grid multi-grid">' +
+              multiDecks.map(function (d) { return renderColorPillarDeckCard(d, selectedId, isDeckUnlocked(d), isCmd); }).join('') +
+            '</div>' +
+          '</div>';
+      }
+    }
+
+    return (
+      '<div class="container dp-screen-wrap" data-theme="' + activeCollabMeta.theme + '">' +
+        /* ---- TOPBAR DA TELA DE DECKS ---- */
+        '<div class="dp-header-bar">' +
+          '<div class="dp-header-left">' +
+            '<button class="btn btn-gold dp-back-btn" data-dp-back="1">← ' + esc(returnLabel) + '</button>' +
+            '<div class="dp-title-group">' +
+              '<div class="m15-page-kicker">' + ic('blacksmith') + ' CÂMARA DE GRIMÓRIOS · ESCOLHA POR COLLAB &amp; COR</div>' +
+              '<h2 class="section-title">' + esc(dpState.heading || (isCmd ? 'SELECIONE SEU COMANDANTE (40 PV)' : 'SELECIONE SEU GRIMÓRIO (20 PV)')) + '</h2>' +
             '</div>' +
           '</div>' +
 
-          (armoryOpen
-            ? ('<div class="armory-toolbar">' +
-                '<div class="armory-collab-pills">' +
-                  collabOrder.map(function (c) {
-                    const active = collabFilter === c;
-                    const label = c === 'ALL' ? 'Todas Collabs' : c;
-                    return (
-                      '<button class="armory-pill' + (active ? ' active' : '') + '" data-camp-collab="' + esc(c) + '">' +
-                        ic(COLLAB_ICONS[c] || 'magic-portal') +
-                        '<span>' + esc(label) + '</span>' +
-                        '<em>' + (collabCounts[c] || 0) + '</em>' +
-                      '</button>'
-                    );
-                  }).join('') +
-                '</div>' +
+          '<div class="dp-header-right">' +
+            (isCampaignSlot
+              ? ('<div class="armory-format-tabs">' +
+                  '<button class="armory-fmt-tab' + (!isCmd ? ' active' : '') + '" data-dp-mode="standard">' + ic('crossed-swords') + ' Padrão 20 PV <span>' + allStd.length + '</span></button>' +
+                  '<button class="armory-fmt-tab' + (isCmd ? ' active' : '') + '" data-dp-mode="commander">' + ic('crown') + ' Commander Cap. V <span>' + allCmd.length + '</span></button>' +
+                '</div>')
+              : '') +
+            (equippedDeck
+              ? ('<div class="dp-current-chip">' +
+                  '<span>ATUAL:</span><strong>' + esc(equippedDeck.name) + '</strong>' +
+                '</div>')
+              : '') +
+          '</div>' +
+        '</div>' +
 
-                '<div class="armory-subfilters">' +
-                  '<div class="armory-mana-orbs">' +
-                    '<button class="mana-filter-orb' + (colorFilter === 'ALL' ? ' active' : '') + '" data-camp-color="ALL" title="Todas as cores">TODAS</button>' +
-                    ['W', 'U', 'B', 'R', 'G'].map(function (m) {
-                      const cname = MtgGame.MANA_COLORS[m] ? MtgGame.MANA_COLORS[m].name : m;
-                      return (
-                        '<button class="mana-filter-orb' + (colorFilter === m ? ' active' : '') + '" data-camp-color="' + m + '" title="Filtrar por ' + esc(cname) + '">' +
-                          MtgGame.manaImg(m, 'inline') + '<span>' + esc(cname) + '</span>' +
-                        '</button>'
-                      );
-                    }).join('') +
-                  '</div>' +
-                  '<div class="armory-search-wrap">' +
-                    ic('magnifying-glass') +
-                    '<input type="text" id="camp-deck-search" class="armory-search-input" placeholder="Buscar deck, personagem ou estratégia..." value="' + esc(campState.search || '') + '"/>' +
-                    ((collabFilter !== 'ALL' || colorFilter !== 'ALL' || searchQ)
-                      ? '<button class="armory-clear-btn" data-camp-clear-filters="1" title="Limpar filtros">Limpar</button>'
-                      : '') +
+        /* ---- LAYOUT PRINCIPAL: COLUNA DE COLLABS À ESQUERDA + PALCO DE CORES À DIREITA ---- */
+        '<div class="dp-body-layout">' +
+          '<aside class="dp-collab-rail" aria-label="Filtrar por Collab">' +
+            '<div class="dp-rail-label">1. ESCOLHA A COLLAB</div>' +
+            '<div class="dp-rail-list">' + collabRailHtml + '</div>' +
+          '</aside>' +
+
+          '<section class="dp-stage-main">' +
+            '<div class="dp-collab-banner">' +
+              '<div class="dp-cb-bg" style="background-image:url(\'' + cardArt(activeCollabMeta.hero) + '\');"></div>' +
+              '<div class="dp-cb-scrim"></div>' +
+              '<div class="dp-cb-content">' +
+                '<div class="dp-cb-title">' +
+                  '<span class="dp-cb-ico">' + ic(COLLAB_ICONS[activeCollab] || 'magic-portal') + '</span>' +
+                  '<div>' +
+                    '<h3>' + esc(activeCollabMeta.label) + '</h3>' +
+                    '<p>' + esc(activeCollabMeta.sub) + ' — escolha abaixo pela cor de mana desejada</p>' +
                   '</div>' +
                 '</div>' +
+                '<div class="dp-mana-bar-wrap">' +
+                  '<div class="dp-rail-label" style="margin-bottom:6px;">2. FILTRAR POR COR DE MANA</div>' +
+                  '<div class="dp-mana-tabs">' + colorBarHtml + '</div>' +
+                '</div>' +
               '</div>' +
+            '</div>' +
 
-              '<div class="armory-results-meta">' +
-                '<span>Exibindo <strong>' + filteredDecks.length + '</strong> de ' + rawPool.length + ' grimórios ' + (armoryIsCmd ? 'Commander' : 'Padrão') + '</span>' +
-                '<span>Clique em um grimório para equipá-lo imediatamente no palco acima</span>' +
-              '</div>' +
-
-              '<div class="armory-deck-grid">' + armoryCardsHtml + '</div>')
-            : '') +
-        '</section>' +
+            stageContentHtml +
+          '</section>' +
+        '</div>' +
       '</div>'
     );
   }
@@ -887,6 +1119,7 @@
   MtgGame.Screens = {
     renderHome: function (app) { return MtgGame.HomeView.render(app); },
     renderCampaign: renderCampaign,
+    renderDeckPicker: renderDeckPicker,
     renderSkirmish: renderSkirmish,
     renderCommander: renderCommander,
     renderCollabs: renderCollabs,
