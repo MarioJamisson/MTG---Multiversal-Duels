@@ -85,7 +85,7 @@
       const freeEquip = p.battlefield.find(function (perm) {
         const d = getCardDef(perm);
         if (!d || d.type !== 'Equipment' || perm.equippedToUid) return false;
-        const eqCost = d.effect && d.effect.equipCost !== undefined ? d.effect.equipCost : 2;
+        const eqCost = Engine.getEffectiveEquipCost ? Engine.getEffectiveEquipCost(state, botIdx, d) : (d.effect && d.effect.equipCost !== undefined ? d.effect.equipCost : 2);
         return Engine.canAffordCost(state, botIdx, { generic: eqCost });
       });
       if (freeEquip) {
@@ -163,7 +163,7 @@
       if (!def || def.type !== 'Instant') continue;
       if (!Engine.canCastCardNow(state, botIdx, def, false)) continue;
       const k = def.effect && def.effect.kind;
-      if (k === 'destroy' || k === 'exile' || k === 'damage' || k === 'counterOrBounce' || k === 'bounceAllOpp') {
+      if (k === 'destroy' || k === 'exile' || k === 'damage' || k === 'counterOrBounce' || k === 'bounceAllOpp' || k === 'fog') {
         return { inst: inst, def: def };
       }
     }
@@ -199,7 +199,7 @@
       return { type: 'player', ownerIdx: oppIdx };
     }
 
-    if (ef.kind === 'destroy' || ef.kind === 'exile' || ef.kind === 'counterOrBounce') {
+    if (ef.kind === 'destroy' || ef.kind === 'exile' || ef.kind === 'counterOrBounce' || ef.kind === 'curseAura' || ef.kind === 'bite') {
       if (candidates.length === 0) return null;
       candidates.sort(function (a, b) {
         const aAtk = atkUids.indexOf(a.uid) !== -1 ? 4 : 0;
@@ -211,7 +211,7 @@
       return { type: 'creature', ownerIdx: oppIdx, uid: candidates[0].uid };
     }
 
-    if (ef.kind === 'pump') {
+    if (ef.kind === 'pump' || ef.kind === 'allyAura' || ef.kind === 'flicker') {
       const allies = state.players[botIdx].battlefield.filter(function (x) {
         const d = getCardDef(x);
         return d && d.type === 'Creature';
@@ -253,10 +253,27 @@
       if (def.type === 'Equipment') {
         score += myCreatures.length > 0 ? 20 : 2;
       }
-      if (ef.kind === 'destroy' || ef.kind === 'exile') {
+      if (ef.kind === 'destroy' || ef.kind === 'exile' || ef.kind === 'curseAura') {
         target = pickInstantTarget(state, botIdx, oppIdx, def);
         if (!target) continue; // Don't waste removal with no enemy creatures
         score += 30 + (personality === 'control' ? 15 : 0);
+      }
+      if (ef.kind === 'bite') {
+        if (myCreatures.length === 0 || oppCreatures.length === 0) continue;
+        target = pickInstantTarget(state, botIdx, oppIdx, def);
+        if (!target) continue;
+        score += 32;
+      }
+      if (ef.kind === 'allyAura') {
+        if (myCreatures.length === 0) continue;
+        target = pickInstantTarget(state, botIdx, oppIdx, def);
+        score += 24;
+      }
+      if (ef.kind === 'fog') {
+        continue; // Save fog for combat defense!
+      }
+      if (ef.kind === 'tutor') {
+        score += 26;
       }
       if (ef.kind === 'wipe') {
         if (ef.oneSided) {

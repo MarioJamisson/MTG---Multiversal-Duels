@@ -871,7 +871,7 @@
     },
     "typeLinePt": "Terreno",
     "keywordsPt": [],
-    "oraclePt": "{T}: Adiciona 1 mana de qualquer cor à sua reserva."
+    "oraclePt": "{T}: Adiciona 1 mana de qualquer cor à sua reserva.\n• {T}, Sacrificar: Busca 1 terreno(s)."
   },
   {
     "id": "basim-ibn-ishaq",
@@ -915,8 +915,10 @@
     "effect": {
       "kind": "creature",
       "onCastSpell": {
+        "onlyHistoric": true,
+        "oncePerTurn": true,
         "draw": 1,
-        "onlyNoncreature": true
+        "unblockableSelf": true
       },
       "onCombatDamage": {
         "buffSelf": [
@@ -927,7 +929,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Ao causar dano de combate a um jogador: coloca marcador +1/+1 nesta criatura.\nSempre que você conjurar uma mágica histórica: compre 1 carta; torna-se imbloqueável neste turno."
   },
   {
     "id": "desmond-miles",
@@ -969,13 +971,17 @@
     "img": "https://cards.scryfall.io/normal/front/c/9/c9523cd1-c3cf-4745-af09-77c1a83ac86f.jpg?1783910981",
     "art": "https://cards.scryfall.io/art_crop/front/c/9/c9523cd1-c3cf-4745-af09-77c1a83ac86f.jpg?1783910981",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCombatDamage": {
+        "millSelf": 2,
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino",
     "keywordsPt": [
       "Ameaçar"
     ],
-    "oraclePt": "Ameaçar."
+    "oraclePt": "Ameaçar.\nDesmond Miles recebe +1/+0 para cada outra criatura aliada em campo e no seu cemitério.\nAo causar dano de combate ao oponente: tritura 2 cartas e compra 1 carta."
   },
   {
     "id": "evie-frye",
@@ -1032,7 +1038,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/1)."
+    "oraclePt": "Ao entrar no campo: compre 1 carta.\n• {1}, {T}: Compra 1 carta(s)."
   },
   {
     "id": "ezio-auditore-da-firenze",
@@ -1079,7 +1085,7 @@
     "art": "https://cards.scryfall.io/art_crop/front/d/a/dae9ee75-30b8-4e24-af8b-031c816d3221.jpg?1783910980",
     "effect": {
       "kind": "creature",
-      "onAttack": {
+      "onCombatDamage": {
         "drain": 2,
         "draw": 1
       }
@@ -1088,7 +1094,7 @@
     "keywordsPt": [
       "Ameaçar"
     ],
-    "oraclePt": "Ameaçar.\nAo atacar: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV); compre 1 carta."
+    "oraclePt": "Ameaçar.\nAo causar dano de combate a um jogador: drena 2 PV do oponente; compre 1 carta."
   },
   {
     "id": "senu-keen-eyed-protector",
@@ -1131,14 +1137,25 @@
     "img": "https://cards.scryfall.io/normal/front/5/6/5671a03d-0858-41e7-976c-60825c29af04.jpg?1783910987",
     "art": "https://cards.scryfall.io/art_crop/front/5/6/5671a03d-0858-41e7-976c-60825c29af04.jpg?1783910987",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{T}: Ganhar +2 PV e comprar 1 carta",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "heal": 2,
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Ave Batedor",
     "keywordsPt": [
       "Voar",
       "Vigilância"
     ],
-    "oraclePt": "Voar, Vigilância."
+    "oraclePt": "Voar, Vigilância.\n• {T}: Ganhar +2 PV e comprar 1 carta."
   },
   {
     "id": "alta-r-ibn-la-ahad",
@@ -1204,7 +1221,7 @@
     "keywordsPt": [
       "Iniciativa"
     ],
-    "oraclePt": "Iniciativa.\nAo atacar: causa 2 de dano ao oponente."
+    "oraclePt": "Iniciativa.\nAo atacar: causa 1 de dano ao oponente; cria 1 ficha Assassino 2/2 com Ímpeto, Ameaçar."
   },
   {
     "id": "kassandra-eagle-bearer",
@@ -1249,8 +1266,9 @@
     "art": "https://cards.scryfall.io/art_crop/front/e/1/e127a40c-90c8-4c2d-aff4-daab1c56a4c5.jpg?1783910970",
     "effect": {
       "kind": "creature",
-      "onAttack": {
-        "damageOpp": 2
+      "etb": {
+        "tutor": "spear",
+        "tutorToBattlefield": true
       },
       "onTeamCombatDamage": {
         "draw": 1
@@ -1260,7 +1278,7 @@
     "keywordsPt": [
       "Ímpeto"
     ],
-    "oraclePt": "Ímpeto.\nAo atacar: causa 2 de dano ao oponente."
+    "oraclePt": "Ímpeto.\nAo entrar no campo: busca A Lança de Leônidas (Equipamento) no grimório e coloca no campo.\nSempre que uma criatura sua causar dano de combate ao oponente: compre 1 carta."
   },
   {
     "id": "leonardo-da-vinci",
@@ -1301,20 +1319,44 @@
     "art": "https://cards.scryfall.io/art_crop/front/2/8/283d04a5-3639-42de-b940-ffa7e609e527.jpg?1783910982",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "token": {
-          "name": "Cópia de Leonardo da Vi",
-          "power": 3,
-          "toughness": 3,
-          "count": 1,
-          "keywords": [],
-          "color": "#38bdf8"
+      "activated": [
+        {
+          "label": "{3}, {T}: Comprar 1, descartar 1 e criar Tóptero 1/1 Voar",
+          "cost": 3,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "loot": [
+            1,
+            1
+          ],
+          "token": {
+            "name": "Tóptero",
+            "power": 1,
+            "toughness": 1,
+            "keywords": [
+              "Flying"
+            ],
+            "count": 1,
+            "color": "#38bdf8"
+          }
+        },
+        {
+          "label": "{5}: Aliados recebem +2/+2 até o fim do turno",
+          "cost": 5,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "tempBuffTeam": [
+            2,
+            2
+          ]
         }
-      }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Artífice",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "• {3}, {T}: Comprar 1, descartar 1 e criar Tóptero 1/1 Voar.\n• {5}: Aliados recebem +2/+2 até o fim do turno."
   },
   {
     "id": "alexios-deimos-of-kosmos",
@@ -1356,13 +1398,22 @@
     "img": "https://cards.scryfall.io/normal/front/e/8/e81b94b2-4052-4686-a788-9baf0fa0f81a.jpg?1783910980",
     "art": "https://cards.scryfall.io/art_crop/front/e/8/e81b94b2-4052-4686-a788-9baf0fa0f81a.jpg?1783910980",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onUpkeep": {
+        "buffSelf": [
+          1,
+          1
+        ],
+        "grantKeywordsSelf": [
+          "Haste"
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Furioso",
     "keywordsPt": [
       "Atropelar"
     ],
-    "oraclePt": "Atropelar."
+    "oraclePt": "Atropelar.\nNo início do seu turno: coloca marcador +1/+1 nesta criatura; concede Ímpeto até o final do turno."
   },
   {
     "id": "haytham-kenway",
@@ -1407,11 +1458,17 @@
       "kind": "creature",
       "etb": {
         "exileOpp": true
+      },
+      "staticBuff": {
+        "excludeSelf": true,
+        "subtype": "knight",
+        "teamPower": 2,
+        "teamToughness": 2
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Cavaleiro",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "Outras criaturas do tipo knight recebem +2/+2.\nAo entrar no campo: exila a permanente inimiga alvo."
   },
   {
     "id": "layla-hassan",
@@ -1455,14 +1512,17 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "damageOpp": 2
+        "returnFromGrave": "historic"
+      },
+      "onTeamCombatDamage": {
+        "returnFromGrave": "historic"
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino",
     "keywordsPt": [
       "Iniciativa"
     ],
-    "oraclePt": "Iniciativa.\nAo entrar no campo: causa 2 de dano ao oponente."
+    "oraclePt": "Iniciativa.\nAo entrar no campo: retorna um card histórico (Artefato, Lendário ou Saga) do seu cemitério para a sua mão.\nSempre que uma criatura sua causar dano de combate ao oponente: retorna um card histórico (Artefato, Lendário ou Saga) do seu cemitério para a sua mão."
   },
   {
     "id": "roshan-hidden-magister",
@@ -1502,11 +1562,19 @@
     "img": "https://cards.scryfall.io/normal/front/e/b/eb17e6aa-8be5-40ea-a627-783c478c8eda.jpg?1783910981",
     "art": "https://cards.scryfall.io/art_crop/front/e/b/eb17e6aa-8be5-40ea-a627-783c478c8eda.jpg?1783910981",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "staticBuff": {
+        "excludeSelf": true,
+        "teamPower": 1,
+        "teamToughness": 0,
+        "teamKeywords": [
+          "Menace"
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (4/4)."
+    "oraclePt": "Outras criaturas que você controla recebem +1/+0 e têm Ameaçar."
   },
   {
     "id": "edward-kenway",
@@ -1551,16 +1619,13 @@
     "art": "https://cards.scryfall.io/art_crop/front/9/4/9472be1e-388c-45fe-a18d-35b2cb12dc5f.jpg?1783910971",
     "effect": {
       "kind": "creature",
-      "onUpkeep": {
-        "token": {
-          "tokenKind": "treasure",
-          "count": 1
-        }
+      "onEndStep": {
+        "edwardTreasures": true
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Assassino Pirata",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (5/5)."
+    "oraclePt": "No início da sua etapa final: cria 1 ficha de Tesouro para cada criatura virada que você controla."
   },
   {
     "id": "eivor-battle-ready",
@@ -1660,11 +1725,7 @@
     "art": "https://cards.scryfall.io/art_crop/front/b/b/bbdc8019-9b5e-4d9a-a09b-2a14f41ddfe1.jpg?1783910897",
     "effect": {
       "kind": "creature",
-      "onAttack": {
-        "drain": 2,
-        "draw": 1
-      },
-      "onCombatDamage": {
+      "onTeamCombatDamage": {
         "draw": 1
       }
     },
@@ -1672,7 +1733,7 @@
     "keywordsPt": [
       "Toque Mortífero"
     ],
-    "oraclePt": "Toque Mortífero.\nAo atacar: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV); compre 1 carta."
+    "oraclePt": "Toque Mortífero.\nSempre que uma criatura sua causar dano de combate ao oponente: compre 1 carta."
   },
   {
     "id": "surtr-fiery-j-tun",
@@ -1724,7 +1785,7 @@
     "keywordsPt": [
       "Atropelar"
     ],
-    "oraclePt": "Atropelar."
+    "oraclePt": "Atropelar.\nSempre que você conjurar uma mágica de artefato: causa 3 de dano ao oponente."
   },
   {
     "id": "eivor-wolf-kissed",
@@ -1822,9 +1883,18 @@
     "art": "https://cards.scryfall.io/art_crop/front/b/2/b2e46695-7bd3-448c-a5ea-6d544943ec5f.jpg?1783914668",
     "effect": {
       "kind": "creature",
+      "staticBuff": {
+        "excludeSelf": true,
+        "legendaryOnly": true,
+        "teamPower": 0,
+        "teamToughness": 0,
+        "teamKeywords": [
+          "Ward"
+        ]
+      },
       "activated": [
         {
-          "label": "{2}, {T}: Imbloqueável neste turno",
+          "label": "{2}, {T}: Criatura aliada fica imbloqueável neste turno",
           "cost": 2,
           "tap": true,
           "sacSelf": false,
@@ -1835,7 +1905,7 @@
     },
     "typeLinePt": "Criatura Artefato Lendária — Robô Cão",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/1)."
+    "oraclePt": "Criaturas lendárias que você controla têm Salvaguarda.\n• {2}, {T}: Criatura aliada fica imbloqueável neste turno."
   },
   {
     "id": "astrid-peth",
@@ -1891,7 +1961,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Ao entrar no campo: cria 1 ficha de Comida.\nAo atacar: cria 1 ficha de Comida."
   },
   {
     "id": "the-thirteenth-doctor",
@@ -1935,15 +2005,18 @@
     "effect": {
       "kind": "creature",
       "onCastSpell": {
-        "buffSelf": [
+        "buffAlly": [
           1,
           1
         ]
+      },
+      "onEndStep": {
+        "untapTeam": true
       }
     },
     "typeLinePt": "Criatura Lendária — Senhor do Tempo Doutor",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Sempre que você conjurar uma mágica: coloca marcador +1/+1 na criatura alvo.\nNo início da sua etapa final: desvira todas as suas criaturas."
   },
   {
     "id": "danny-pink",
@@ -1985,15 +2058,20 @@
     "effect": {
       "kind": "creature",
       "onAttack": {
-        "buffSelf": [
+        "buffAlly": [
           1,
           1
-        ]
+        ],
+        "anotherOnly": true
+      },
+      "onCounterPlaced": {
+        "oncePerCreatureTurn": true,
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado Conselheiro",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (4/3)."
+    "oraclePt": "Ao atacar: coloca marcador +1/+1 na criatura alvo.\nSempre que marcadores +1/+1 forem colocados em uma criatura sua (1×/turno): compre 1 carta."
   },
   {
     "id": "iraxxa-empress-of-mars",
@@ -2058,7 +2136,7 @@
     "keywordsPt": [
       "Atropelar"
     ],
-    "oraclePt": "Atropelar."
+    "oraclePt": "Atropelar.\nAo atacar: recebe +1/+0 até o final do turno.\nSempre que você conjurar uma mágica: cria 1 ficha Alienígena Guerreiro 2/2."
   },
   {
     "id": "the-second-doctor",
@@ -2103,11 +2181,14 @@
       "kind": "creature",
       "onUpkeep": {
         "draw": 1
+      },
+      "onEndStep": {
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Senhor do Tempo Doutor",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/4)."
+    "oraclePt": "No início do seu turno: compre 1 carta.\nNo início da sua etapa final: compre 1 carta."
   },
   {
     "id": "the-master-multiplied",
@@ -2149,11 +2230,23 @@
     "img": "https://cards.scryfall.io/normal/front/7/f/7f734ca0-91bc-4496-9bd7-2d09415e850f.jpg?1783914628",
     "art": "https://cards.scryfall.io/art_crop/front/7/f/7f734ca0-91bc-4496-9bd7-2d09415e850f.jpg?1783914628",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "token": {
+          "name": "The Master",
+          "power": 4,
+          "toughness": 3,
+          "keywords": [
+            "Haste"
+          ],
+          "count": 1,
+          "color": "#ef4444"
+        }
+      }
     },
     "typeLinePt": "Criatura Lendária — Senhor do Tempo Ladino",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (4/3)."
+    "oraclePt": "Ao atacar: cria 1 ficha The Master 4/3 com Ímpeto."
   },
   {
     "id": "ayula-queen-among-bears",
@@ -2193,11 +2286,18 @@
     "img": "https://cards.scryfall.io/normal/front/b/7/b7af1ee9-525f-4db8-a07b-8a097a321afb.jpg?1783912304",
     "art": "https://cards.scryfall.io/art_crop/front/b/7/b7af1ee9-525f-4db8-a07b-8a097a321afb.jpg?1783912304",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOtherCreatureEtb": {
+        "buffSelf": [
+          2,
+          2
+        ],
+        "fightOpp": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Urso",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Sempre que outra criatura aliada entrar em campo: coloca marcador +2/+2 nesta criatura; luta contra uma criatura inimiga."
   },
   {
     "id": "maccready-lamplight-mayor",
@@ -2247,7 +2347,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Conselheiro",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/3)."
+    "oraclePt": "Ao atacar: você ganha +2 PV; torna-se imbloqueável neste turno."
   },
   {
     "id": "codsworth-handy-helper",
@@ -2287,11 +2387,31 @@
     "img": "https://cards.scryfall.io/normal/front/b/b/bbdfbd21-61b1-4ebd-8d37-bce2a391a7e9.jpg?1783912418",
     "art": "https://cards.scryfall.io/art_crop/front/b/b/bbdfbd21-61b1-4ebd-8d37-bce2a391a7e9.jpg?1783912418",
     "effect": {
-      "kind": "creature"
+      "kind": "manaDork",
+      "color": "W",
+      "amount": 2,
+      "staticBuff": {
+        "commanderOnly": true,
+        "teamPower": 0,
+        "teamToughness": 0,
+        "teamKeywords": [
+          "Ward"
+        ]
+      },
+      "activated": [
+        {
+          "label": "{T}: Equipar Equipamento aliado grátis",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "autoEquipSelf": true
+        }
+      ]
     },
     "typeLinePt": "Criatura Artefato Lendária — Robô",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/3)."
+    "oraclePt": "{T}: Adiciona {W}.\nSeus Comandantes têm Salvaguarda.\n• {T}: Equipar Equipamento aliado grátis."
   },
   {
     "id": "dogmeat-ever-loyal",
@@ -2337,10 +2457,10 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "draw": 1,
-        "heal": 2
+        "millSelf": 5,
+        "returnFromGrave": "auraOrEquipment"
       },
-      "onAttack": {
+      "onTeamAttack": {
         "token": {
           "tokenKind": "junk",
           "count": 1
@@ -2349,7 +2469,7 @@
     },
     "typeLinePt": "Criatura Lendária — Cão",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: você ganha +2 pontos de vida; compre 1 carta."
+    "oraclePt": "Ao entrar no campo: retorna uma Aura ou Equipamento do seu cemitério para a sua mão; tritura 5 cartas.\nSempre que você atacar: cria 1 ficha de Sucata."
   },
   {
     "id": "kellogg-dangerous-mind",
@@ -2407,7 +2527,7 @@
       "Iniciativa",
       "Ímpeto"
     ],
-    "oraclePt": "Iniciativa, Ímpeto."
+    "oraclePt": "Iniciativa, Ímpeto.\nAo atacar: cria 1 ficha de Tesouro."
   },
   {
     "id": "mr-house-president-and-ceo",
@@ -2466,7 +2586,7 @@
     },
     "typeLinePt": "Criatura Artefato Lendária — Humano",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (0/4)."
+    "oraclePt": "Ao entrar no campo: cria 1 ficha Robô 3/3."
   },
   {
     "id": "raul-trouble-shooter",
@@ -2508,11 +2628,21 @@
     "img": "https://cards.scryfall.io/normal/front/3/b/3b73a314-b197-4954-a242-7d9096a406c1.jpg?1783912385",
     "art": "https://cards.scryfall.io/art_crop/front/3/b/3b73a314-b197-4954-a242-7d9096a406c1.jpg?1783912385",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{T}: Ativar efeito",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "millBoth": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Zumbi Mutante Ladino",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/4)."
+    "oraclePt": "• {T}: Ativar efeito."
   },
   {
     "id": "yes-man-personal-securitron",
@@ -2552,11 +2682,31 @@
     "img": "https://cards.scryfall.io/normal/front/8/e/8e2fac8c-a574-4414-ac68-632fc822ddbb.jpg?1783912412",
     "art": "https://cards.scryfall.io/art_crop/front/8/e/8e2fac8c-a574-4414-ac68-632fc822ddbb.jpg?1783912412",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{T}: Comprar 2 cartas",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "draw": 2
+        }
+      ],
+      "onDies": {
+        "token": {
+          "name": "Soldado",
+          "power": 1,
+          "toughness": 1,
+          "count": 2,
+          "tapped": true,
+          "color": "#f8e7b9"
+        }
+      }
     },
     "typeLinePt": "Criatura Artefato Lendária — Robô",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Quando esta permanente morrer: cria 2 fichas Soldado 1/1.\n• {T}: Comprar 2 cartas."
   },
   {
     "id": "caesar-legion-s-emperor",
@@ -2618,7 +2768,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado",
     "keywordsPt": [],
-    "oraclePt": "Ao atacar: causa 2 de dano ao oponente; cria uma ficha Legionario 1/1 com Ímpeto."
+    "oraclePt": "Sempre que você atacar: causa 2 de dano ao oponente; compre 1 carta; cria 2 fichas Soldado 1/1 com Ímpeto."
   },
   {
     "id": "rose-cutthroat-raider",
@@ -2661,7 +2811,8 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/8/f803a510-99fe-467a-be3b-9301497ec7ec.jpg?1783912401",
     "effect": {
       "kind": "creature",
-      "etb": {
+      "onEndStep": {
+        "requireAttacked": true,
         "token": {
           "tokenKind": "junk",
           "count": 1
@@ -2672,7 +2823,7 @@
     "keywordsPt": [
       "Iniciativa"
     ],
-    "oraclePt": "Iniciativa."
+    "oraclePt": "Iniciativa.\nNa etapa final (se você atacou neste turno): cria 1 ficha de Sucata."
   },
   {
     "id": "the-master-transcendent",
@@ -2785,7 +2936,7 @@
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar.\nAo entrar no campo: causa 1 de dano ao oponente; recebe +1/+1 permanente.\nAo atacar: recebe +1/+1 permanente."
+    "oraclePt": "Voar.\nAo entrar no campo: causa 1 de dano ao oponente; coloca marcador +1/+1 nesta criatura.\nAo atacar: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "liberty-prime-recharged",
@@ -2854,7 +3005,7 @@
       "Ímpeto",
       "Atropelar"
     ],
-    "oraclePt": "Vigilância, Ímpeto, Atropelar.\nAo atacar: causa 3 de dano ao oponente."
+    "oraclePt": "Vigilância, Ímpeto, Atropelar.\nAo atacar: causa 3 de dano ao oponente.\n• {2}, {T}: Compra 1 carta(s)."
   },
   {
     "id": "preston-garvey-minuteman",
@@ -2902,12 +3053,9 @@
       "etb": {
         "ramp": 1
       },
-      "onUpkeep": {
-        "token": {
-          "tokenKind": "treasure",
-          "count": 1
-        },
-        "buffTeam": [
+      "onCombatStart": {
+        "untapTeam": true,
+        "buffAlly": [
           1,
           1
         ]
@@ -2915,7 +3063,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: todas as suas criaturas recebem +1/+1; coloca 1 terreno básico no campo de batalha."
+    "oraclePt": "Ao entrar no campo: busca 1 terreno básico para o campo de batalha.\nNo início do combate no seu turno: coloca marcador +1/+1 na criatura alvo; desvira todas as suas criaturas."
   },
   {
     "id": "agent-frank-horrigan",
@@ -2959,13 +3107,19 @@
     "img": "https://cards.scryfall.io/normal/front/9/1/91193a0b-9087-404f-b397-815e29d0fe12.jpg?1783912393",
     "art": "https://cards.scryfall.io/art_crop/front/9/1/91193a0b-9087-404f-b397-815e29d0fe12.jpg?1783912393",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "proliferate": 2
+      },
+      "onAttack": {
+        "proliferate": 2
+      }
     },
     "typeLinePt": "Criatura Lendária — Mutante Guerreiro",
     "keywordsPt": [
       "Atropelar"
     ],
-    "oraclePt": "Atropelar."
+    "oraclePt": "Atropelar.\nAo entrar no campo: prolifera 2 vezes.\nAo atacar: prolifera 2 vezes."
   },
   {
     "id": "cecil-dark-knight",
@@ -3010,14 +3164,21 @@
     "img": "https://cards.scryfall.io/normal/front/0/2/026e7167-d665-43d0-a51e-8df2d68cdb5e.jpg?1783906631",
     "art": "https://cards.scryfall.io/art_crop/front/0/2/026e7167-d665-43d0-a51e-8df2d68cdb5e.jpg?1783906631",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCombatDamage": {
+        "lifeLoss": 1,
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Cavaleiro",
     "keywordsPt": [
       "Vínculo com a Vida",
       "Toque Mortífero"
     ],
-    "oraclePt": "Vínculo com a Vida, Toque Mortífero."
+    "oraclePt": "Vínculo com a Vida, Toque Mortífero.\nAo causar dano de combate a um jogador: você perde 1 PV; coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "zack-fair",
@@ -3058,13 +3219,18 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/2/f21f9161-5945-40da-8da0-446f6a4a1c23.jpg?1783906640",
     "effect": {
       "kind": "creature",
+      "entersWithCounters": 1,
       "activated": [
         {
-          "label": "{1}: Ganha Indestructible",
+          "label": "{1}, Sacrificar: Aliado recebe +1/+1 e Indestrutível",
           "cost": 1,
           "tap": false,
-          "sacSelf": false,
-          "oncePerTurn": true,
+          "sacSelf": true,
+          "oncePerTurn": false,
+          "buffAlly": [
+            1,
+            1
+          ],
           "grantKeywordsSelf": [
             "Indestructible"
           ]
@@ -3073,7 +3239,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (0/1)."
+    "oraclePt": "Entra no campo de batalha com 1 marcador(es) +1/+1.\n• {1}, Sacrificar: Aliado recebe +1/+1 e Indestrutível."
   },
   {
     "id": "bugenhagen-wise-elder",
@@ -3115,7 +3281,9 @@
     "img": "https://cards.scryfall.io/normal/front/9/9/99155fae-507a-4eab-918a-bdee021e2262.jpg?1783906352",
     "art": "https://cards.scryfall.io/art_crop/front/9/9/99155fae-507a-4eab-918a-bdee021e2262.jpg?1783906352",
     "effect": {
-      "kind": "creature",
+      "kind": "manaDork",
+      "color": "ANY",
+      "amount": 1,
       "onUpkeep": {
         "draw": 1
       }
@@ -3124,7 +3292,7 @@
     "keywordsPt": [
       "Alcance"
     ],
-    "oraclePt": "Alcance."
+    "oraclePt": "Alcance.\n{T}: Adiciona 1 mana de qualquer cor.\nNo início do seu turno: compre 1 carta."
   },
   {
     "id": "cid-freeflier-pilot",
@@ -3164,11 +3332,28 @@
     "img": "https://cards.scryfall.io/normal/front/a/f/afa9e3e6-a633-46ad-b52a-48574b2f3d07.jpg?1783906369",
     "art": "https://cards.scryfall.io/art_crop/front/a/f/afa9e3e6-a633-46ad-b52a-48574b2f3d07.jpg?1783906369",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "yourTurnKeywords": [
+        "Flying"
+      ],
+      "costReduction": {
+        "equipment": true,
+        "amount": 1
+      },
+      "activated": [
+        {
+          "label": "{2}, {T}: Recuperar Equipamento do cemitério para a mão",
+          "cost": 2,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "returnFromGrave": "equipment"
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Guerreiro Piloto",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Mágicas de Equipamento e Veículo custam {1} a menos para conjurar.\n• {2}, {T}: Recuperar Equipamento do cemitério para a mão."
   },
   {
     "id": "cloud-midgar-mercenary",
@@ -3210,16 +3395,12 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "draw": 1,
-        "buffSelf": [
-          1,
-          1
-        ]
+        "tutor": "equipment"
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado Mercenário",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: compre 1 carta; recebe +1/+1 permanente."
+    "oraclePt": "Ao entrar no campo: busca um card de Equipamento no grimório para a sua mão."
   },
   {
     "id": "tataru-taru",
@@ -3261,7 +3442,9 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "draw": 1,
+        "draw": 1
+      },
+      "onOppExtraDraw": {
         "token": {
           "tokenKind": "treasure",
           "count": 1
@@ -3270,7 +3453,7 @@
     },
     "typeLinePt": "Criatura Lendária — Anão Conselheiro",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: compre 1 carta."
+    "oraclePt": "Ao entrar no campo: compre 1 carta.\nSempre que o oponente comprar cartas extras: cria 1 ficha de Tesouro."
   },
   {
     "id": "tifa-lockhart",
@@ -3313,18 +3496,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/b/fb781323-2746-405d-a9b2-e778c037a6e9.jpg?1783906580",
     "effect": {
       "kind": "creature",
-      "onAttack": {
-        "buffSelf": [
-          2,
-          0
-        ]
+      "onLandfall": {
+        "doublePowerTemp": true
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Monge",
     "keywordsPt": [
       "Atropelar"
     ],
-    "oraclePt": "Atropelar.\nAo atacar: recebe +2/+0 permanente.\nAterrissagem: Sempre que você baixar um terreno, Tifa recebe +2/+0 até o final do turno."
+    "oraclePt": "Atropelar.\nAterrissagem (ao baixar terreno): dobra o poder desta criatura até o final do turno."
   },
   {
     "id": "aerith-gainsborough",
@@ -3367,11 +3547,16 @@
     "art": "https://cards.scryfall.io/art_crop/front/e/8/e86328b6-ded2-41df-8b6e-4a770e7b171e.jpg?1783906655",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "heal": 3,
-        "buffTeam": [
+      "onLifeGain": {
+        "buffSelf": [
           1,
           1
+        ]
+      },
+      "onDies": {
+        "buffTeam": [
+          2,
+          2
         ]
       }
     },
@@ -3379,7 +3564,7 @@
     "keywordsPt": [
       "Vínculo com a Vida"
     ],
-    "oraclePt": "Vínculo com a Vida.\nAo entrar no campo: você ganha +3 pontos de vida; todas as suas criaturas recebem +1/+1."
+    "oraclePt": "Vínculo com a Vida.\nSempre que você ganhar vida: coloca marcador +1/+1 nesta criatura.\nQuando esta permanente morrer: coloca marcador +2/+2 em todas as suas criaturas."
   },
   {
     "id": "lightning-army-of-one",
@@ -3498,7 +3683,7 @@
       "Ameaçar",
       "Vínculo com a Vida"
     ],
-    "oraclePt": "Voar, Ameaçar, Vínculo com a Vida.\nAo entrar no campo: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV).\nAo atacar: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV); enfraquece a criatura inimiga mais forte em -1/-1."
+    "oraclePt": "Voar, Ameaçar, Vínculo com a Vida.\nAo entrar no campo: drena 2 PV do oponente.\nAo atacar: drena 2 PV do oponente; coloca -1/-1 na maior criatura inimiga.\nSempre que outra criatura morrer: drena 1 PV do oponente."
   },
   {
     "id": "terra-herald-of-hope",
@@ -3545,11 +3730,14 @@
       "kind": "creature",
       "etb": {
         "reanimateOrDraw": true
+      },
+      "onCombatStart": {
+        "millSelf": 2
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Mago Guerreiro",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: reanima uma criatura do cemitério (ou compra 1 carta)."
+    "oraclePt": "Ao entrar no campo: reanima uma criatura do cemitério (ou compra 1 carta).\nNo início do combate no seu turno: tritura 2 cartas."
   },
   {
     "id": "tidus-yuna-s-guardian",
@@ -3602,12 +3790,13 @@
         "draw": 1
       },
       "onTeamCombatDamage": {
-        "draw": 1
+        "draw": 1,
+        "proliferate": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Guerreiro",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: compre 1 carta; todas as suas criaturas recebem +1/+1."
+    "oraclePt": "Ao entrar no campo: compre 1 carta; coloca marcador +1/+1 em todas as suas criaturas.\nSempre que uma criatura sua causar dano de combate ao oponente: compre 1 carta; prolifera."
   },
   {
     "id": "venat-heart-of-hydaelyn",
@@ -3668,7 +3857,7 @@
     "keywordsPt": [
       "Indestrutível"
     ],
-    "oraclePt": "Indestrutível."
+    "oraclePt": "Indestrutível.\nSempre que você conjurar uma mágica: compre 1 carta.\n• {7}, {T}: Exila criatura inimiga."
   },
   {
     "id": "vivi-ornitier",
@@ -3719,13 +3908,20 @@
           1
         ]
       },
-      "onAttack": {
-        "damageOpp": 1
-      }
+      "activated": [
+        {
+          "label": "{0}: Gerar +2 mana elemental (1× por turno)",
+          "cost": 0,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "bonusMana": 2
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Mago",
     "keywordsPt": [],
-    "oraclePt": "Ao atacar: causa 2 de dano ao oponente; recebe +1/+1 permanente."
+    "oraclePt": "Sempre que você conjurar uma mágica não de criatura: causa 1 de dano ao oponente; coloca marcador +1/+1 nesta criatura.\n• {0}: Gerar +2 mana elemental (1× por turno)."
   },
   {
     "id": "black-waltz-no-3",
@@ -3781,7 +3977,7 @@
       "Toque Mortífero",
       "Voar"
     ],
-    "oraclePt": "Toque Mortífero, Voar."
+    "oraclePt": "Toque Mortífero, Voar.\nSempre que você conjurar uma mágica não de criatura: causa 2 de dano ao oponente."
   },
   {
     "id": "emet-selch-of-the-third-seat",
@@ -3823,11 +4019,15 @@
     "img": "https://cards.scryfall.io/normal/front/d/d/dd3141de-633e-48e3-a89f-a91339f5e882.jpg?1783906347",
     "art": "https://cards.scryfall.io/art_crop/front/d/d/dd3141de-633e-48e3-a89f-a91339f5e882.jpg?1783906347",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOppLoseLife": {
+        "oncePerTurn": true,
+        "recastSpellFromGrave": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Ancião Mago",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/4)."
+    "oraclePt": "Sempre que o oponente perder vida (1× por turno): reconjura gratuitamente uma mágica instantânea ou feitiço do seu cemitério (exilando-a)."
   },
   {
     "id": "gogo-mysterious-mime",
@@ -3867,11 +4067,14 @@
     "img": "https://cards.scryfall.io/normal/front/0/d/0db05dc8-03f8-4ab4-9ca3-2aaaa0099eb4.jpg?1783906356",
     "art": "https://cards.scryfall.io/art_crop/front/0/d/0db05dc8-03f8-4ab4-9ca3-2aaaa0099eb4.jpg?1783906356",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCombatStart": {
+        "gogoMime": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Mago",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "No início do combate no seu turno: copia a força de outro aliado e concede +2/+0 e Ímpeto a ambos."
   },
   {
     "id": "noctis-prince-of-lucis",
@@ -3930,7 +4133,7 @@
     "keywordsPt": [
       "Vínculo com a Vida"
     ],
-    "oraclePt": "Vínculo com a Vida.\nAo entrar no campo: compre 1 carta; recebe +1/+1 permanente."
+    "oraclePt": "Vínculo com a Vida.\nAo entrar no campo: compre 1 carta; coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "squall-seed-mercenary",
@@ -3978,11 +4181,14 @@
         "grantKeywordsSelf": [
           "Double strike"
         ]
+      },
+      "onCombatDamage": {
+        "reanimate": true
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Cavaleiro Mercenário",
     "keywordsPt": [],
-    "oraclePt": "Ao atacar: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV)."
+    "oraclePt": "Ao atacar: drena 2 PV do oponente; concede Golpe Duplo até o final do turno.\nAo causar dano de combate a um jogador: reanima uma criatura do seu cemitério."
   },
   {
     "id": "y-shtola-night-s-blessed",
@@ -4040,13 +4246,16 @@
         "heal": 2,
         "damageOpp": 2,
         "onlyNoncreature": true
+      },
+      "onEndStep": {
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Felino Bruxo",
     "keywordsPt": [
       "Vigilância"
     ],
-    "oraclePt": "Vigilância.\nAo entrar no campo: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV); compre 1 carta."
+    "oraclePt": "Vigilância.\nAo entrar no campo: drena 2 PV do oponente; compre 1 carta.\nSempre que você conjurar uma mágica não de criatura: causa 2 de dano ao oponente; você ganha +2 PV.\nNo início do seu turno: compre 1 carta.\nNo início da sua etapa final: compre 1 carta."
   },
   {
     "id": "cloud-ex-soldier",
@@ -4114,7 +4323,7 @@
     "keywordsPt": [
       "Ímpeto"
     ],
-    "oraclePt": "Ímpeto.\nAo atacar: compre 1 carta; recebe +2/+0 permanente."
+    "oraclePt": "Ímpeto.\nAo entrar no campo: anexa automaticamente um Equipamento que você controla.\nAo atacar: compre 1 carta; recebe +2/+0 até o final do turno.\nAo causar dano de combate a um jogador: cria 2 fichas de Tesouro."
   },
   {
     "id": "kefka-court-mage",
@@ -4211,13 +4420,17 @@
     "img": "https://cards.scryfall.io/normal/front/d/5/d55a4c02-1aa4-454c-9041-84937377a53b.jpg?1785650765",
     "art": "https://cards.scryfall.io/art_crop/front/d/5/d55a4c02-1aa4-454c-9041-84937377a53b.jpg?1785650765",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "bonusMana": 2,
+        "manaColor": "C"
+      }
     },
     "typeLinePt": "Criatura Lendária — Deus",
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar."
+    "oraclePt": "Voar.\nAo atacar: adiciona +2 mana."
   },
   {
     "id": "clive-ifrit-s-dominant",
@@ -4316,7 +4529,7 @@
     },
     "typeLinePt": "Criatura Lendária — Felino Druida",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV); compre 1 carta."
+    "oraclePt": "Ao entrar no campo: drena 2 PV do oponente; compre 1 carta.\nNo início do seu turno: exila a permanente inimiga alvo."
   },
   {
     "id": "gollum-patient-plotter",
@@ -4356,11 +4569,14 @@
     "img": "https://cards.scryfall.io/normal/front/4/d/4ddda7d4-0226-404f-8418-f1f5720dcef8.jpg?1783916308",
     "art": "https://cards.scryfall.io/art_crop/front/4/d/4ddda7d4-0226-404f-8418-f1f5720dcef8.jpg?1783916308",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onDies": {
+        "ringTempts": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Pequenino Horror",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/1)."
+    "oraclePt": "Quando esta permanente morrer: o Anel tenta você."
   },
   {
     "id": "samwise-gamgee",
@@ -4412,7 +4628,7 @@
     },
     "typeLinePt": "Criatura Lendária — Pequenino Camponês",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Sempre que outra criatura aliada entrar em campo: cria 1 ficha de Comida."
   },
   {
     "id": "samwise-the-stouthearted",
@@ -4454,13 +4670,17 @@
     "img": "https://cards.scryfall.io/normal/front/2/1/214c270e-29ca-4d69-bea6-9252ae7707ad.jpg?1783916329",
     "art": "https://cards.scryfall.io/art_crop/front/2/1/214c270e-29ca-4d69-bea6-9252ae7707ad.jpg?1783916329",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "returnFromGrave": "permanent",
+        "ringTempts": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Pequenino Camponês",
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo."
+    "oraclePt": "Lampejo.\nAo entrar no campo: o Anel tenta você; retorna uma permanente do seu cemitério para a sua mão."
   },
   {
     "id": "boromir-warden-of-the-tower",
@@ -4503,18 +4723,25 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/6/f6bc3720-2892-4dda-8f30-079a1ac8e1e2.jpg?1783916338",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "buffTeam": [
-          1,
-          1
-        ]
-      }
+      "activated": [
+        {
+          "label": "Sacrificar Boromir: Aliados ganham Indestrutível e O Anel tenta você",
+          "cost": 0,
+          "tap": false,
+          "sacSelf": true,
+          "oncePerTurn": false,
+          "grantKeywordsTeam": [
+            "Indestructible"
+          ],
+          "ringTempts": true
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado",
     "keywordsPt": [
       "Vigilância"
     ],
-    "oraclePt": "Vigilância.\nAo entrar no campo: todas as suas criaturas recebem +1/+1."
+    "oraclePt": "Vigilância.\n• Sacrificar Boromir: Aliados ganham Indestrutível e O Anel tenta você."
   },
   {
     "id": "aragorn-the-uniter",
@@ -4592,7 +4819,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Noble",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: causa 2 de dano ao oponente; você ganha +2 pontos de vida; cria uma ficha Soldado de Gondor 2/2 com Vigilância."
+    "oraclePt": "Ao entrar no campo: causa 2 de dano ao oponente; você ganha +2 PV; cria 1 ficha Soldado de Gondor 2/2 com Vigilância.\nSempre que você conjurar uma mágica: causa 3 de dano ao oponente; recebe +4/+4 até o final do turno; cria 1 ficha Humano Soldado 1/1."
   },
   {
     "id": "gandalf-friend-of-the-shire",
@@ -4635,19 +4862,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/c/c/cc9cfcc7-be64-4871-8d52-851e43fe3305.jpg?1783916321",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "draw": 1,
-        "buffTeam": [
-          1,
-          1
-        ]
+      "onRingTempts": {
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Avatar Mago",
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo.\nAo entrar no campo: compre 1 carta; todas as suas criaturas recebem +1/+1."
+    "oraclePt": "Lampejo.\nSempre que o Anel tentar você: compre 1 carta."
   },
   {
     "id": "gandalf-the-grey",
@@ -4695,13 +4918,13 @@
       },
       "onCastSpell": {
         "onlyInstantSorcery": true,
-        "damageOpp": 2,
+        "damageOpp": 3,
         "tapOpp": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Avatar Mago",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: compre 1 carta; todas as suas criaturas recebem +1/+1."
+    "oraclePt": "Ao entrar no campo: compre 1 carta.\nSempre que você conjurar uma mágica instantânea ou feitiço: causa 3 de dano ao oponente; vira até 1 criatura inimiga."
   },
   {
     "id": "gandalf-the-white",
@@ -4756,7 +4979,7 @@
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo.\nAo entrar no campo: compre 1 carta; todas as suas criaturas recebem +1/+1."
+    "oraclePt": "Lampejo.\nAo entrar no campo: compre 1 carta; coloca marcador +1/+1 em todas as suas criaturas."
   },
   {
     "id": "sauron-the-dark-lord",
@@ -4804,19 +5027,13 @@
     "art": "https://cards.scryfall.io/art_crop/front/0/3/034e0929-b2c7-4b5f-94f2-8eaf4fb1a2a1.jpg?1783916249",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "token": {
-          "name": "Exército Orc",
-          "power": 3,
-          "toughness": 3,
-          "keywords": [
-            "Menace"
-          ]
-        },
-        "drain": 2
+      "onOppCastSpell": {
+        "amass": 1,
+        "amassName": "Exército Orc"
       },
-      "onAttack": {
-        "drain": 2
+      "onTeamCombatDamage": {
+        "ringTempts": true,
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Avatar Horror",
@@ -4824,7 +5041,7 @@
       "Salvaguarda",
       "Ameaçar"
     ],
-    "oraclePt": "Salvaguarda, Ameaçar.\nAo entrar no campo: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV); cria uma ficha Exército Orc 3/3 com Ameaçar.\nAo atacar: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV)."
+    "oraclePt": "Salvaguarda, Ameaçar.\nSempre que uma criatura sua causar dano de combate ao oponente: compre 1 carta; o Anel tenta você.\nSempre que o oponente conjurar uma mágica: arregimenta Exército Orc 1."
   },
   {
     "id": "the-balrog-durin-s-bane",
@@ -4880,7 +5097,7 @@
     "keywordsPt": [
       "Ímpeto"
     ],
-    "oraclePt": "Ímpeto.\nAo entrar no campo: causa 3 de dano ao oponente."
+    "oraclePt": "Ímpeto.\nAo entrar no campo: causa 3 de dano ao oponente.\nQuando esta permanente morrer: destrói a criatura inimiga alvo."
   },
   {
     "id": "marvin-murderous-mimic",
@@ -4916,11 +5133,25 @@
     "img": "https://cards.scryfall.io/normal/front/4/6/46a46aa9-89d4-4b10-a411-0b98dd870521.jpg?1783909291",
     "art": "https://cards.scryfall.io/art_crop/front/4/6/46a46aa9-89d4-4b10-a411-0b98dd870521.jpg?1783909291",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{2}, {T}: Imitar habilidade aliada (+1/+1 e comprar 1 carta)",
+          "cost": 2,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "buffSelf": [
+            1,
+            1
+          ],
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura Artefato Lendária — Toy",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "• {2}, {T}: Imitar habilidade aliada (+1/+1 e comprar 1 carta)."
   },
   {
     "id": "liberator-urza-s-battlethopter",
@@ -4972,7 +5203,7 @@
       "Voar",
       "Lampejo"
     ],
-    "oraclePt": "Voar, Lampejo."
+    "oraclePt": "Voar, Lampejo.\nSempre que você conjurar uma mágica: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "sai-master-thopterist",
@@ -5028,7 +5259,7 @@
       },
       "activated": [
         {
-          "label": "{2}: Comprar 1 carta",
+          "label": "{2}, {T}: Comprar 1 carta",
           "cost": 2,
           "tap": true,
           "sacSelf": false,
@@ -5038,7 +5269,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Artífice",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/4)."
+    "oraclePt": "Sempre que você conjurar uma mágica de artefato: cria 1 ficha Tóptero 1/1 com Voar.\n• {2}, {T}: Comprar 1 carta."
   },
   {
     "id": "aunt-may",
@@ -5079,16 +5310,14 @@
     "art": "https://cards.scryfall.io/art_crop/front/a/d/ad96343b-baac-428c-8270-fcffbbbe9fb8.jpg?1783905365",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "heal": 2
-      },
       "onOtherCreatureEtb": {
-        "heal": 1
+        "heal": 1,
+        "buffEnteringSpider": true
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Cidadão",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: você ganha +2 pontos de vida."
+    "oraclePt": "Sempre que outra criatura aliada entrar em campo: você ganha +1 PV; se for uma Aranha, coloca um marcador +1/+1 nela."
   },
   {
     "id": "lady-octopus-inspired-inventor",
@@ -5128,11 +5357,28 @@
     "img": "https://cards.scryfall.io/normal/front/8/c/8c5f360b-f9a0-46e0-9e8b-58e5b4b0389e.jpg?1783905354",
     "art": "https://cards.scryfall.io/art_crop/front/8/c/8c5f360b-f9a0-46e0-9e8b-58e5b4b0389e.jpg?1783905354",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onDrawCard": {
+        "buffSelf": [
+          1,
+          1
+        ],
+        "maxPerTurn": 2
+      },
+      "activated": [
+        {
+          "label": "{T}: Conjurar Artefato da mão sem pagar mana (custo ≤ marcadores)",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "cheatArtifactByCounters": true
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Cientista Vilão",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (0/2)."
+    "oraclePt": "Nas suas 2 primeiras compras a cada turno: coloca marcador +1/+1 nesta criatura.\n• {T}: Conjurar Artefato da mão sem pagar mana (custo ≤ marcadores)."
   },
   {
     "id": "hobgoblin-mantled-marauder",
@@ -5175,14 +5421,20 @@
     "img": "https://cards.scryfall.io/normal/front/5/0/50716fe3-7a19-431e-8758-984fc48d714e.jpg?1783905338",
     "art": "https://cards.scryfall.io/art_crop/front/5/0/50716fe3-7a19-431e-8758-984fc48d714e.jpg?1783905338",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onDiscard": {
+        "tempBuffSelf": [
+          2,
+          0
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Goblin Humano Vilão",
     "keywordsPt": [
       "Voar",
       "Ímpeto"
     ],
-    "oraclePt": "Voar, Ímpeto."
+    "oraclePt": "Voar, Ímpeto.\nSempre que você descartar uma carta: recebe +2/+0 até o final do turno."
   },
   {
     "id": "miles-morales",
@@ -5230,26 +5482,35 @@
     "art": "https://cards.scryfall.io/art_crop/front/9/f/9f8b4d9b-208a-4673-a617-5e3edd069c33.jpg?1783905331",
     "effect": {
       "kind": "creature",
-      "onAttack": {
-        "buffSelf": [
-          1,
-          1
-        ],
-        "damageOpp": 1
-      },
       "etb": {
-        "buffSelf": [
+        "buffUpToTwoAllies": [
           1,
           1
         ]
-      }
+      },
+      "activated": [
+        {
+          "label": "{6}: Transformar em Ultimate Spider-Man (+2/+2 e Voar)",
+          "cost": 6,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "buffSelf": [
+            2,
+            2
+          ],
+          "grantKeywordsSelf": [
+            "Flying"
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Cidadão Herói",
     "keywordsPt": [
       "Iniciativa",
       "Ímpeto"
     ],
-    "oraclePt": "Iniciativa, Ímpeto.\nAo atacar: causa 1 de dano ao oponente; recebe +1/+1 permanente."
+    "oraclePt": "Iniciativa, Ímpeto.\nAo entrar no campo: coloca marcador +1/+1 em até duas criaturas aliadas.\n• {6}: Transformar em Ultimate Spider-Man (+2/+2 e Voar)."
   },
   {
     "id": "norman-osborn",
@@ -5309,7 +5570,8 @@
         }
       },
       "onCombatDamage": {
-        "draw": 1
+        "draw": 1,
+        "connive": true
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Cientista Vilão",
@@ -5317,7 +5579,7 @@
       "Voar",
       "Ameaçar"
     ],
-    "oraclePt": "Voar, Ameaçar.\nAo entrar no campo: causa 2 de dano ao oponente; cria uma ficha Bomba-Abóbora 1/1 com Ímpeto."
+    "oraclePt": "Voar, Ameaçar.\nAo entrar no campo: causa 2 de dano ao oponente; cria 1 ficha Bomba-Abóbora 1/1 com Ímpeto.\nAo causar dano de combate a um jogador: compre 1 carta; faz Conluio (compra 1, descarta 1; se não for terreno, recebe marcador +1/+1)."
   },
   {
     "id": "peter-parker",
@@ -5367,22 +5629,39 @@
       "kind": "creature",
       "etb": {
         "token": {
-          "name": "Aranha Herói",
+          "name": "Aranha",
           "power": 2,
-          "toughness": 2,
+          "toughness": 1,
           "keywords": [
             "Reach"
+          ],
+          "count": 1,
+          "color": "#22c55e"
+        }
+      },
+      "activated": [
+        {
+          "label": "{4}: Transformar em Amazing Spider-Man (+2/+2 e Vigilância)",
+          "cost": 4,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "buffSelf": [
+            2,
+            2
+          ],
+          "grantKeywordsSelf": [
+            "Vigilance"
           ]
-        },
-        "tapOpp": 1
-      }
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Cientista Herói",
     "keywordsPt": [
       "Alcance",
       "Vigilância"
     ],
-    "oraclePt": "Alcance, Vigilância.\nAo entrar no campo: cria uma ficha Aranha Herói 2/2 com Alcance; vira até 1 criatura inimiga."
+    "oraclePt": "Alcance, Vigilância.\nAo entrar no campo: cria 1 ficha Aranha 2/1 com Alcance.\n• {4}: Transformar em Amazing Spider-Man (+2/+2 e Vigilância)."
   },
   {
     "id": "spectacular-spider-man",
@@ -5427,13 +5706,24 @@
       "kind": "creature",
       "activated": [
         {
-          "label": "{1}: Ganha Flying",
+          "label": "{1}: Ganha Voar até o fim do turno",
           "cost": 1,
           "tap": false,
           "sacSelf": false,
           "oncePerTurn": true,
           "grantKeywordsSelf": [
             "Flying"
+          ]
+        },
+        {
+          "label": "{1}, Sacrificar: Aliados ganham Resistência à Magia e Indestrutível",
+          "cost": 1,
+          "tap": false,
+          "sacSelf": true,
+          "oncePerTurn": false,
+          "grantKeywordsTeam": [
+            "Hexproof",
+            "Indestructible"
           ]
         }
       ]
@@ -5442,7 +5732,7 @@
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo."
+    "oraclePt": "Lampejo.\n• {1}: Ganha Voar até o fim do turno.\n• {1}, Sacrificar: Aliados ganham Resistência à Magia e Indestrutível."
   },
   {
     "id": "spider-ham-peter-porker",
@@ -5484,16 +5774,20 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "heal": 2,
         "token": {
           "tokenKind": "food",
           "count": 1
         }
+      },
+      "staticBuff": {
+        "excludeSelf": true,
+        "teamPower": 1,
+        "teamToughness": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Aranha Javali Herói",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: você ganha +2 pontos de vida."
+    "oraclePt": "Outras criaturas que você controla recebem +1/+1.\nAo entrar no campo: cria 1 ficha de Comida."
   },
   {
     "id": "spider-man-2099",
@@ -5538,14 +5832,17 @@
     "img": "https://cards.scryfall.io/normal/front/2/a/2a72c7e7-34f5-4cb0-9959-35516e398e49.jpg?1791803585",
     "art": "https://cards.scryfall.io/art_crop/front/2/a/2a72c7e7-34f5-4cb0-9959-35516e398e49.jpg?1791803585",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onEndStep": {
+        "damageOppEqualPower": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [
       "Vigilância",
       "Golpe Duplo"
     ],
-    "oraclePt": "Vigilância, Golpe Duplo."
+    "oraclePt": "Vigilância, Golpe Duplo.\nNo início da sua etapa final: causa dano igual ao seu poder ao oponente."
   },
   {
     "id": "spider-punk",
@@ -5589,7 +5886,7 @@
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/1)."
+    "oraclePt": "Arruaça (Riot) — Spider-Punk e outras Aranhas que você controla entram com um marcador +1/+1 e Ímpeto. O dano de combate não pode ser prevenido."
   },
   {
     "id": "spider-woman-stunning-savior",
@@ -5633,13 +5930,14 @@
     "img": "https://cards.scryfall.io/normal/front/b/c/bc9b2a76-3cce-4fd0-a4ef-932747cb11b2.jpg?1783905310",
     "art": "https://cards.scryfall.io/art_crop/front/b/c/bc9b2a76-3cce-4fd0-a4ef-932747cb11b2.jpg?1783905310",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "oppPermanentsEnterTapped": "all"
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar."
+    "oraclePt": "Voar.\nDisparo de Veneno — Artefatos e criaturas que seus oponentes controlam entram no campo de batalha virados."
   },
   {
     "id": "spiders-man-heroic-horde",
@@ -5681,13 +5979,12 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "heal": 2,
+        "heal": 3,
         "token": {
           "name": "Aranha",
           "power": 2,
           "toughness": 1,
           "count": 2,
-          "tapped": false,
           "keywords": [
             "Reach"
           ],
@@ -5697,7 +5994,7 @@
     },
     "typeLinePt": "Criatura Lendária — Aranha Herói",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: você ganha +2 pontos de vida."
+    "oraclePt": "Ao entrar no campo: você ganha +3 PV; cria 2 fichas Aranha 2/1 com Alcance."
   },
   {
     "id": "agent-venom",
@@ -5742,7 +6039,10 @@
     "effect": {
       "kind": "creature",
       "onOtherDies": {
-        "draw": 1
+        "allyOnly": true,
+        "nontokenOnly": true,
+        "draw": 1,
+        "lifeLoss": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Simbionte Soldado Herói",
@@ -5750,7 +6050,7 @@
       "Ameaçar",
       "Lampejo"
     ],
-    "oraclePt": "Ameaçar, Lampejo."
+    "oraclePt": "Ameaçar, Lampejo.\nSempre que outra criatura morrer: você perde 1 PV; compre 1 carta."
   },
   {
     "id": "ara-a-heart-of-the-spider",
@@ -5794,15 +6094,18 @@
     "effect": {
       "kind": "creature",
       "onTeamAttack": {
-        "buffSelf": [
+        "buffAlly": [
           1,
           1
         ]
+      },
+      "onTeamCombatDamage": {
+        "draw": 1
       }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "Sempre que você atacar: coloca marcador +1/+1 na criatura alvo.\nSempre que uma criatura sua causar dano de combate ao oponente: compre 1 carta."
   },
   {
     "id": "eddie-brock",
@@ -5851,10 +6154,25 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/3/f3455651-e643-445e-9489-51e4e24fca4c.jpg?1783905351",
     "effect": {
       "kind": "creature",
-      "onAttack": {
-        "drain": 2,
-        "draw": 1
-      }
+      "etb": {
+        "returnFromGrave": "creature",
+        "returnToBattlefield": true,
+        "returnMaxCmc": 2
+      },
+      "activated": [
+        {
+          "label": "{6}: Transformar em Venom (+2/+2, Ameaçar e comprar 1)",
+          "cost": 6,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "buffSelf": [
+            2,
+            2
+          ],
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Humano Herói Vilão",
     "keywordsPt": [
@@ -5862,7 +6180,7 @@
       "Atropelar",
       "Ameaçar"
     ],
-    "oraclePt": "Ímpeto, Atropelar, Ameaçar.\nAo atacar: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV); compre 1 carta."
+    "oraclePt": "Ímpeto, Atropelar, Ameaçar.\nAo entrar no campo: retorna uma criatura do seu cemitério ao campo de batalha.\n• {6}: Transformar em Venom (+2/+2, Ameaçar e comprar 1)."
   },
   {
     "id": "electro-assaulting-battery",
@@ -5917,7 +6235,7 @@
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar.\nAo entrar no campo: causa 2 de dano ao oponente."
+    "oraclePt": "Voar.\nAo entrar no campo: causa 2 de dano ao oponente.\nSempre que você conjurar uma mágica instantânea ou feitiço: adiciona +1 mana."
   },
   {
     "id": "iron-spider-stark-upgrade",
@@ -5980,7 +6298,7 @@
     "keywordsPt": [
       "Vigilância"
     ],
-    "oraclePt": "Vigilância.\nAo entrar no campo: todas as suas criaturas recebem +1/+1."
+    "oraclePt": "Vigilância.\nAo entrar no campo: coloca marcador +1/+1 em todas as suas criaturas.\n• {T}: +1/+1 marcador."
   },
   {
     "id": "j-jonah-jameson",
@@ -6030,7 +6348,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Cidadão",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Ao atacar: cria 1 ficha de Tesouro."
   },
   {
     "id": "mj-rising-star",
@@ -6072,13 +6390,19 @@
     "img": "https://cards.scryfall.io/normal/front/4/6/46734558-4af4-4773-8c13-59e110bacae9.jpg?1783905374",
     "art": "https://cards.scryfall.io/art_crop/front/4/6/46734558-4af4-4773-8c13-59e110bacae9.jpg?1783905374",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onLifeGain": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Performer",
     "keywordsPt": [
       "Vigilância"
     ],
-    "oraclePt": "Vigilância."
+    "oraclePt": "Vigilância.\nSempre que você ganhar vida: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "prowler-clawed-thief",
@@ -6122,13 +6446,16 @@
     "img": "https://cards.scryfall.io/normal/front/b/d/bd31953a-7259-44e3-a94f-013bda68006d.jpg?1783905315",
     "art": "https://cards.scryfall.io/art_crop/front/b/d/bd31953a-7259-44e3-a94f-013bda68006d.jpg?1783905315",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOtherCreatureEtb": {
+        "connive": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Ladino Vilão",
     "keywordsPt": [
       "Ameaçar"
     ],
-    "oraclePt": "Ameaçar."
+    "oraclePt": "Ameaçar.\nSempre que outra criatura aliada entrar em campo: faz Conluio (compra 1, descarta 1; se não for terreno, recebe marcador +1/+1)."
   },
   {
     "id": "sandman-shifting-scoundrel",
@@ -6168,11 +6495,21 @@
     "img": "https://cards.scryfall.io/normal/front/6/0/609ac18c-ec58-4fa7-bbee-3912a69d0ec6.jpg?1783905324",
     "art": "https://cards.scryfall.io/art_crop/front/6/0/609ac18c-ec58-4fa7-bbee-3912a69d0ec6.jpg?1783905324",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{5}: Buscar 1 terreno básico direto para o campo",
+          "cost": 5,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "ramp": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Sand Elemental Vilão",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "O poder e a resistência de Sandman são iguais ao número de terrenos que você controla.\nSandman não pode ser bloqueado por criaturas com poder igual ou inferior a 2.\n{5}: Busque 1 terreno básico para o campo de batalha."
   },
   {
     "id": "sensational-spider-man",
@@ -6221,7 +6558,7 @@
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "Ao atacar: vira até 1 criatura inimiga."
   },
   {
     "id": "silver-sable-mercenary-leader",
@@ -6263,10 +6600,11 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "buffSelf": [
+        "buffAlly": [
           1,
           1
-        ]
+        ],
+        "anotherOnly": true
       },
       "onAttack": {
         "grantKeywordsSelf": [
@@ -6276,7 +6614,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Mercenário Herói",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/3)."
+    "oraclePt": "Ao entrar no campo: coloca marcador +1/+1 na criatura alvo.\nAo atacar: concede Vínculo com a Vida até o final do turno."
   },
   {
     "id": "spider-gwen-free-spirit",
@@ -6318,13 +6656,24 @@
     "img": "https://cards.scryfall.io/normal/front/3/b/3bc04fa7-6265-4549-91f6-eebdcd67398a.jpg?1783905333",
     "art": "https://cards.scryfall.io/art_crop/front/3/b/3bc04fa7-6265-4549-91f6-eebdcd67398a.jpg?1783905333",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{T}, Descartar 1: Comprar 1 carta",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "discardCost": 1,
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [
       "Alcance"
     ],
-    "oraclePt": "Alcance."
+    "oraclePt": "Alcance.\n• {T}, Descartar 1: Comprar 1 carta."
   },
   {
     "id": "spider-man-web-slinger",
@@ -6364,11 +6713,14 @@
     "img": "https://cards.scryfall.io/normal/front/8/9/897418bc-df8c-4c97-b6bf-7c9133a8a577.jpg?1783905360",
     "art": "https://cards.scryfall.io/art_crop/front/8/9/897418bc-df8c-4c97-b6bf-7c9133a8a577.jpg?1783905360",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "tapOpp": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "Ao entrar no campo: vira até 1 criatura inimiga."
   },
   {
     "id": "tombstone-career-criminal",
@@ -6408,11 +6760,18 @@
     "img": "https://cards.scryfall.io/normal/front/3/1/313189ef-fe6e-4511-9386-920a88a49a88.jpg?1783905341",
     "art": "https://cards.scryfall.io/art_crop/front/3/1/313189ef-fe6e-4511-9386-920a88a49a88.jpg?1783905341",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "returnFromGrave": "villain"
+      },
+      "costReduction": {
+        "villain": true,
+        "amount": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Vilão",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Mágicas de Vilão custam {1} a menos para conjurar.\nAo entrar no campo: retorna um Vilão do seu cemitério para a sua mão."
   },
   {
     "id": "carnage-crimson-chaos",
@@ -6457,6 +6816,11 @@
     "art": "https://cards.scryfall.io/art_crop/front/9/3/930befba-6068-493e-baa2-e9371cd99e93.jpg?1783905319",
     "effect": {
       "kind": "creature",
+      "etb": {
+        "returnFromGrave": "creature",
+        "returnToBattlefield": true,
+        "returnMaxCmc": 3
+      },
       "onAttack": {
         "damageOpp": 2
       }
@@ -6465,7 +6829,7 @@
     "keywordsPt": [
       "Atropelar"
     ],
-    "oraclePt": "Atropelar.\nAo atacar: causa 2 de dano ao oponente."
+    "oraclePt": "Atropelar.\nAo entrar no campo: retorna uma criatura do seu cemitério ao campo de batalha.\nAo atacar: causa 2 de dano ao oponente."
   },
   {
     "id": "chameleon-master-of-disguise",
@@ -6505,11 +6869,18 @@
     "img": "https://cards.scryfall.io/normal/front/4/3/43892ce7-f63a-4294-922b-8f879f684033.jpg?1783905356",
     "art": "https://cards.scryfall.io/art_crop/front/4/3/43892ce7-f63a-4294-922b-8f879f684033.jpg?1783905356",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "buffSelf": [
+          1,
+          1
+        ],
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Metamorfo Vilão",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/3)."
+    "oraclePt": "Ao entrar no campo: compre 1 carta; coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "green-goblin-nemesis",
@@ -6554,15 +6925,18 @@
     "art": "https://cards.scryfall.io/art_crop/front/b/2/b2860277-5b9e-444a-81f9-58e23355a722.jpg?1783905367",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "damageOpp": 2,
-        "token": {
-          "name": "Bomba-Abóbora",
-          "power": 1,
-          "toughness": 1,
-          "keywords": [
-            "Haste"
+      "onDiscard": {
+        "nonlandBonus": {
+          "buffSelf": [
+            1,
+            1
           ]
+        },
+        "landBonus": {
+          "token": {
+            "tokenKind": "treasure",
+            "count": 1
+          }
         }
       }
     },
@@ -6570,7 +6944,7 @@
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar.\nAo entrar no campo: causa 2 de dano ao oponente; cria uma ficha Bomba-Abóbora 1/1 com Ímpeto."
+    "oraclePt": "Voar.\nSempre que você descartar uma carta: recebe marcador +1/+1 (não-terreno) ou cria 1 Tesouro (terreno)."
   },
   {
     "id": "grendel-spawn-of-knull",
@@ -6662,13 +7036,19 @@
     "img": "https://cards.scryfall.io/normal/front/6/a/6add5d2a-950e-4bee-9850-e68f5f6d6142.jpg?1783905326",
     "art": "https://cards.scryfall.io/art_crop/front/6/a/6add5d2a-950e-4bee-9850-e68f5f6d6142.jpg?1783905326",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "buffAlly": [
+          1,
+          1
+        ]
+      }
     },
-    "typeLinePt": "Criatura Lendária — Lizard Vilão",
+    "typeLinePt": "Criatura Lendária — Lagarto Vilão",
     "keywordsPt": [
       "Atropelar"
     ],
-    "oraclePt": "Atropelar."
+    "oraclePt": "Atropelar.\nAo entrar no campo: coloca marcador +1/+1 na criatura alvo."
   },
   {
     "id": "lyla-holographic-assistant",
@@ -6708,11 +7088,17 @@
     "img": "https://cards.scryfall.io/normal/front/2/6/26ea86d7-34f8-4358-8fdf-a18e53397755.jpg?1783905375",
     "art": "https://cards.scryfall.io/art_crop/front/2/6/26ea86d7-34f8-4358-8fdf-a18e53397755.jpg?1783905375",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onDrawCard": {
+        "buffAlly": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Artefato Lendária — Ilusão Conselheiro",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Sempre que você comprar uma carta, coloque um marcador +1/+1 na criatura alvo que você controla."
   },
   {
     "id": "morlun-devourer-of-spiders",
@@ -6755,6 +7141,7 @@
     "art": "https://cards.scryfall.io/art_crop/front/1/b/1beb2eb9-90b5-43ba-8b04-cfce7dcb744b.jpg?1783905345",
     "effect": {
       "kind": "creature",
+      "entersWithCounters": 2,
       "etb": {
         "damageOpp": 2
       }
@@ -6763,7 +7150,7 @@
     "keywordsPt": [
       "Vínculo com a Vida"
     ],
-    "oraclePt": "Vínculo com a Vida.\nAo entrar no campo: causa 2 de dano ao oponente."
+    "oraclePt": "Vínculo com a Vida.\nEntra no campo de batalha com 2 marcador(es) +1/+1.\nAo entrar no campo: causa 2 de dano ao oponente."
   },
   {
     "id": "mysterio-master-of-illusion",
@@ -6806,19 +7193,17 @@
       "kind": "creature",
       "etb": {
         "token": {
-          "name": "Ilusão Villain",
+          "name": "Ilusão Vilão",
           "power": 3,
           "toughness": 3,
-          "count": 1,
-          "tapped": false,
-          "keywords": [],
+          "count": 2,
           "color": "#38bdf8"
         }
       }
     },
     "typeLinePt": "Criatura Lendária — Humano Vilão",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "Ao entrar no campo: cria 2 fichas Ilusão Vilão 3/3."
   },
   {
     "id": "spider-uk",
@@ -6859,14 +7244,14 @@
     "art": "https://cards.scryfall.io/art_crop/front/6/b/6beb4548-1fab-4b9e-bf24-f7b9aadecc87.jpg?1783905359",
     "effect": {
       "kind": "creature",
-      "onUpkeep": {
+      "onEndStep": {
         "draw": 1,
         "heal": 2
       }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/4)."
+    "oraclePt": "No início da sua etapa final: você ganha +2 PV; compre 1 carta."
   },
   {
     "id": "superior-spider-man",
@@ -6908,11 +7293,18 @@
     "img": "https://cards.scryfall.io/normal/front/a/d/ad4adc3e-ec41-4406-8ff2-59ba8067cf4e.jpg?1783905308",
     "art": "https://cards.scryfall.io/art_crop/front/a/d/ad4adc3e-ec41-4406-8ff2-59ba8067cf4e.jpg?1783905308",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "buffSelf": [
+          1,
+          1
+        ],
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (4/4)."
+    "oraclePt": "Ao entrar no campo: compre 1 carta; coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "venom-deadly-devourer",
@@ -6983,7 +7375,7 @@
       "Vigilância",
       "Ameaçar"
     ],
-    "oraclePt": "Vigilância, Ameaçar.\nAo entrar no campo: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV).\nAo atacar: recebe +1/+1 permanente."
+    "oraclePt": "Vigilância, Ameaçar.\nAo entrar no campo: drena 2 PV do oponente.\nAo atacar: coloca marcador +1/+1 nesta criatura.\n• {3}: Exila criatura inimiga."
   },
   {
     "id": "anti-venom-horrifying-healer",
@@ -7031,7 +7423,7 @@
     },
     "typeLinePt": "Criatura Lendária — Simbionte Herói",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: você ganha +4 pontos de vida."
+    "oraclePt": "Ao entrar no campo: você ganha +4 PV; reanima uma criatura do seu cemitério."
   },
   {
     "id": "black-cat-cunning-thief",
@@ -7071,11 +7463,14 @@
     "img": "https://cards.scryfall.io/normal/front/0/e/0ed36ada-22c8-4e40-86c5-c116a0bee1c2.jpg?1783905347",
     "art": "https://cards.scryfall.io/art_crop/front/0/e/0ed36ada-22c8-4e40-86c5-c116a0bee1c2.jpg?1783905347",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "draw": 2
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Ladino Vilão",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/3)."
+    "oraclePt": "Ao entrar no campo: compre 2 cartas."
   },
   {
     "id": "cosmic-spider-man",
@@ -7130,19 +7525,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/8/f82f4013-7308-4917-9042-19a5909f2134.jpg?1783905318",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "draw": 1,
-        "buffTeam": [
-          1,
-          1
-        ]
-      },
-      "onUpkeep": {
-        "grantKeywordsSelf": [
-          "First strike",
+      "onCombatStart": {
+        "grantKeywordsTeam": [
           "Flying",
-          "Lifelink",
+          "First strike",
           "Trample",
+          "Lifelink",
           "Haste"
         ]
       }
@@ -7155,7 +7543,7 @@
       "Ímpeto",
       "Atropelar"
     ],
-    "oraclePt": "Voar, Vínculo com a Vida, Iniciativa, Ímpeto, Atropelar.\nAo entrar no campo: compre 1 carta; todas as suas criaturas recebem +1/+1."
+    "oraclePt": "Voar, Vínculo com a Vida, Iniciativa, Ímpeto, Atropelar.\nNo início do combate no seu turno: suas criaturas ganham Voar, Iniciativa, Atropelar, Vínculo com a Vida, Ímpeto até o final do turno."
   },
   {
     "id": "ghost-spider-gwen-stacy",
@@ -7265,7 +7653,7 @@
       "Vínculo com a Vida",
       "Toque Mortífero"
     ],
-    "oraclePt": "Vínculo com a Vida, Toque Mortífero.\nAo entrar no campo: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV).\nAo atacar: recebe +1/+1 permanente."
+    "oraclePt": "Vínculo com a Vida, Toque Mortífero.\nAo entrar no campo: drena 2 PV do oponente.\nAo atacar: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "sp",
@@ -7314,6 +7702,10 @@
         "buffSelf": [
           1,
           1
+        ],
+        "buffAlly": [
+          1,
+          1
         ]
       },
       "onCombatDamage": {
@@ -7324,7 +7716,7 @@
     "keywordsPt": [
       "Vigilância"
     ],
-    "oraclePt": "Vigilância."
+    "oraclePt": "Vigilância.\nAo entrar no campo: coloca marcador +1/+1 nesta criatura; coloca marcador +1/+1 na criatura alvo.\nAo causar dano de combate a um jogador: compre 1 carta."
   },
   {
     "id": "spider-man-2099-miguel-o-hara",
@@ -7374,7 +7766,7 @@
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (4/4)."
+    "oraclePt": "Ao entrar no campo: devolve uma criatura inimiga para a mão do dono.\nSempre que uma criatura sua causar dano de combate ao oponente: compre 1 carta."
   },
   {
     "id": "spider-man-india",
@@ -7421,12 +7813,16 @@
         "buffSelf": [
           1,
           1
+        ],
+        "buffAlly": [
+          1,
+          1
         ]
       }
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (4/4)."
+    "oraclePt": "Sempre que você conjurar uma mágica: coloca marcador +1/+1 nesta criatura; coloca marcador +1/+1 na criatura alvo."
   },
   {
     "id": "spider-man-noir",
@@ -7480,7 +7876,7 @@
     "keywordsPt": [
       "Ameaçar"
     ],
-    "oraclePt": "Ameaçar."
+    "oraclePt": "Ameaçar.\nAo atacar: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "spider-man-brooklyn-visionary",
@@ -7527,7 +7923,7 @@
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (4/3)."
+    "oraclePt": "Ao entrar no campo: busca 1 terreno básico para o campo de batalha."
   },
   {
     "id": "spider-man-peter-parker",
@@ -7570,15 +7966,30 @@
     "art": "https://cards.scryfall.io/art_crop/front/4/1/415bf221-215b-4c9f-b995-8d31ca95adc0.jpg?1783905373",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "tapOpp": 2
-      }
+      "onLifeGain": {
+        "buffAlly": [
+          1,
+          1
+        ]
+      },
+      "activated": [
+        {
+          "label": "{2}: Ganha Indestrutível até o fim do turno",
+          "cost": 2,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "grantKeywordsSelf": [
+            "Indestructible"
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura Lendária — Aranha Humano Herói",
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar.\nAo entrar no campo: vira até 2 criaturas inimigas."
+    "oraclePt": "Voar.\nSempre que você ganhar vida: coloca marcador +1/+1 na criatura alvo.\n• {2}: Ganha Indestrutível até o fim do turno."
   },
   {
     "id": "spider-man-miles-morales",
@@ -7640,7 +8051,7 @@
       "Vigilância",
       "Atropelar"
     ],
-    "oraclePt": "Vigilância, Atropelar."
+    "oraclePt": "Vigilância, Atropelar.\nAo entrar no campo: coloca marcador +1/+1 em todas as suas criaturas.\nAo atacar: coloca marcador +1/+1 em todas as suas criaturas."
   },
   {
     "id": "spider-rex-daring-dino",
@@ -7735,27 +8146,20 @@
     "art": "https://cards.scryfall.io/art_crop/front/e/a/eab647ce-fe86-450d-b5e8-ebcda631f6a1.jpg?1783905371",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "drain": 2
-      },
-      "onAttack": {
-        "buffSelf": [
-          1,
-          1
-        ]
-      },
       "onOtherDies": {
         "buffSelf": [
           1,
           1
-        ]
+        ],
+        "draw": 1,
+        "oncePerTurn": true
       }
     },
     "typeLinePt": "Criatura Lendária — Simbionte Vilão",
     "keywordsPt": [
       "Ameaçar"
     ],
-    "oraclePt": "Ameaçar.\nAo entrar no campo: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV).\nAo atacar: recebe +1/+1 permanente."
+    "oraclePt": "Ameaçar.\nSempre que outra criatura morrer: compre 1 carta; coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "doc-ock-evil-inventor",
@@ -7913,7 +8317,7 @@
     },
     "typeLinePt": "Criatura Lendária — Humano Soldado",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Ao atacar: causa 2 de dano ao oponente.\n• {2}: Compra 1 carta(s) · Ganha +2 PV."
   },
   {
     "id": "ghyrson-starn-kelermorph",
@@ -7957,13 +8361,14 @@
     "img": "https://cards.scryfall.io/normal/front/f/a/fa7349d9-c82f-4cf8-a852-92168d1f4966.jpg?1783920850",
     "art": "https://cards.scryfall.io/art_crop/front/f/a/fa7349d9-c82f-4cf8-a852-92168d1f4966.jpg?1783920850",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "ghyrsonBonus": true
     },
-    "typeLinePt": "Criatura Lendária — Tyranid Humano",
+    "typeLinePt": "Criatura Lendária — Tirânide Humano",
     "keywordsPt": [
       "Salvaguarda"
     ],
-    "oraclePt": "Salvaguarda."
+    "oraclePt": "Salvaguarda {2}.\nTrês Autostubs — Sempre que outra fonte que você controla causar exatamente 1 ponto de dano a uma criatura ou jogador, Ghyrson Starn causa +2 pontos de dano adicionais àquele alvo."
   },
   {
     "id": "illuminor-szeras",
@@ -8003,11 +8408,22 @@
     "img": "https://cards.scryfall.io/normal/front/d/1/d161a190-3c85-4207-9d88-7ff9213efea8.jpg?1783920924",
     "art": "https://cards.scryfall.io/art_crop/front/d/1/d161a190-3c85-4207-9d88-7ff9213efea8.jpg?1783920924",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{T}, Sacrificar outra criatura: Gerar mana {B} igual ao custo dela",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "sacCreatureCost": true,
+          "manaEqualSacCmc": true
+        }
+      ]
     },
     "typeLinePt": "Criatura Artefato Lendária — Necron",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "• {T}, Sacrificar outra criatura: Gerar mana {B} igual ao custo dela."
   },
   {
     "id": "imotekh-the-stormlord",
@@ -8066,19 +8482,19 @@
           "color": "#22c55e"
         }
       },
-      "onUpkeep": {
-        "tempBuffTeam": [
+      "onCombatStart": {
+        "tempBuffSelf": [
           2,
           2
         ],
-        "grantKeywordsTeam": [
+        "grantKeywordsSelf": [
           "Menace"
         ]
       }
     },
     "typeLinePt": "Criatura Artefato Lendária — Necron",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "Ao entrar no campo: cria 2 fichas Guerreiro Necron 2/2.\nNo início do combate no seu turno: recebe +2/+2 até o final do turno; concede Ameaçar até o final do turno.\nSempre que outra criatura morrer: cria 1 ficha Guerreiro Necron 2/2."
   },
   {
     "id": "kh-rn-the-betrayer",
@@ -8118,11 +8534,14 @@
     "img": "https://cards.scryfall.io/normal/front/c/2/c29e6c69-7830-4898-9d1e-97dfc2e868d9.jpg?1783920889",
     "art": "https://cards.scryfall.io/art_crop/front/c/2/c29e6c69-7830-4898-9d1e-97dfc2e868d9.jpg?1783920889",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura Lendária — Astartes Furioso",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (5/1)."
+    "oraclePt": "Ao atacar: compre 1 carta."
   },
   {
     "id": "celestine-the-living-saint",
@@ -8165,14 +8584,17 @@
     "img": "https://cards.scryfall.io/normal/front/a/0/a099cbd2-e92a-433a-bc51-0aa2f8fc6857.jpg?1783920947",
     "art": "https://cards.scryfall.io/art_crop/front/a/0/a099cbd2-e92a-433a-bc51-0aa2f8fc6857.jpg?1783920947",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onEndStep": {
+        "celestineReanimate": true
+      }
     },
     "typeLinePt": "Criatura Lendária — Humano Guerreiro",
     "keywordsPt": [
       "Voar",
       "Vínculo com a Vida"
     ],
-    "oraclePt": "Voar, Vínculo com a Vida."
+    "oraclePt": "Voar, Vínculo com a Vida.\nLágrimas Curativas — No início da sua etapa final, retorne uma criatura do seu cemitério para o campo de batalha com custo de mana menor ou igual à quantidade de vida que você ganhou neste turno."
   },
   {
     "id": "magnus-the-red",
@@ -8217,6 +8639,9 @@
     "art": "https://cards.scryfall.io/art_crop/front/6/3/63050aa0-a7ea-4fe7-8746-7a11407ea0e4.jpg?1783920843",
     "effect": {
       "kind": "creature",
+      "costReduction": {
+        "instSorcPerToken": true
+      },
       "onCombatDamage": {
         "token": {
           "name": "Spawn do Caos",
@@ -8235,7 +8660,7 @@
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar.\nAo entrar no campo: causa 2 de dano ao oponente; cria uma ficha Spawn do Caos 3/3."
+    "oraclePt": "Voar.\nMágicas instantâneas e feitiços custam {1} a menos para cada ficha de criatura que você controla.\nAo causar dano de combate a um jogador: cria 1 ficha Spawn do Caos 3/3.\nSempre que você conjurar uma mágica instantânea ou feitiço: causa 1 de dano ao oponente."
   },
   {
     "id": "marneus-calgar",
@@ -8321,7 +8746,7 @@
     "keywordsPt": [
       "Golpe Duplo"
     ],
-    "oraclePt": "Golpe Duplo.\nAo entrar no campo: compre 1 carta; cria uma ficha Astartes 2/2 com Vigilância."
+    "oraclePt": "Golpe Duplo.\nAo entrar no campo: cria 2 fichas Astartes 2/2 com Vigilância.\nSempre que você criar uma ficha: compre 1 carta.\n• {6}: Cria 2 fichas Astartes 2/2 com Vigilância."
   },
   {
     "id": "assassin-initiate",
@@ -8379,7 +8804,7 @@
     },
     "typeLinePt": "Criatura — Humano Assassino",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/1)."
+    "oraclePt": "• {1}: Ganha Flying, Lifelink, Deathtouch."
   },
   {
     "id": "fatal-push",
@@ -8424,7 +8849,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo."
   },
   {
     "id": "hidden-footblade",
@@ -8468,14 +8893,21 @@
     "effect": {
       "kind": "equipment",
       "equipCost": 2,
-      "power": 2,
-      "toughness": 2
+      "power": 1,
+      "toughness": 0,
+      "grantKeywords": [
+        "Haste"
+      ],
+      "etbAttachAlly": true,
+      "etbTempKeywords": [
+        "First strike"
+      ]
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo.\nEquipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Lampejo.\nAo entrar no campo de batalha, anexa-se automaticamente a uma criatura aliada.\nEquipar {2}: A criatura equipada recebe +1/+0 e Ímpeto."
   },
   {
     "id": "reconnaissance",
@@ -8516,12 +8948,30 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/2/f203ce7d-a079-44b8-bfda-4c63ec79b82d.jpg?1783910962",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "staticBuff": {
+        "excludeSelf": false,
+        "teamPower": 0,
+        "teamToughness": 0,
+        "teamKeywords": [
+          "Vigilance"
+        ]
+      },
+      "activated": [
+        {
+          "label": "{0}: Desvirar todas as suas criaturas",
+          "cost": 0,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "untapTeam": true
+        }
+      ]
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas têm Vigilância.\n• {0}: Desvirar todas as suas criaturas."
   },
   {
     "id": "spartan-veteran",
@@ -8562,9 +9012,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/b/1/b16fba05-25d7-4495-a9f6-cec6b3aabbbd.jpg?1783910892",
     "effect": {
       "kind": "creature",
+      "yourTurnKeywords": [
+        "First strike"
+      ],
       "activated": [
         {
-          "label": "{2}: +1/+0 (turno)",
+          "label": "{2}: +1/+0 até o fim do turno",
           "cost": 2,
           "tap": false,
           "sacSelf": false,
@@ -8578,7 +9031,7 @@
     },
     "typeLinePt": "Criatura — Humano Soldado",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/1)."
+    "oraclePt": "• {2}: +1/+0 até o fim do turno."
   },
   {
     "id": "battlefield-improvisation",
@@ -8620,11 +9073,12 @@
     "effect": {
       "kind": "pump",
       "power": 2,
-      "toughness": 2
+      "toughness": 2,
+      "autoEquipAll": true
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno. Anexe seus Equipamentos a ela."
   },
   {
     "id": "cathartic-reunion",
@@ -8665,11 +9119,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/5/5/55aaab05-db3b-4317-ae32-553c76f6bade.jpg?1783910959",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "discardCost": 2,
+      "amount": 3
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Descarte 2 cartas: Compre 3 cartas."
   },
   {
     "id": "cover-of-darkness",
@@ -8710,12 +9165,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/5/1/512263f7-975a-4107-b58f-6c8ec85e375e.jpg?1783910960",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Amedrontar — Suas criaturas não podem ser bloqueadas, exceto por criaturas artefato e/ou criaturas pretas."
   },
   {
     "id": "go-for-the-throat",
@@ -8760,7 +9215,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo."
   },
   {
     "id": "haystack",
@@ -8801,11 +9256,23 @@
     "art": "https://cards.scryfall.io/art_crop/front/4/6/46e791f0-297b-46bf-acd5-f62458009d76.jpg?1783910987",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "activated": [
+        {
+          "label": "{2}, {T}: Proteger criatura aliada (Resistência à Magia e Indestrutível)",
+          "cost": 2,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "grantKeywordsSelf": [
+            "Hexproof",
+            "Indestructible"
+          ]
+        }
+      ]
     },
     "typeLinePt": "Artefato",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "• {2}, {T}: Proteger criatura aliada (Resistência à Magia e Indestrutível)."
   },
   {
     "id": "headsplitter",
@@ -8865,7 +9332,7 @@
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +1/+0.\nAo entrar no campo: cria 1 ficha Assassino 1/1 com Ameaçar."
   },
   {
     "id": "hidden-blade",
@@ -8905,18 +9372,19 @@
     "effect": {
       "kind": "equipment",
       "equipCost": 2,
-      "power": 2,
-      "toughness": 1,
+      "power": 1,
+      "toughness": 0,
       "grantKeywords": [
         "First strike",
         "Deathtouch"
-      ]
+      ],
+      "etbAttachAlly": true
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo.\nEquipar {2}: A criatura equipada recebe +2/+1 e Iniciativa e Toque Mortífero."
+    "oraclePt": "Lampejo.\nAo entrar no campo de batalha, anexa-se automaticamente a uma criatura aliada.\nEquipar {2}: A criatura equipada recebe +1/+0 e Iniciativa, Toque Mortífero."
   },
   {
     "id": "hookblade",
@@ -8958,12 +9426,16 @@
     "effect": {
       "kind": "equipment",
       "equipCost": 2,
-      "power": 2,
-      "toughness": 2
+      "power": 1,
+      "toughness": 0,
+      "yourTurnGrantKeywords": [
+        "Flying"
+      ],
+      "etbAttachAlly": true
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Ao entrar no campo de batalha, anexa-se automaticamente a uma criatura aliada.\nEquipar {2}: A criatura equipada recebe +1/+0 e Voar."
   },
   {
     "id": "hunter-s-bow",
@@ -9004,13 +9476,19 @@
     "art": "https://cards.scryfall.io/art_crop/front/c/a/ca2765df-edff-4607-843c-8528d5d4fce9.jpg?1783910976",
     "effect": {
       "kind": "equipment",
-      "equipCost": 2,
-      "power": 2,
-      "toughness": 2
+      "equipCost": 1,
+      "power": 0,
+      "toughness": 0,
+      "grantKeywords": [
+        "Reach",
+        "Ward"
+      ],
+      "etbAttachAlly": true,
+      "etbBiteOpp": true
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Ao entrar no campo de batalha, anexa-se automaticamente a uma criatura aliada (que causa dano igual ao seu poder a uma criatura inimiga).\nEquipar {1}: A criatura equipada recebe Alcance, Salvaguarda."
   },
   {
     "id": "misthios-s-fury",
@@ -9052,11 +9530,12 @@
     "effect": {
       "kind": "damage",
       "amount": 3,
-      "target": "any"
+      "target": "any",
+      "bonusPlayerDamageIfEquipped": 2
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou oponente). Se você controlar um Equipamento, causa +2 de dano ao oponente."
   },
   {
     "id": "rest-in-peace",
@@ -9097,12 +9576,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/9/8/98040e14-8182-4a94-9322-bbd967dc4dfe.jpg?1783910962",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "etb": {
+        "exileGraveyards": true
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Ao entrar no campo: exila todos os cemitérios."
   },
   {
     "id": "tax-collector",
@@ -9142,11 +9624,14 @@
     "img": "https://cards.scryfall.io/normal/front/a/3/a300b5af-9223-4e97-9d33-a9226bd900f3.jpg?1783910985",
     "art": "https://cards.scryfall.io/art_crop/front/a/3/a300b5af-9223-4e97-9d33-a9226bd900f3.jpg?1783910985",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "tapOpp": 2
+      }
     },
     "typeLinePt": "Criatura — Humano Conselheiro",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Ao entrar no campo: vira até 2 criaturas inimigas."
   },
   {
     "id": "the-animus",
@@ -9182,13 +9667,30 @@
     "img": "https://cards.scryfall.io/normal/front/a/d/ad574010-01ee-4bbc-87c5-4b04338b6ef6.jpg?1783910966",
     "art": "https://cards.scryfall.io/art_crop/front/a/d/ad574010-01ee-4bbc-87c5-4b04338b6ef6.jpg?1783910966",
     "effect": {
-      "kind": "manaArtifact",
-      "amount": 1,
-      "color": "ANY"
+      "kind": "etbArtifact",
+      "onEndStep": {
+        "buffAlly": [
+          1,
+          1
+        ]
+      },
+      "activated": [
+        {
+          "label": "{T}: Fortalecer criatura aliada (+2/+2 neste turno)",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "tempBuffSelf": [
+            2,
+            2
+          ]
+        }
+      ]
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
-    "oraclePt": "{T}: Adiciona 1 mana de qualquer cor."
+    "oraclePt": "No início da sua etapa final: coloca marcador +1/+1 na criatura alvo.\n• {T}: Fortalecer criatura aliada (+2/+2 neste turno)."
   },
   {
     "id": "assassin-gauntlet",
@@ -9230,15 +9732,20 @@
     "effect": {
       "kind": "equipment",
       "equipCost": 2,
-      "power": 2,
-      "toughness": 2,
+      "power": 1,
+      "toughness": 1,
+      "etbAttachAlly": true,
+      "etbTapAllOpp": true,
       "onCombatDamage": {
-        "draw": 1
+        "loot": [
+          1,
+          1
+        ]
       }
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Ao entrar no campo de batalha, anexa-se automaticamente a uma criatura aliada e vira todas as criaturas do oponente.\nEquipar {2}: A criatura equipada recebe +1/+1.\nAo causar dano de combate ao oponente: compre 1 carta e descarte 1."
   },
   {
     "id": "ballad-of-the-black-flag",
@@ -9279,12 +9786,20 @@
     "art": "https://cards.scryfall.io/art_crop/front/2/d/2d6b1b2f-903c-438c-baba-a3b3e60b1d4f.jpg?1783910985",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "etb": {
+        "millSelf": 3,
+        "returnFromGrave": "historic"
+      },
+      "onUpkeep": {
+        "millSelf": 3,
+        "returnFromGrave": "historic"
+      }
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Ao entrar no campo: retorna um card histórico (Artefato, Lendário ou Saga) do seu cemitério para a sua mão; tritura 3 cartas.\nNo início do seu turno: retorna um card histórico (Artefato, Lendário ou Saga) do seu cemitério para a sua mão; tritura 3 cartas."
   },
   {
     "id": "black-market-connections",
@@ -9355,7 +9870,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "No início do seu turno: você perde 2 PV; compre 1 carta; cria 1 ficha de Tesouro.\n• Contratar Metamorfo (-3 PV): Cria Ficha 3/2."
   },
   {
     "id": "caduceus-staff-of-hermes",
@@ -9397,12 +9912,16 @@
     "effect": {
       "kind": "equipment",
       "equipCost": 2,
-      "power": 2,
-      "toughness": 2
+      "power": 0,
+      "toughness": 0,
+      "grantKeywords": [
+        "Lifelink"
+      ],
+      "life30Bonus": true
     },
     "typeLinePt": "Artefato Lendário — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +5/+5 e Indestrutível enquanto você tiver 30+ PV e Vínculo com a Vida."
   },
   {
     "id": "fall-of-the-first-civilization",
@@ -9443,12 +9962,18 @@
     "art": "https://cards.scryfall.io/art_crop/front/8/5/85a8c84b-7d6c-4068-97b1-bc5dec46732c.jpg?1783910987",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "etb": {
+        "draw": 2
+      },
+      "onUpkeep": {
+        "exileOpp": true
+      }
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Ao entrar no campo: compre 2 cartas.\nNo início do seu turno: exila a permanente inimiga alvo."
   },
   {
     "id": "loyal-inventor",
@@ -9490,13 +10015,16 @@
     "img": "https://cards.scryfall.io/normal/front/b/e/be1e598a-840c-4166-88a6-92a8b9958536.jpg?1783910982",
     "art": "https://cards.scryfall.io/art_crop/front/b/e/be1e598a-840c-4166-88a6-92a8b9958536.jpg?1783910982",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "tutor": "artifact"
+      }
     },
     "typeLinePt": "Criatura — Humano Artífice",
     "keywordsPt": [
       "Vigilância"
     ],
-    "oraclePt": "Vigilância."
+    "oraclePt": "Vigilância.\nAo entrar no campo: busca um card de Artefato no grimório para a sua mão."
   },
   {
     "id": "monastery-raid",
@@ -9536,13 +10064,12 @@
     "img": "https://cards.scryfall.io/normal/front/3/e/3e2e91f0-3a4e-4388-9460-6756f758316b.jpg?1783910977",
     "art": "https://cards.scryfall.io/art_crop/front/3/e/3e2e91f0-3a4e-4388-9460-6756f758316b.jpg?1783910977",
     "effect": {
-      "kind": "damage",
-      "amount": 3,
-      "target": "any"
+      "kind": "draw",
+      "amount": 2
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Compre 2 cartas."
   },
   {
     "id": "murder",
@@ -9587,7 +10114,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo."
   },
   {
     "id": "palazzo-archers",
@@ -9635,7 +10162,7 @@
     "keywordsPt": [
       "Alcance"
     ],
-    "oraclePt": "Alcance."
+    "oraclePt": "Alcance.\nSempre que uma criatura com Voar atacar você, Palazzo Archers causa dano igual ao seu poder àquela criatura."
   },
   {
     "id": "royal-assassin",
@@ -9675,11 +10202,21 @@
     "img": "https://cards.scryfall.io/normal/front/0/b/0b18205d-cce3-4aef-90bd-06cfb4d8387f.jpg?1783910958",
     "art": "https://cards.scryfall.io/art_crop/front/0/b/0b18205d-cce3-4aef-90bd-06cfb4d8387f.jpg?1783910958",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{T}: Destruir criatura inimiga virada",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "destroyTappedOpp": true
+        }
+      ]
     },
     "typeLinePt": "Criatura — Humano Assassino",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/1)."
+    "oraclePt": "• {T}: Destruir criatura inimiga virada."
   },
   {
     "id": "the-aesir-escape-valhalla",
@@ -9720,12 +10257,21 @@
     "art": "https://cards.scryfall.io/art_crop/front/2/e/2efbcea0-53ba-444d-b2e0-6d184f945f92.jpg?1783910976",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "etb": {
+        "heal": 3
+      },
+      "onUpkeep": {
+        "buffAlly": [
+          2,
+          2
+        ]
+      }
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Ao entrar no campo: você ganha +3 PV.\nNo início do seu turno: coloca marcador +2/+2 na criatura alvo."
   },
   {
     "id": "the-revelations-of-ezio",
@@ -9783,7 +10329,7 @@
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar em campo, compre 1 carta.\nAo entrar em campo, destrói a maior criatura inimiga."
+    "oraclePt": "Ao entrar em campo, compre 1 carta.\nAo entrar em campo, destrói a maior criatura inimiga.\nAo atacar: coloca marcador +1/+1 nesta criatura.\nNo início do seu turno: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "the-spear-of-leonidas",
@@ -9845,7 +10391,7 @@
     },
     "typeLinePt": "Artefato Lendário — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +1/+1.\nSempre que a criatura equipada/encantada atacar: concede Golpe Duplo até o final do turno; cria 1 ficha Phobos 3/2 com Ímpeto."
   },
   {
     "id": "apple-of-eden-isu-relic",
@@ -9932,7 +10478,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Exila a criatura alvo."
+    "oraclePt": "Exila a criatura inimiga alvo."
   },
   {
     "id": "chain-assassination",
@@ -9980,7 +10526,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo.\ncompre 1 carta."
   },
   {
     "id": "coastal-piracy",
@@ -10021,12 +10567,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/1/b/1bdc8ac7-a9aa-4323-84c9-fa0cade02bd1.jpg?1783910961",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onTeamCombatDamage": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Sempre que uma criatura sua causar dano de combate ao oponente: compre 1 carta."
   },
   {
     "id": "crystal-skull-isu-spyglass",
@@ -10066,12 +10615,16 @@
     "img": "https://cards.scryfall.io/normal/front/b/1/b10fa72b-6742-4b65-8654-ac70b6240e38.jpg?1783910985",
     "art": "https://cards.scryfall.io/art_crop/front/b/1/b10fa72b-6742-4b65-8654-ac70b6240e38.jpg?1783910985",
     "effect": {
-      "kind": "etbArtifact",
-      "draw": 1
+      "kind": "manaArtifact",
+      "amount": 1,
+      "color": "U",
+      "onUpkeep": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "{T}: Adiciona {U} à sua reserva de mana.\nNo início do seu turno: compre 1 carta."
   },
   {
     "id": "desynchronization",
@@ -10111,13 +10664,12 @@
     "img": "https://cards.scryfall.io/normal/front/3/d/3ddd3561-0143-40b7-81bc-640a978b8b15.jpg?1783910985",
     "art": "https://cards.scryfall.io/art_crop/front/3/d/3ddd3561-0143-40b7-81bc-640a978b8b15.jpg?1783910985",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "bounceAllOpp",
+      "nonHistoricBoth": true
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Devolve cada permanente não de terreno que não seja histórica para a mão de seu dono."
   },
   {
     "id": "labyrinth-adversary",
@@ -10159,13 +10711,16 @@
     "img": "https://cards.scryfall.io/normal/front/d/d/ddc770fd-d513-420b-94f8-f2d28d8ed8d1.jpg?1783910893",
     "art": "https://cards.scryfall.io/art_crop/front/d/d/ddc770fd-d513-420b-94f8-f2d28d8ed8d1.jpg?1783910893",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onTeamAttack": {
+        "tapOpp": 1
+      }
     },
     "typeLinePt": "Criatura — Minotaur",
     "keywordsPt": [
       "Atropelar"
     ],
-    "oraclePt": "Atropelar."
+    "oraclePt": "Atropelar.\nSempre que você atacar: vira até 1 criatura inimiga."
   },
   {
     "id": "origin-of-the-hidden-ones",
@@ -10240,7 +10795,7 @@
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nAo entrar no campo: causa 4 de dano ao oponente.\nAo atacar: cria 1 ficha Assassino 1/1 com Ameaçar.\nNo início do seu turno: cria 2 fichas Assassino 1/1 com Ameaçar."
   },
   {
     "id": "restart-sequence",
@@ -10289,7 +10844,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou oponente).\nreanima uma criatura do seu cemitério."
   },
   {
     "id": "conspiracy",
@@ -10335,7 +10890,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1."
   },
   {
     "id": "eagle-vision",
@@ -10426,7 +10981,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou oponente)."
   },
   {
     "id": "viewpoint-synchronization",
@@ -10466,13 +11021,14 @@
     "img": "https://cards.scryfall.io/normal/front/b/0/b0f10999-c7c2-462e-bd75-e3710f7a3364.jpg?1783910975",
     "art": "https://cards.scryfall.io/art_crop/front/b/0/b0f10999-c7c2-462e-bd75-e3710f7a3364.jpg?1783910975",
     "effect": {
-      "kind": "damage",
-      "amount": 3,
-      "target": "any"
+      "kind": "ramp",
+      "lands": 2,
+      "toBattlefield": 2,
+      "toHand": 0
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Escolha até 2 terrenos do seu grimório e coloque direto no campo de batalha."
   },
   {
     "id": "what-must-be-done",
@@ -10527,7 +11083,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Escolha um —\n• Destrói artefatos/encantamentos\n• Reanima criatura do cemitério"
   },
   {
     "id": "temporal-trespass",
@@ -10643,7 +11199,7 @@
       "Voar",
       "Atropelar"
     ],
-    "oraclePt": "Voar, Atropelar.\nAo entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "Voar, Atropelar.\nAo entrar no campo: cria 1 ficha RMS Titanic 7/1 com Voar, Atropelar, Ímpeto.\nNo início do seu turno: cria 2 fichas de Tesouro."
   },
   {
     "id": "pip-boy-3000",
@@ -10684,7 +11240,10 @@
       "power": 1,
       "toughness": 1,
       "onAttack": {
-        "draw": 1,
+        "loot": [
+          1,
+          1
+        ],
         "buffSelf": [
           1,
           1
@@ -10693,7 +11252,7 @@
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +1/+1.\nSempre que a criatura equipada/encantada atacar: compre 1 carta e descarte 1; coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "rancor",
@@ -10733,13 +11292,17 @@
     "img": "https://cards.scryfall.io/normal/front/4/0/4073ecc9-5d3a-452f-b708-0572fa27a6f0.jpg?1783912355",
     "art": "https://cards.scryfall.io/art_crop/front/4/0/4073ecc9-5d3a-452f-b708-0572fa27a6f0.jpg?1783912355",
     "effect": {
-      "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "kind": "allyAura",
+      "power": 2,
+      "toughness": 0,
+      "grantKeywords": [
+        "Trample"
+      ],
+      "returnToHandOnGrave": true
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Encantar criatura aliada: a criatura encantada recebe +2/+0 e Atropelar.\nQuando esta Aura for colocada em um cemitério vinda do campo, devolva-a para a mão de seu dono."
   },
   {
     "id": "sticky-fingers",
@@ -10779,15 +11342,17 @@
     "img": "https://cards.scryfall.io/normal/front/f/7/f748393d-5845-45d7-96e9-bbdbb701151f.jpg?1783912360",
     "art": "https://cards.scryfall.io/art_crop/front/f/7/f748393d-5845-45d7-96e9-bbdbb701151f.jpg?1783912360",
     "effect": {
-      "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1,
+      "kind": "allyAura",
+      "power": 0,
+      "toughness": 0,
+      "grantKeywords": [
+        "Menace"
+      ],
       "onCombatDamage": {
         "token": {
           "tokenKind": "treasure",
           "count": 1
-        },
-        "unblockableSelf": true
+        }
       },
       "onDies": {
         "draw": 1
@@ -10795,7 +11360,7 @@
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Encantar criatura aliada: a criatura encantada recebe Ameaçar.\nAo causar dano de combate ao oponente: cria 1 ficha de Tesouro.\nQuando esta permanente morrer: compre 1 carta."
   },
   {
     "id": "wild-growth",
@@ -10836,12 +11401,13 @@
     "art": "https://cards.scryfall.io/art_crop/front/1/6/16fdfa77-424a-4f83-bb48-1c43b6c84b17.jpg?1783912353",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "landExtraMana": 1
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Encantar terreno — Seu terreno encantado gera +1 mana adicional ao ser virado."
   },
   {
     "id": "all-that-glitters",
@@ -10881,13 +11447,14 @@
     "img": "https://cards.scryfall.io/normal/front/1/5/15d9fb74-9f2d-40f1-88b8-514a460a4f86.jpg?1783912372",
     "art": "https://cards.scryfall.io/art_crop/front/1/5/15d9fb74-9f2d-40f1-88b8-514a460a4f86.jpg?1783912372",
     "effect": {
-      "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "kind": "allyAura",
+      "power": 0,
+      "toughness": 0,
+      "scaleArtifactsEnchantments": true
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Encantar criatura aliada: a criatura encantada recebe +1/+1 para cada artefato e encantamento que você controla."
   },
   {
     "id": "assaultron-dominator",
@@ -10927,11 +11494,20 @@
     "img": "https://cards.scryfall.io/normal/front/4/1/4112fadb-da03-441a-beeb-1dc90425e3f3.jpg?1783912406",
     "art": "https://cards.scryfall.io/art_crop/front/4/1/4112fadb-da03-441a-beeb-1dc90425e3f3.jpg?1783912406",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "addEnergy": 2
+      },
+      "onTeamAttack": {
+        "buffAlly": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura Artefato — Robô",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Ao entrar no campo: você recebe 2 contadores de Energia {E}.\nSempre que você atacar: coloca marcador +1/+1 na criatura alvo."
   },
   {
     "id": "deadly-dispute",
@@ -10982,7 +11558,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Compre 2 cartas.\ncria 1 ficha de Tesouro."
   },
   {
     "id": "heroic-intervention",
@@ -11032,7 +11608,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "concede Indestrutível, Resistência à Magia até o final do turno."
   },
   {
     "id": "intangible-virtue",
@@ -11073,12 +11649,20 @@
     "art": "https://cards.scryfall.io/art_crop/front/8/0/805c99f1-ab4d-4072-a8b7-7e2818adbc97.jpg?1783912369",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "staticBuff": {
+        "tokensOnly": true,
+        "teamPower": 1,
+        "teamToughness": 1,
+        "teamKeywords": [
+          "Vigilance"
+        ]
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Fichas de criatura que você controla recebem +1/+1 e têm Vigilância."
   },
   {
     "id": "loyal-apprentice",
@@ -11121,16 +11705,16 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/5/f5cd0e82-d2aa-4614-93a2-b84828866742.jpg?1783912360",
     "effect": {
       "kind": "creature",
-      "onUpkeep": {
+      "onCombatStart": {
         "token": {
           "name": "Tóptero",
           "power": 1,
           "toughness": 1,
-          "count": 1,
-          "tapped": false,
           "keywords": [
-            "Flying"
+            "Flying",
+            "Haste"
           ],
+          "count": 1,
           "color": "#cbd5e1"
         }
       }
@@ -11139,7 +11723,7 @@
     "keywordsPt": [
       "Ímpeto"
     ],
-    "oraclePt": "Ímpeto."
+    "oraclePt": "Ímpeto.\nNo início do combate no seu turno: cria 1 ficha Tóptero 1/1 com Voar, Ímpeto."
   },
   {
     "id": "power-fist",
@@ -11181,12 +11765,18 @@
     "effect": {
       "kind": "equipment",
       "equipCost": 2,
-      "power": 2,
-      "toughness": 2
+      "power": 0,
+      "toughness": 0,
+      "grantKeywords": [
+        "Trample"
+      ],
+      "onCombatDamage": {
+        "countersEqualDamage": true
+      }
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Equipar {2}: A criatura equipada recebe Atropelar.\nAo causar dano de combate ao oponente: coloca essa mesma quantidade de marcadores +1/+1 na criatura equipada."
   },
   {
     "id": "t-45-power-armor",
@@ -11223,7 +11813,7 @@
     "art": "https://cards.scryfall.io/art_crop/front/2/0/203b1cb3-5eae-469a-8a5a-2e56dc859f78.jpg?1783912374",
     "effect": {
       "kind": "equipment",
-      "equipCost": 2,
+      "equipCost": 3,
       "power": 3,
       "toughness": 3,
       "grantKeywords": [
@@ -11233,7 +11823,7 @@
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +3/+3 e Atropelar e Vigilância."
+    "oraclePt": "Equipar {3}: A criatura equipada recebe +3/+3 e Atropelar, Vigilância."
   },
   {
     "id": "vexing-radgull",
@@ -11275,13 +11865,17 @@
     "img": "https://cards.scryfall.io/normal/front/9/1/91580910-fe0e-4cd9-9e73-821af23abfe7.jpg?1783912410",
     "art": "https://cards.scryfall.io/art_crop/front/9/1/91580910-fe0e-4cd9-9e73-821af23abfe7.jpg?1783912410",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCombatDamage": {
+        "addRadOpp": 2,
+        "proliferate": 1
+      }
     },
     "typeLinePt": "Criatura — Ave Mutante",
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar."
+    "oraclePt": "Voar.\nAo causar dano de combate a um jogador: prolifera; o oponente recebe 2 marcadores de Radiação."
   },
   {
     "id": "branching-evolution",
@@ -11322,12 +11916,13 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/4/f4b2c132-0e57-4273-aa30-e78870647dc7.jpg?1783912358",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "counterDoubler": true
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Se um ou mais marcadores +1/+1 seriam colocados em uma criatura que você controla, coloque o DOBRO de marcadores em vez disso."
   },
   {
     "id": "feral-ghoul",
@@ -11381,7 +11976,7 @@
     "keywordsPt": [
       "Ameaçar"
     ],
-    "oraclePt": "Ameaçar."
+    "oraclePt": "Ameaçar.\nSempre que outra criatura morrer: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "fraying-sanity",
@@ -11422,12 +12017,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/7/2/72dbffda-f7cf-454f-b449-0fa7c6895add.jpg?1783912367",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onEndStep": {
+        "millOpp": 4
+      }
     },
     "typeLinePt": "Encantamento — Aura Curse",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "No início da sua etapa final: o oponente tritura 4 cartas."
   },
   {
     "id": "lord-of-the-undead",
@@ -11467,11 +12065,27 @@
     "img": "https://cards.scryfall.io/normal/front/f/7/f7774935-41f4-438a-a1a8-790f9b85efc0.jpg?1783912305",
     "art": "https://cards.scryfall.io/art_crop/front/f/7/f7774935-41f4-438a-a1a8-790f9b85efc0.jpg?1783912305",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "staticBuff": {
+        "excludeSelf": true,
+        "subtype": "zombie",
+        "teamPower": 1,
+        "teamToughness": 1
+      },
+      "activated": [
+        {
+          "label": "{2}, {T}: Recuperar Zumbi do cemitério para a mão",
+          "cost": 2,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "returnFromGrave": "zombie"
+        }
+      ]
     },
     "typeLinePt": "Criatura — Zumbi",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Outras criaturas do tipo zombie recebem +1/+1.\n• {2}, {T}: Recuperar Zumbi do cemitério para a mão."
   },
   {
     "id": "nerd-rage",
@@ -11511,22 +12125,22 @@
     "img": "https://cards.scryfall.io/normal/front/e/9/e9857669-5fad-458a-8eda-c1790298add7.jpg?1783912412",
     "art": "https://cards.scryfall.io/art_crop/front/e/9/e9857669-5fad-458a-8eda-c1790298add7.jpg?1783912412",
     "effect": {
-      "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1,
+      "kind": "allyAura",
+      "power": 1,
+      "toughness": 1,
       "etb": {
         "draw": 2
       },
       "onAttack": {
         "tempBuffSelf": [
-          10,
-          10
+          3,
+          3
         ]
       }
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Encantar criatura aliada: a criatura encantada recebe +1/+1.\nAo entrar no campo: compre 2 cartas.\nSempre que a criatura equipada/encantada atacar: recebe +3/+3 até o final do turno."
   },
   {
     "id": "nuka-cola-vending-machine",
@@ -11581,7 +12195,7 @@
     },
     "typeLinePt": "Artefato",
     "keywordsPt": [],
-    "oraclePt": "{T}: Adiciona 1 mana de qualquer cor."
+    "oraclePt": "{T}: Adiciona 1 mana de qualquer cor.\n• {1}, {T}: Cria 1 Comida(s)."
   },
   {
     "id": "secure-the-wastes",
@@ -11634,7 +12248,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "cria 2 fichas Guerreiro 1/1."
   },
   {
     "id": "thirst-for-knowledge",
@@ -11675,11 +12289,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/5/d/5d4cc8d6-b366-4da8-a2d2-ff3be9092789.jpg?1783912363",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 3,
+      "discardAfter": 1
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Compre 3 cartas. Depois descarte 1 carta."
   },
   {
     "id": "tireless-tracker",
@@ -11739,7 +12354,7 @@
     },
     "typeLinePt": "Criatura — Humano Batedor",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/2)."
+    "oraclePt": "Aterrissagem (ao baixar terreno): investiga (cria 1 ficha de Pista).\n• {2}, Sacrificar: Compra 1 carta(s)."
   },
   {
     "id": "wild-wasteland",
@@ -11780,12 +12395,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/c/a/ca1024d6-c5f1-48f5-9081-fb90d0c46fdb.jpg?1783912401",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onUpkeep": {
+        "draw": 2
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "No início do seu turno: compre 2 cartas."
   },
   {
     "id": "guardian-project",
@@ -11826,15 +12444,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/4/e/4e1b0ed2-dc94-471d-9ea4-1a17f3cbb81a.jpg?1783912356",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1,
-      "etb": {
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onOtherCreatureEtb": {
         "draw": 1
       }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Sempre que outra criatura aliada entrar em campo: compre 1 carta."
   },
   {
     "id": "keeper-of-the-accord",
@@ -11889,7 +12507,7 @@
     },
     "typeLinePt": "Criatura — Humano Soldado",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/4)."
+    "oraclePt": "Ao entrar no campo: cria 1 ficha Soldado 1/1."
   },
   {
     "id": "lethal-scheme",
@@ -11937,7 +12555,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo.\ncompre 1 carta."
   },
   {
     "id": "martial-coup",
@@ -11990,7 +12608,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "cria 2 fichas Soldado 1/1."
   },
   {
     "id": "mechanized-production",
@@ -12046,7 +12664,7 @@
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nNo início do seu turno: cria 1 ficha Cópia de Mechanized Pro 2/2."
   },
   {
     "id": "nuclear-fallout",
@@ -12086,13 +12704,15 @@
     "img": "https://cards.scryfall.io/normal/front/e/7/e717e4b0-a8c1-4411-b18a-1d17e7225503.jpg?1783912408",
     "art": "https://cards.scryfall.io/art_crop/front/e/7/e717e4b0-a8c1-4411-b18a-1d17e7225503.jpg?1783912408",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "massWeaken": 3,
+        "addRadOpp": 2
+      }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "o oponente recebe 2 marcadores de Radiação; todas as criaturas recebem -3/-3 até o final do turno."
   },
   {
     "id": "one-with-the-machine",
@@ -12133,11 +12753,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/0/f/0f555efc-4314-4111-8c61-9548c5bae2e0.jpg?1783912364",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 3,
+      "scaleMaxArtifactCmc": true
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Compre cartas iguais ao maior custo de mana entre os artefatos que você controla."
   },
   {
     "id": "radstorm",
@@ -12177,13 +12798,14 @@
     "img": "https://cards.scryfall.io/normal/front/d/7/d778cdec-8fc7-4174-bae1-4c8e8ccdfab3.jpg?1783912412",
     "art": "https://cards.scryfall.io/art_crop/front/d/7/d778cdec-8fc7-4174-bae1-4c8e8ccdfab3.jpg?1783912412",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "multi",
+      "extra": {
+        "proliferate": 2
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "prolifera 2 vezes."
   },
   {
     "id": "struggle-for-project-purity",
@@ -12224,12 +12846,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/0/4/04c60155-9337-4ea2-b9a2-5b72d96743ff.jpg?1794586181",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onUpkeep": {
+        "draw": 2
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "No início do seu turno: compre 2 cartas."
   },
   {
     "id": "unexpected-windfall",
@@ -12270,6 +12895,7 @@
     "art": "https://cards.scryfall.io/art_crop/front/c/5/c5261d46-bf8c-4c29-8683-9a4fe4b23b8d.jpg?1783912360",
     "effect": {
       "kind": "draw",
+      "discardCost": 1,
       "amount": 2,
       "extra": {
         "token": {
@@ -12280,7 +12906,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Descarte 1 carta: Compre 2 cartas.\ncria 2 fichas de Tesouro."
   },
   {
     "id": "v-a-t-s",
@@ -12320,13 +12946,13 @@
     "img": "https://cards.scryfall.io/normal/front/5/1/512df222-0db0-4b24-9372-d0c01b181b91.jpg?1783912406",
     "art": "https://cards.scryfall.io/art_crop/front/5/1/512df222-0db0-4b24-9372-d0c01b181b91.jpg?1783912406",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "wipe",
+      "oneSided": true,
+      "equalToughnessOpp": true
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Escolha criaturas inimigas com a mesma resistência e destrua todas elas."
   },
   {
     "id": "whirler-rogue",
@@ -12383,7 +13009,7 @@
     },
     "typeLinePt": "Criatura — Humano Ladino Artífice",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Ao entrar no campo: cria 2 fichas Tóptero 1/1 com Voar."
   },
   {
     "id": "black-market",
@@ -12432,7 +13058,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nNo início do seu turno: adiciona +1 mana."
   },
   {
     "id": "bottle-cap-blast",
@@ -12484,7 +13110,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Causa 5 de dano a qualquer alvo (criatura inimiga ou oponente).\ncria 2 fichas de Tesouro."
   },
   {
     "id": "grim-reaper-s-sprint",
@@ -12524,13 +13150,17 @@
     "img": "https://cards.scryfall.io/normal/front/1/8/18e76286-9e06-42de-b322-eb8aa2cdca3a.jpg?1783912404",
     "art": "https://cards.scryfall.io/art_crop/front/1/8/18e76286-9e06-42de-b322-eb8aa2cdca3a.jpg?1783912404",
     "effect": {
-      "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "kind": "allyAura",
+      "power": 2,
+      "toughness": 2,
+      "grantKeywords": [
+        "Haste"
+      ],
+      "untapTeamOnEtb": true
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Encantar criatura aliada: a criatura encantada recebe +2/+2 e Ímpeto.\nAo entrar em campo, desvira todas as criaturas que você controla."
   },
   {
     "id": "mirelurk-queen",
@@ -12572,13 +13202,24 @@
     "img": "https://cards.scryfall.io/normal/front/6/e/6e6d1843-9e05-4cdd-ad4e-15d7913d87f7.jpg?1783912412",
     "art": "https://cards.scryfall.io/art_crop/front/6/e/6e6d1843-9e05-4cdd-ad4e-15d7913d87f7.jpg?1783912412",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "addRadOpp": 2
+      },
+      "onMill": {
+        "oncePerTurn": true,
+        "draw": 1,
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura — Crab Mutante",
     "keywordsPt": [
       "Vigilância"
     ],
-    "oraclePt": "Vigilância."
+    "oraclePt": "Vigilância.\nAo entrar no campo: o oponente recebe 2 marcadores de Radiação.\nSempre que cartas não de terreno forem trituradas (1×/turno): compre 1 carta; coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "stolen-strategy",
@@ -12619,12 +13260,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/4/0/40f0adad-207a-4504-9636-75f7ccb5b60c.jpg?1783912359",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onUpkeep": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "No início do seu turno: compre 1 carta."
   },
   {
     "id": "grave-titan",
@@ -12694,7 +13338,7 @@
     "keywordsPt": [
       "Toque Mortífero"
     ],
-    "oraclePt": "Toque Mortífero."
+    "oraclePt": "Toque Mortífero.\nAo entrar no campo: cria 2 fichas Zumbi 2/2.\nAo atacar: cria 2 fichas Zumbi 2/2."
   },
   {
     "id": "open-the-vaults",
@@ -12734,13 +13378,12 @@
     "img": "https://cards.scryfall.io/normal/front/8/c/8cd2e9d0-3691-40a4-a0e8-42ca29bfcc10.jpg?1783912367",
     "art": "https://cards.scryfall.io/art_crop/front/8/c/8cd2e9d0-3691-40a4-a0e8-42ca29bfcc10.jpg?1783912367",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "reanimate",
+      "openVaults": true
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Retorna todos os cards de artefato e encantamento dos cemitérios ao campo de batalha."
   },
   {
     "id": "screeching-scorchbeast",
@@ -12784,17 +13427,17 @@
     "art": "https://cards.scryfall.io/art_crop/front/9/6/967dbb24-3073-4c33-bfdf-b3eb9e8fe443.jpg?1783912407",
     "effect": {
       "kind": "creature",
-      "etb": {
+      "onAttack": {
+        "addRadOpp": 2
+      },
+      "onMill": {
+        "oncePerTurn": true,
         "token": {
-          "name": "Ficha Aliada",
+          "name": "Zumbi Mutante",
           "power": 2,
           "toughness": 2,
           "count": 1,
-          "keywords": [
-            "Flying",
-            "Menace"
-          ],
-          "color": "#eab308"
+          "color": "#a855f7"
         }
       }
     },
@@ -12803,7 +13446,7 @@
       "Voar",
       "Ameaçar"
     ],
-    "oraclePt": "Voar, Ameaçar."
+    "oraclePt": "Voar, Ameaçar.\nAo atacar: o oponente recebe 2 marcadores de Radiação.\nSempre que cartas não de terreno forem trituradas (1×/turno): cria 1 ficha Zumbi Mutante 2/2."
   },
   {
     "id": "hour-of-reckoning",
@@ -12843,13 +13486,12 @@
     "img": "https://cards.scryfall.io/normal/front/c/a/ca614808-4e09-4839-ae80-7c3ea6cf61fd.jpg?1783912370",
     "art": "https://cards.scryfall.io/art_crop/front/c/a/ca614808-4e09-4839-ae80-7c3ea6cf61fd.jpg?1783912370",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "wipe",
+      "nonTokenOnly": true
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Destrói todas as criaturas que não sejam fichas."
   },
   {
     "id": "hullbreaker-horror",
@@ -12900,7 +13542,7 @@
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo."
+    "oraclePt": "Lampejo.\nSempre que você conjurar uma mágica: devolve uma criatura inimiga para a mão do dono."
   },
   {
     "id": "blasphemous-act",
@@ -12945,7 +13587,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Destrói TODAS as criaturas no campo de batalha."
+    "oraclePt": "Causa 13 pontos de dano a cada criatura no campo de batalha (custa {1} a menos por criatura em campo)."
   },
   {
     "id": "an-offer-you-can-t-refuse",
@@ -13031,15 +13673,16 @@
     "art": "https://cards.scryfall.io/art_crop/front/5/3/53e3fa87-8de0-4e3a-90bf-780dd0a9fb48.jpg?1783906294",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1,
-      "etb": {
+      "teamPower": 0,
+      "teamToughness": 0,
+      "oppPermanentsEnterTapped": "creatures",
+      "onOppCreatureEtb": {
         "heal": 1
       }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "As criaturas que seus oponentes controlam entram no campo de batalha viradas.\nSempre que uma criatura inimiga entrar em campo: você ganha +1 PV."
   },
   {
     "id": "birds-of-paradise",
@@ -13135,7 +13778,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "vira até 1 criatura inimiga."
   },
   {
     "id": "hardened-scales",
@@ -13176,12 +13819,13 @@
     "art": "https://cards.scryfall.io/art_crop/front/1/2/1219d294-22b3-45de-91d9-8d80e27c2fd6.jpg?1783906258",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "counterBonus": 1
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Se um ou mais marcadores +1/+1 seriam colocados em uma criatura que você controla, coloque essa quantidade mais +1 marcador adicional."
   },
   {
     "id": "path-to-exile",
@@ -13226,7 +13870,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Exila a criatura alvo."
+    "oraclePt": "Exila a criatura inimiga alvo."
   },
   {
     "id": "reanimate",
@@ -13270,7 +13914,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Retorna a criatura mais poderosa do seu cemitério direto para o campo de batalha."
+    "oraclePt": "Retorna uma criatura do seu cemitério para o campo de batalha."
   },
   {
     "id": "sazh-s-chocobo",
@@ -13320,7 +13964,7 @@
     },
     "typeLinePt": "Criatura — Ave",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (0/1)."
+    "oraclePt": "Aterrissagem (ao baixar terreno): coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "skullclamp",
@@ -13367,7 +14011,7 @@
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {1}: A criatura equipada recebe +1/-1.\nQuando a criatura equipada morrer, compre 2 cartas."
+    "oraclePt": "Equipar {1}: A criatura equipada recebe +1/-1.\nQuando a criatura equipada morrer, compre 2 cartas.\nQuando esta permanente morrer: compre 2 cartas."
   },
   {
     "id": "stitcher-s-supplier",
@@ -13407,11 +14051,17 @@
     "img": "https://cards.scryfall.io/normal/front/f/a/fa6c734a-672b-44cb-9232-5688e3534ccc.jpg?1783906265",
     "art": "https://cards.scryfall.io/art_crop/front/f/a/fa6c734a-672b-44cb-9232-5688e3534ccc.jpg?1783906265",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "millSelf": 3
+      },
+      "onDies": {
+        "millSelf": 3
+      }
     },
     "typeLinePt": "Criatura — Zumbi",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/1)."
+    "oraclePt": "Ao entrar no campo: tritura 3 cartas.\nQuando esta permanente morrer: tritura 3 cartas."
   },
   {
     "id": "swords-to-plowshares",
@@ -13457,7 +14107,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Exila a criatura alvo. O controlador dela ganha vida igual ao poder da criatura."
+    "oraclePt": "Exila a criatura inimiga alvo. O controlador dela ganha vida igual ao poder da criatura."
   },
   {
     "id": "vandalblast",
@@ -13502,7 +14152,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo."
   },
   {
     "id": "farseek",
@@ -13548,7 +14198,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha. Depois embaralhe."
+    "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha."
   },
   {
     "id": "incubation-druid",
@@ -13588,11 +14238,27 @@
     "img": "https://cards.scryfall.io/normal/front/3/4/348d4546-3da5-4f78-82f3-9a79d2f9b0d1.jpg?1783906258",
     "art": "https://cards.scryfall.io/art_crop/front/3/4/348d4546-3da5-4f78-82f3-9a79d2f9b0d1.jpg?1783906258",
     "effect": {
-      "kind": "creature"
+      "kind": "manaDork",
+      "color": "ANY",
+      "amount": 1,
+      "counterBoostMana": 3,
+      "activated": [
+        {
+          "label": "{5}: Adaptar 3 (+3/+3 marcadores, passa a gerar 3 manas)",
+          "cost": 5,
+          "tap": false,
+          "sacSelf": false,
+          "oncePerTurn": true,
+          "buffSelf": [
+            3,
+            3
+          ]
+        }
+      ]
     },
     "typeLinePt": "Criatura — Elfo Druida",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (0/2)."
+    "oraclePt": "{T}: Adiciona 1 mana de qualquer cor (ou 3 manas se tiver marcador +1/+1).\n• {5}: Adaptar 3 (+3/+3 marcadores, passa a gerar 3 manas)."
   },
   {
     "id": "lightning-greaves",
@@ -13633,13 +14299,12 @@
       "power": 1,
       "toughness": 0,
       "grantKeywords": [
-        "Hexproof",
         "Haste"
       ]
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {0}: A criatura equipada recebe +1/+0 e Resistência à Magia e Ímpeto."
+    "oraclePt": "Equipar {0}: A criatura equipada recebe +1/+0 e Ímpeto."
   },
   {
     "id": "nature-s-lore",
@@ -13685,7 +14350,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha. Depois embaralhe."
+    "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha."
   },
   {
     "id": "night-s-whisper",
@@ -13731,7 +14396,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas. Você perde 2 pontos de vida."
+    "oraclePt": "Compre 2 cartas. Você perde 2 PV."
   },
   {
     "id": "puresteel-paladin",
@@ -13772,13 +14437,13 @@
     "art": "https://cards.scryfall.io/art_crop/front/b/7/b7f768ce-e30e-4da6-a2e3-3e67315b1766.jpg?1783906284",
     "effect": {
       "kind": "creature",
-      "etb": {
+      "onEquipmentEtb": {
         "draw": 1
       }
     },
     "typeLinePt": "Criatura — Humano Cavaleiro",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Metalurgia — Seus Equipamentos têm Equipar {0} enquanto você controlar 3 ou mais artefatos.\nSempre que um Equipamento entrar sob seu controle: compre 1 carta."
   },
   {
     "id": "rampant-growth",
@@ -13824,7 +14489,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha. Depois embaralhe."
+    "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha."
   },
   {
     "id": "sabotender",
@@ -13875,7 +14540,7 @@
     "keywordsPt": [
       "Alcance"
     ],
-    "oraclePt": "Alcance."
+    "oraclePt": "Alcance.\nAterrissagem (ao baixar terreno): causa 1 de dano ao oponente."
   },
   {
     "id": "snapcaster-mage",
@@ -13917,13 +14582,16 @@
     "img": "https://cards.scryfall.io/normal/front/4/7/4790a887-26dd-4a5f-9b85-10346cb6328b.jpg?1783904647",
     "art": "https://cards.scryfall.io/art_crop/front/4/7/4790a887-26dd-4a5f-9b85-10346cb6328b.jpg?1783904647",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "recastSpellFromGrave": true
+      }
     },
     "typeLinePt": "Criatura — Humano Mago",
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo."
+    "oraclePt": "Lampejo.\nAo entrar no campo: reconjura gratuitamente uma mágica instantânea ou feitiço do seu cemitério (exilando-a)."
   },
   {
     "id": "swiftfoot-boots",
@@ -13964,13 +14632,13 @@
       "power": 1,
       "toughness": 1,
       "grantKeywords": [
-        "Hexproof",
-        "Haste"
+        "Haste",
+        "Hexproof"
       ]
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {1}: A criatura equipada recebe +1/+1 e Resistência à Magia e Ímpeto."
+    "oraclePt": "Equipar {1}: A criatura equipada recebe +1/+1 e Ímpeto, Resistência à Magia."
   },
   {
     "id": "three-visits",
@@ -14016,7 +14684,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha. Depois embaralhe."
+    "oraclePt": "Escolha até 1 terreno do seu grimório e coloque direto no campo de batalha."
   },
   {
     "id": "archaeomancer-s-map",
@@ -14121,7 +14789,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nAo entrar no campo: cria 1 ficha Humano Soldado 1/1.\nSempre que outra criatura morrer: drena 1 PV do oponente."
   },
   {
     "id": "buster-sword",
@@ -14171,7 +14839,7 @@
     },
     "typeLinePt": "Artefato — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +3/+2 e Iniciativa.\nSempre que a criatura equipada causar dano de combate ao oponente, compre 1 carta."
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +3/+2 e Iniciativa.\nAo causar dano de combate ao oponente: compre 1 carta."
   },
   {
     "id": "chaos-warp",
@@ -14216,7 +14884,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo."
   },
   {
     "id": "chasm-skulker",
@@ -14257,22 +14925,25 @@
     "art": "https://cards.scryfall.io/art_crop/front/8/8/886ce333-44d7-458e-a3bb-a58d1d7fc69b.jpg?1783906278",
     "effect": {
       "kind": "creature",
+      "onDrawCard": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      },
       "onDies": {
         "token": {
-          "name": "Squid",
+          "name": "Lula",
           "power": 1,
           "toughness": 1,
           "count": 2,
-          "tapped": false,
-          "keywords": [],
           "color": "#38bdf8"
-        },
-        "unblockableSelf": true
+        }
       }
     },
     "typeLinePt": "Criatura — Squid Horror",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/1)."
+    "oraclePt": "Sempre que você comprar uma carta: coloca marcador +1/+1 nesta criatura.\nQuando esta permanente morrer: cria 2 fichas Lula 1/1."
   },
   {
     "id": "cultivate",
@@ -14319,7 +14990,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Escolha até 2 terrenos do seu grimório: coloque 1 direto no campo de batalha e 1 na sua mão. Depois embaralhe."
+    "oraclePt": "Escolha até 2 terrenos do seu grimório: coloque 1 no campo de batalha e 1 na sua mão."
   },
   {
     "id": "inspiring-call",
@@ -14369,7 +15040,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 e ganha Indestrutível até o final do turno. Compre 1 carta."
+    "oraclePt": "compre 1 carta; concede Indestrutível até o final do turno."
   },
   {
     "id": "laughing-mad",
@@ -14410,11 +15081,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/c/d/cd5b9daf-6325-4eb4-a069-4a8cc7807884.jpg?1783906603",
     "effect": {
       "kind": "draw",
+      "discardCost": 1,
       "amount": 2
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Descarte 1 carta: Compre 2 cartas."
   },
   {
     "id": "morbid-opportunist",
@@ -14454,11 +15126,15 @@
     "img": "https://cards.scryfall.io/normal/front/4/4/44b14a83-ba66-4c94-8b67-ebe577024532.jpg?1783906271",
     "art": "https://cards.scryfall.io/art_crop/front/4/4/44b14a83-ba66-4c94-8b67-ebe577024532.jpg?1783906271",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOtherDies": {
+        "oncePerTurn": true,
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura — Humano Ladino",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/3)."
+    "oraclePt": "Sempre que outra criatura morrer: compre 1 carta."
   },
   {
     "id": "murderous-rider",
@@ -14560,7 +15236,7 @@
     "keywordsPt": [
       "Ameaçar"
     ],
-    "oraclePt": "Ameaçar."
+    "oraclePt": "Ameaçar.\nSempre que uma criatura sua causar dano de combate ao oponente: cria 1 ficha de Tesouro."
   },
   {
     "id": "propaganda",
@@ -14601,12 +15277,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/8/f/8fdbe10e-4a5c-43ee-abb5-20a8d5be9727.jpg?1783906281",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onUpkeep": {
+        "tapOpp": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "No início do seu turno: vira até 1 criatura inimiga."
   },
   {
     "id": "traveling-chocobo",
@@ -14653,7 +15332,7 @@
     },
     "typeLinePt": "Criatura — Ave",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: coloca 1 terreno básico no campo de batalha."
+    "oraclePt": "Ao entrar no campo: busca 1 terreno básico para o campo de batalha."
   },
   {
     "id": "anger",
@@ -14701,7 +15380,7 @@
     "keywordsPt": [
       "Ímpeto"
     ],
-    "oraclePt": "Ímpeto."
+    "oraclePt": "Ímpeto.\nEnquanto Anger estiver no seu cemitério e você controlar um terreno/Montanha, todas as criaturas que você controla têm Ímpeto."
   },
   {
     "id": "archmage-emeritus",
@@ -14749,7 +15428,7 @@
     },
     "typeLinePt": "Criatura — Humano Mago",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Sempre que você conjurar uma mágica instantânea ou feitiço: compre 1 carta."
   },
   {
     "id": "big-score",
@@ -14790,6 +15469,7 @@
     "art": "https://cards.scryfall.io/art_crop/front/6/7/67d41ba2-a908-4613-b275-6ffe4165e48a.jpg?1783906265",
     "effect": {
       "kind": "draw",
+      "discardCost": 1,
       "amount": 2,
       "extra": {
         "token": {
@@ -14800,7 +15480,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas. Cria 2 Tesouros (+2 de mana nesta rodada)."
+    "oraclePt": "Descarte 1 carta: Compre 2 cartas.\ncria 2 fichas de Tesouro."
   },
   {
     "id": "clever-concealment",
@@ -14888,12 +15568,12 @@
     "effect": {
       "kind": "multi",
       "extra": {
-        "damageOpp": 2
+        "drain": 4
       }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "drena 4 PV do oponente."
   },
   {
     "id": "forgotten-ancient",
@@ -14933,11 +15613,23 @@
     "img": "https://cards.scryfall.io/normal/front/d/e/de0f3be6-4e5b-4186-af49-fe3dadadcd01.jpg?1783906259",
     "art": "https://cards.scryfall.io/art_crop/front/d/e/de0f3be6-4e5b-4186-af49-fe3dadadcd01.jpg?1783906259",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onCastSpell": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      },
+      "onOppCastSpell": {
+        "buffSelf": [
+          1,
+          1
+        ]
+      }
     },
     "typeLinePt": "Criatura — Elemental",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (0/3)."
+    "oraclePt": "Sempre que você conjurar uma mágica: coloca marcador +1/+1 nesta criatura.\nSempre que o oponente conjurar uma mágica: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "harmonize",
@@ -15032,7 +15724,7 @@
     },
     "typeLinePt": "Criatura — Humano Pirata",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/4)."
+    "oraclePt": "Sempre que outra criatura morrer: cria 1 ficha de Tesouro."
   },
   {
     "id": "pull-from-tomorrow",
@@ -15073,11 +15765,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/3/1/31d56cda-ee00-4037-a2e3-e17286750b0b.jpg?1783906275",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 3,
+      "discardAfter": 1
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Compre 3 cartas. Depois descarte 1 carta."
   },
   {
     "id": "rite-of-replication",
@@ -15129,7 +15822,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "cria 1 ficha Cópia de Rite of Replic 2/2."
   },
   {
     "id": "snuff-out",
@@ -15174,7 +15867,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo."
   },
   {
     "id": "solemn-simulacrum",
@@ -15221,7 +15914,7 @@
     },
     "typeLinePt": "Criatura Artefato — Golem",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: compre 1 carta; coloca 1 terreno básico no campo de batalha."
+    "oraclePt": "Ao entrar no campo: compre 1 carta; busca 1 terreno básico para o campo de batalha.\nQuando esta permanente morrer: compre 1 carta."
   },
   {
     "id": "syphon-mind",
@@ -15307,11 +16000,31 @@
     "art": "https://cards.scryfall.io/art_crop/front/0/f/0f93b6ac-54ce-45d0-8549-19307406e6e5.jpg?1783906621",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "costReduction": {
+        "color": "B",
+        "amount": 1
+      },
+      "onOtherDies": {
+        "heal": 2
+      },
+      "activated": [
+        {
+          "label": "{6}, {T}: Reanimar criatura com +2/+2",
+          "cost": 6,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "reanimate": true,
+          "buffAlly": [
+            2,
+            2
+          ]
+        }
+      ]
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "Mágicas pretas que você conjura custam {1} a menos.\nSempre que outra criatura morrer: você ganha +2 PV.\n• {6}, {T}: Reanimar criatura com +2/+2."
   },
   {
     "id": "the-earth-crystal",
@@ -15352,11 +16065,28 @@
     "art": "https://cards.scryfall.io/art_crop/front/d/5/d585e218-3dc8-4fbd-8ad2-795fbc9b2155.jpg?1783906588",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "costReduction": {
+        "color": "G",
+        "amount": 1
+      },
+      "counterDoubler": true,
+      "activated": [
+        {
+          "label": "{6}, {T}: Colocar +2/+2 em criatura aliada",
+          "cost": 6,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "buffAlly": [
+            2,
+            2
+          ]
+        }
+      ]
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "Mágicas verdes que você conjura custam {1} a menos.\nSe um ou mais marcadores +1/+1 seriam colocados em uma criatura que você controla, coloque o DOBRO de marcadores em vez disso.\n• {6}, {T}: Colocar +2/+2 em criatura aliada."
   },
   {
     "id": "the-fire-crystal",
@@ -15397,28 +16127,41 @@
     "art": "https://cards.scryfall.io/art_crop/front/e/a/ea430b17-2014-4b8e-b53f-43bcfc06f7cd.jpg?1783906605",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1,
+      "costReduction": {
+        "color": "R",
+        "amount": 1
+      },
+      "staticBuff": {
+        "excludeSelf": false,
+        "teamPower": 0,
+        "teamToughness": 0,
+        "teamKeywords": [
+          "Haste"
+        ]
+      },
       "activated": [
         {
-          "label": "{6}, {T}: Cria 1× Cópia de The Fire Cryst 2/2",
+          "label": "{6}, {T}: Criar ficha Reflexo Ígneo 3/3 com Ímpeto",
           "cost": 6,
           "tap": true,
           "sacSelf": false,
           "oncePerTurn": false,
           "token": {
-            "name": "Cópia de The Fire Cryst",
-            "power": 2,
-            "toughness": 2,
+            "name": "Reflexo Ígneo",
+            "power": 3,
+            "toughness": 3,
+            "keywords": [
+              "Haste"
+            ],
             "count": 1,
-            "keywords": [],
-            "color": "#38bdf8"
+            "color": "#ef4444"
           }
         }
       ]
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "Mágicas vermelhas que você conjura custam {1} a menos.\nSuas criaturas têm Ímpeto.\n• {6}, {T}: Criar ficha Reflexo Ígneo 3/3 com Ímpeto."
   },
   {
     "id": "the-regalia",
@@ -15470,7 +16213,7 @@
     "keywordsPt": [
       "Ímpeto"
     ],
-    "oraclePt": "Ímpeto.\nAo entrar no campo de batalha: cria ficha Regalia (Veículo) 4/4."
+    "oraclePt": "Ímpeto.\nAo entrar no campo de batalha: cria 1 ficha Regalia (Veículo) 4/4 com Ímpeto."
   },
   {
     "id": "the-water-crystal",
@@ -15511,11 +16254,25 @@
     "art": "https://cards.scryfall.io/art_crop/front/e/0/e0af8436-797b-4e1f-b21a-d8e93701c3c9.jpg?1783906626",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "costReduction": {
+        "color": "U",
+        "amount": 1
+      },
+      "oppMillBonus": 4,
+      "activated": [
+        {
+          "label": "{6}, {T}: Oponente tritura cartas iguais à sua mão",
+          "cost": 6,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "millOpp": "handSize"
+        }
+      ]
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "Mágicas azuis que você conjura custam {1} a menos.\nSe o oponente fosse triturar uma ou mais cartas, ele tritura essa quantidade mais 4 cartas.\n• {6}, {T}: Oponente tritura cartas iguais à sua mão."
   },
   {
     "id": "the-wind-crystal",
@@ -15573,7 +16330,7 @@
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta.\n• {6}, {T}: Aliados ganham Flying, Lifelink."
   },
   {
     "id": "inexorable-tide",
@@ -15614,12 +16371,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/a/9/a992fad9-1dd1-47fe-b315-a62f7875f3be.jpg?1783906279",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onCastSpell": {
+        "proliferate": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Sempre que você conjurar uma mágica: prolifera."
   },
   {
     "id": "austere-command",
@@ -15682,7 +16442,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Escolha dois —\n• Destrói artefatos/encantamentos\n• Destrói artefatos/encantamentos\n• Destrói todas as criaturas\n• Destrói todas as criaturas"
   },
   {
     "id": "combustible-gearhulk",
@@ -15788,15 +16548,15 @@
           "label": "Destrói artefatos/encantamentos"
         },
         {
-          "heal": 3,
-          "label": "Ganha +3 PV"
+          "exileGraveyards": true,
+          "label": "Ativar efeito"
         }
       ],
       "chooseCount": "any"
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Escolha um ou mais —\n• Destrói artefatos/encantamentos\n• Destrói todas as criaturas\n• Destrói artefatos/encantamentos\n• Ativar efeito"
   },
   {
     "id": "hellkite-tyrant",
@@ -15920,7 +16680,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Escolha um ou mais —\n• Devolve criatura à mão\n• Devolve criatura à mão\n• Devolve criatura à mão\n• Cria 1× Cópia de Sublime Epipha 2/2\n• Compra 1 carta(s)"
   },
   {
     "id": "sun-titan",
@@ -15962,13 +16722,23 @@
     "img": "https://cards.scryfall.io/normal/front/e/1/e135d544-2a3e-4b22-ae4d-6c2203769e2a.jpg?1783906282",
     "art": "https://cards.scryfall.io/art_crop/front/e/1/e135d544-2a3e-4b22-ae4d-6c2203769e2a.jpg?1783906282",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "returnFromGrave": "permanent",
+        "returnToBattlefield": true,
+        "returnMaxCmc": 3
+      },
+      "onAttack": {
+        "returnFromGrave": "permanent",
+        "returnToBattlefield": true,
+        "returnMaxCmc": 3
+      }
     },
     "typeLinePt": "Criatura — Giant",
     "keywordsPt": [
       "Vigilância"
     ],
-    "oraclePt": "Vigilância."
+    "oraclePt": "Vigilância.\nAo entrar no campo: retorna uma permanente do seu cemitério ao campo de batalha.\nAo atacar: retorna uma permanente do seu cemitério ao campo de batalha."
   },
   {
     "id": "dig-through-time",
@@ -16059,7 +16829,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Destrói todas as criaturas no campo de batalha."
   },
   {
     "id": "rise-of-the-dark-realms",
@@ -16099,13 +16869,12 @@
     "img": "https://cards.scryfall.io/normal/front/9/5/953c7338-e30d-452c-89ff-0c5fca690b2f.jpg?1783906272",
     "art": "https://cards.scryfall.io/art_crop/front/9/5/953c7338-e30d-452c-89ff-0c5fca690b2f.jpg?1783906272",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "reanimate",
+      "allGraveyards": true
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Coloca todos os cards de criatura de todos os cemitérios no campo de batalha sob seu controle."
   },
   {
     "id": "summon-bahamut",
@@ -16158,7 +16927,7 @@
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar.\nAo entrar no campo: causa 4 de dano ao oponente; destrói a maior criatura inimiga."
+    "oraclePt": "Voar.\nAo entrar no campo: causa 4 de dano ao oponente; compre 2 cartas; destrói a criatura inimiga alvo.\nNo início do seu turno: destrói a criatura inimiga alvo."
   },
   {
     "id": "pact-of-negation",
@@ -16198,13 +16967,12 @@
     "img": "https://cards.scryfall.io/normal/front/0/9/09535dd7-5d14-426e-8bbb-efdfe9b7543d.jpg?1783914186",
     "art": "https://cards.scryfall.io/art_crop/front/0/9/09535dd7-5d14-426e-8bbb-efdfe9b7543d.jpg?1783914186",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "counterOrBounce",
+      "draw": 0
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Anula o avanço inimigo devolvendo a criatura alvo para a mão do dono (ou compra 1 carta se o campo inimigo estiver vazio)."
   },
   {
     "id": "consider",
@@ -16245,11 +17013,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/1/6/1668af50-abd3-4b12-974a-b19fd010dc3e.jpg?1783915952",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 1,
+      "millSelf": 1
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Compre 1 carta. Triture 1 carta."
   },
   {
     "id": "delighted-halfling",
@@ -16289,11 +17058,13 @@
     "img": "https://cards.scryfall.io/normal/front/7/1/71384418-173a-4f77-adab-56e52fa23692.jpg?1783916276",
     "art": "https://cards.scryfall.io/art_crop/front/7/1/71384418-173a-4f77-adab-56e52fa23692.jpg?1783916276",
     "effect": {
-      "kind": "creature"
+      "kind": "manaDork",
+      "color": "ANY",
+      "amount": 1
     },
     "typeLinePt": "Criatura — Pequenino Cidadão",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/2)."
+    "oraclePt": "{T}: Adiciona 1 mana de qualquer cor."
   },
   {
     "id": "faithless-looting",
@@ -16334,11 +17105,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/5/7/57102ba6-79ab-4487-a62a-926b30682421.jpg?1783915937",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 2,
+      "discardAfter": 2
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Compre 2 cartas. Depois descarte 2 cartas."
   },
   {
     "id": "preordain",
@@ -16379,11 +17151,11 @@
     "art": "https://cards.scryfall.io/art_crop/front/6/e/6e681c39-aa00-4c6d-b077-affe3b90bed8.jpg?1783915948",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 1
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Compre 1 carta."
   },
   {
     "id": "soul-s-attendant",
@@ -16426,11 +17198,14 @@
       "kind": "creature",
       "onOtherCreatureEtb": {
         "heal": 1
+      },
+      "onOppCreatureEtb": {
+        "heal": 1
       }
     },
     "typeLinePt": "Criatura — Humano Clérigo",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/1)."
+    "oraclePt": "Sempre que outra criatura aliada entrar em campo: você ganha +1 PV.\nSempre que uma criatura inimiga entrar em campo: você ganha +1 PV."
   },
   {
     "id": "swan-song",
@@ -16470,13 +17245,12 @@
     "img": "https://cards.scryfall.io/normal/front/6/7/67c5aa41-9c40-4bd3-8e74-29f216b9bc77.jpg?1783915948",
     "art": "https://cards.scryfall.io/art_crop/front/6/7/67c5aa41-9c40-4bd3-8e74-29f216b9bc77.jpg?1783915948",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "counterOrBounce",
+      "draw": 0
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Anula o avanço inimigo devolvendo a criatura alvo para a mão do dono (ou compra 1 carta se o campo inimigo estiver vazio)."
   },
   {
     "id": "arcane-denial",
@@ -16516,12 +17290,12 @@
     "img": "https://cards.scryfall.io/normal/front/7/e/7e0cc18d-c6b8-4db1-ac07-0f17ae6d6c95.jpg?1783915955",
     "art": "https://cards.scryfall.io/art_crop/front/7/e/7e0cc18d-c6b8-4db1-ac07-0f17ae6d6c95.jpg?1783915955",
     "effect": {
-      "kind": "draw",
-      "amount": 2
+      "kind": "counterOrBounce",
+      "draw": 1
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Anula o avanço inimigo devolvendo a criatura alvo para a mão do dono (ou compra 1 carta se o campo inimigo estiver vazio). Compre +1 carta."
   },
   {
     "id": "borne-upon-a-wind",
@@ -16562,11 +17336,11 @@
     "art": "https://cards.scryfall.io/art_crop/front/a/9/a9379675-1a32-4e2b-8aaf-5f908c595f31.jpg?1783916321",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 1
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Compre 1 carta."
   },
   {
     "id": "call-of-the-ring",
@@ -16607,12 +17381,19 @@
     "art": "https://cards.scryfall.io/art_crop/front/a/9/a92a2c5a-e450-494a-b23b-7ac0a6c50535.jpg?1783916310",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onUpkeep": {
+        "ringTempts": true
+      },
+      "onRingTempts": {
+        "lifeLoss": 2,
+        "draw": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Sempre que o Anel tentar você: você perde 2 PV; compre 1 carta.\nNo início do seu turno: o Anel tenta você."
   },
   {
     "id": "diabolic-intent",
@@ -16652,13 +17433,13 @@
     "img": "https://cards.scryfall.io/normal/front/0/f/0f2917bc-d7db-4b7b-8366-6c992869603f.jpg?1783914184",
     "art": "https://cards.scryfall.io/art_crop/front/0/f/0f2917bc-d7db-4b7b-8366-6c992869603f.jpg?1783914184",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "tutor",
+      "filter": "any",
+      "sacCreatureCost": true
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Custo adicional: sacrifique uma criatura. Procure em seu grimório por um card, revele-o, coloque-o na sua mão e embaralhe."
   },
   {
     "id": "feed-the-swarm",
@@ -16703,7 +17484,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo."
   },
   {
     "id": "flowering-of-the-white-tree",
@@ -16744,18 +17525,19 @@
     "art": "https://cards.scryfall.io/art_crop/front/2/2/2203b2cd-48e5-471a-85fe-dc81012e5d61.jpg?1783916332",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1,
+      "teamPower": 0,
+      "teamToughness": 0,
       "staticBuff": {
         "excludeSelf": false,
         "teamPower": 1,
         "teamToughness": 1,
+        "extraLegendaryPower": 1,
         "teamKeywords": []
       }
     },
     "typeLinePt": "Encantamento Lendário",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1 (criaturas lendárias recebem +1/+0 extra)."
   },
   {
     "id": "glamdring",
@@ -16792,13 +17574,20 @@
     "art": "https://cards.scryfall.io/art_crop/front/8/2/8296ebf7-45ed-4b38-acf2-b48d9fb3e706.jpg?1783916240",
     "effect": {
       "kind": "equipment",
-      "equipCost": 2,
-      "power": 2,
-      "toughness": 2
+      "equipCost": 3,
+      "power": 0,
+      "toughness": 0,
+      "grantKeywords": [
+        "First strike"
+      ],
+      "scaleInstSorcGrave": true,
+      "onCombatDamage": {
+        "draw": 1
+      }
     },
     "typeLinePt": "Artefato Lendário — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Equipar {3}: A criatura equipada recebe +1/+0 para cada mágica instantânea e feitiço no seu cemitério e Iniciativa.\nAo causar dano de combate ao oponente: compre 1 carta."
   },
   {
     "id": "orcish-bowmasters",
@@ -16846,7 +17635,7 @@
         "amass": 1,
         "amassName": "Exército Orc"
       },
-      "onUpkeep": {
+      "onOppExtraDraw": {
         "damageOpp": 1,
         "amass": 1,
         "amassName": "Exército Orc"
@@ -16856,7 +17645,7 @@
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo.\nAo entrar no campo: compre 1 carta."
+    "oraclePt": "Lampejo.\nAo entrar no campo: causa 1 de dano ao oponente; arregimenta Exército Orc 1.\nSempre que o oponente comprar cartas extras: causa 1 de dano ao oponente; arregimenta Exército Orc 1."
   },
   {
     "id": "reprieve",
@@ -16896,12 +17685,12 @@
     "img": "https://cards.scryfall.io/normal/front/1/b/1bd3fa8a-6c50-4f7f-9ae3-0810eec5e3db.jpg?1783916330",
     "art": "https://cards.scryfall.io/art_crop/front/1/b/1bd3fa8a-6c50-4f7f-9ae3-0810eec5e3db.jpg?1783916330",
     "effect": {
-      "kind": "draw",
-      "amount": 2
+      "kind": "counterOrBounce",
+      "draw": 1
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Anula o avanço inimigo devolvendo a criatura alvo para a mão do dono (ou compra 1 carta se o campo inimigo estiver vazio). Compre +1 carta."
   },
   {
     "id": "slip-on-the-ring",
@@ -16941,12 +17730,12 @@
     "img": "https://cards.scryfall.io/normal/front/2/e/2e20c2b8-ffe3-4d14-8588-f89719358e3d.jpg?1783916325",
     "art": "https://cards.scryfall.io/art_crop/front/2/e/2e20c2b8-ffe3-4d14-8588-f89719358e3d.jpg?1783916325",
     "effect": {
-      "kind": "exile",
-      "target": "creature"
+      "kind": "flicker",
+      "ringTempts": true
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Exila a criatura alvo."
+    "oraclePt": "Exila e retorna sua criatura aliada ao campo de batalha desvirada (reativando seus efeitos de entrada). O Anel tenta você."
   },
   {
     "id": "thrill-of-possibility",
@@ -16987,11 +17776,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/7/f/7f81cdab-2a4e-4518-bfc3-7ccda8f2e806.jpg?1783915927",
     "effect": {
       "kind": "draw",
+      "discardCost": 1,
       "amount": 2
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Descarte 1 carta: Compre 2 cartas."
   },
   {
     "id": "and-ril-flame-of-the-west",
@@ -17029,8 +17819,8 @@
     "effect": {
       "kind": "equipment",
       "equipCost": 2,
-      "power": 2,
-      "toughness": 2,
+      "power": 3,
+      "toughness": 1,
       "onAttack": {
         "token": {
           "name": "Espírito",
@@ -17047,7 +17837,7 @@
     },
     "typeLinePt": "Artefato Lendário — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Equipar {2}: A criatura equipada recebe +3/+1.\nSempre que a criatura equipada/encantada atacar: cria 2 fichas Espírito 1/1 com Voar."
   },
   {
     "id": "beast-within",
@@ -17088,11 +17878,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/2/b/2baf505b-ea99-470b-ac87-fd4fb8f5f322.jpg?1783915927",
     "effect": {
       "kind": "destroy",
-      "target": "creature"
+      "target": "creature",
+      "oppBeastToken": true
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo. O controlador dela cria uma ficha de Fera 3/3."
   },
   {
     "id": "bilbo-s-ring",
@@ -17129,17 +17920,21 @@
     "art": "https://cards.scryfall.io/art_crop/front/9/1/91dbeac4-1c39-4a4f-84e7-1b71f7468c8f.jpg?1783916214",
     "effect": {
       "kind": "equipment",
-      "equipCost": 2,
-      "power": 2,
-      "toughness": 2,
+      "equipCost": 3,
+      "power": 0,
+      "toughness": 0,
+      "grantKeywords": [
+        "Hexproof"
+      ],
       "onAttack": {
+        "unblockableSelf": true,
         "draw": 1,
         "lifeLoss": 1
       }
     },
     "typeLinePt": "Artefato Lendário — Equipamento",
     "keywordsPt": [],
-    "oraclePt": "Equipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Equipar {3}: A criatura equipada recebe Resistência à Magia.\nSempre que a criatura equipada/encantada atacar: você perde 1 PV; compre 1 carta; torna-se imbloqueável neste turno."
   },
   {
     "id": "combat-celebrant",
@@ -17179,11 +17974,18 @@
     "img": "https://cards.scryfall.io/normal/front/0/b/0be1c60b-511b-4d88-93d3-7910c082245a.jpg?1783915939",
     "art": "https://cards.scryfall.io/art_crop/front/0/b/0be1c60b-511b-4d88-93d3-7910c082245a.jpg?1783915939",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "untapTeam": true,
+        "tempBuffTeam": [
+          1,
+          0
+        ]
+      }
     },
     "typeLinePt": "Criatura — Humano Guerreiro",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (4/1)."
+    "oraclePt": "Ao atacar: suas criaturas recebem +1/+0 até o final do turno; desvira todas as suas criaturas."
   },
   {
     "id": "fiery-inscription",
@@ -17229,11 +18031,14 @@
       "onCastSpell": {
         "damageOpp": 2,
         "onlyInstantSorcery": true
+      },
+      "etb": {
+        "ringTempts": true
       }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nAo entrar no campo: o Anel tenta você.\nSempre que você conjurar uma mágica instantânea ou feitiço: causa 2 de dano ao oponente."
   },
   {
     "id": "forge-anew",
@@ -17274,12 +18079,17 @@
     "art": "https://cards.scryfall.io/art_crop/front/5/6/56274b88-6e3f-4538-bb0c-eb5e52a58ef3.jpg?1783916332",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "freeFirstEquip": true,
+      "etb": {
+        "returnFromGrave": "equipment",
+        "returnToBattlefield": true
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Você pode pagar {0} na primeira habilidade de Equipar que ativar em cada um dos seus turnos.\nAo entrar no campo: retorna um card de Equipamento do seu cemitério ao campo de batalha."
   },
   {
     "id": "guttersnipe",
@@ -17327,7 +18137,7 @@
     },
     "typeLinePt": "Criatura — Goblin Xamã",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Sempre que você conjurar uma mágica instantânea ou feitiço: causa 2 de dano ao oponente."
   },
   {
     "id": "mentor-of-the-meek",
@@ -17367,11 +18177,15 @@
     "img": "https://cards.scryfall.io/normal/front/b/a/baaf85d2-3595-45ec-8257-f7bc301d308b.jpg?1783915961",
     "art": "https://cards.scryfall.io/art_crop/front/b/a/baaf85d2-3595-45ec-8257-f7bc301d308b.jpg?1783915961",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onOtherCreatureEtb": {
+        "maxPower": 2,
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura — Humano Soldado",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Sempre que outra criatura aliada entrar em campo: compre 1 carta."
   },
   {
     "id": "mithril-coat",
@@ -17411,16 +18225,21 @@
     "art": "https://cards.scryfall.io/art_crop/front/0/f/0fd1fc09-a09d-45e6-8a07-3a8a83b4e6ec.jpg?1783916237",
     "effect": {
       "kind": "equipment",
-      "equipCost": 2,
-      "power": 2,
-      "toughness": 2
+      "equipCost": 3,
+      "power": 0,
+      "toughness": 0,
+      "grantKeywords": [
+        "Indestructible"
+      ],
+      "etbAttachAlly": true,
+      "preferLegendary": true
     },
     "typeLinePt": "Artefato Lendário — Equipamento",
     "keywordsPt": [
       "Indestrutível",
       "Lampejo"
     ],
-    "oraclePt": "Indestrutível, Lampejo.\nEquipar {2}: A criatura equipada recebe +2/+2."
+    "oraclePt": "Indestrutível, Lampejo.\nAo entrar no campo de batalha, anexa-se automaticamente a uma criatura aliada.\nEquipar {3}: A criatura equipada recebe Indestrutível."
   },
   {
     "id": "nazg-l",
@@ -17464,7 +18283,10 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "buffTeam": [
+        "ringTempts": true
+      },
+      "onRingTempts": {
+        "buffSelf": [
           1,
           1
         ]
@@ -17474,7 +18296,7 @@
     "keywordsPt": [
       "Toque Mortífero"
     ],
-    "oraclePt": "Toque Mortífero.\nAo entrar no campo: todas as suas criaturas recebem +1/+1."
+    "oraclePt": "Toque Mortífero.\nAo entrar no campo: o Anel tenta você.\nSempre que o Anel tentar você: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "phial-of-galadriel",
@@ -17557,13 +18379,13 @@
     "img": "https://cards.scryfall.io/normal/front/3/7/3700a65c-6f54-4d56-9c6f-8364c45a058c.jpg?1783916246",
     "art": "https://cards.scryfall.io/art_crop/front/3/7/3700a65c-6f54-4d56-9c6f-8364c45a058c.jpg?1783916246",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "tutor",
+      "filter": "any",
+      "ringTempts": true
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Procure em seu grimório por um card, revele-o, coloque-o na sua mão e embaralhe. O Anel tenta você."
   },
   {
     "id": "rising-of-the-day",
@@ -17604,18 +18426,21 @@
     "art": "https://cards.scryfall.io/art_crop/front/d/4/d4fbcac6-8ac9-44a8-9d1a-03d0799ac253.jpg?1783916282",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1,
+      "teamPower": 0,
+      "teamToughness": 0,
       "staticBuff": {
         "excludeSelf": false,
-        "teamPower": 1,
+        "teamPower": 0,
         "teamToughness": 0,
-        "teamKeywords": []
+        "extraLegendaryPower": 1,
+        "teamKeywords": [
+          "Haste"
+        ]
       }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas têm Ímpeto (criaturas lendárias recebem +1/+0 extra)."
   },
   {
     "id": "saruman-s-trickery",
@@ -17655,28 +18480,16 @@
     "img": "https://cards.scryfall.io/normal/front/8/e/8eb6c23b-e52e-4533-9625-884eb0a4d866.jpg?1783916315",
     "art": "https://cards.scryfall.io/art_crop/front/8/e/8eb6c23b-e52e-4533-9625-884eb0a4d866.jpg?1783916315",
     "effect": {
-      "kind": "token",
-      "token": {
-        "name": "Orc Army",
-        "power": 0,
-        "toughness": 0,
-        "count": 1,
-        "tapped": false,
-        "keywords": [],
-        "color": "#a855f7"
-      },
-      "amass": 1,
-      "amassName": "Exército Orc",
+      "kind": "counterOrBounce",
+      "draw": 0,
       "extra": {
-        "buffSelf": [
-          1,
-          1
-        ]
+        "amass": 1,
+        "amassName": "Exército Orc"
       }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Anula o avanço inimigo devolvendo a criatura alvo para a mão do dono (ou compra 1 carta se o campo inimigo estiver vazio).\narregimenta Exército Orc 1."
   },
   {
     "id": "sauron-s-ransom",
@@ -17718,13 +18531,14 @@
     "img": "https://cards.scryfall.io/normal/front/6/b/6b98850c-ad69-42da-b91a-8dc5e226c444.jpg?1783916244",
     "art": "https://cards.scryfall.io/art_crop/front/6/b/6b98850c-ad69-42da-b91a-8dc5e226c444.jpg?1783916244",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "draw",
+      "amount": 2,
+      "millSelf": 2,
+      "ringTempts": true
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Compre 2 cartas. Triture 2 cartas. O Anel tenta você."
   },
   {
     "id": "shared-animosity",
@@ -17776,7 +18590,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nAo atacar: recebe +1/+0 até o final do turno."
   },
   {
     "id": "shiny-impetus",
@@ -17816,9 +18630,9 @@
     "img": "https://cards.scryfall.io/normal/front/a/0/a02cac8f-6d0f-439d-bd0e-e76514c1a685.jpg?1783915930",
     "art": "https://cards.scryfall.io/art_crop/front/a/0/a02cac8f-6d0f-439d-bd0e-e76514c1a685.jpg?1783915930",
     "effect": {
-      "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1,
+      "kind": "allyAura",
+      "power": 2,
+      "toughness": 2,
       "onAttack": {
         "token": {
           "tokenKind": "treasure",
@@ -17828,7 +18642,7 @@
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Encantar criatura aliada: a criatura encantada recebe +2/+2.\nSempre que a criatura equipada/encantada atacar: cria 1 ficha de Tesouro."
   },
   {
     "id": "tireless-provisioner",
@@ -17879,7 +18693,7 @@
     },
     "typeLinePt": "Criatura — Elfo Batedor",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/2)."
+    "oraclePt": "Aterrissagem (ao baixar terreno): você ganha +3 PV; cria 1 ficha de Comida."
   },
   {
     "id": "toxic-deluge",
@@ -17921,12 +18735,13 @@
     "effect": {
       "kind": "multi",
       "extra": {
-        "weakenOpp": 2
+        "lifeLoss": 3,
+        "massWeaken": 3
       }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "você perde 3 PV; todas as criaturas recebem -3/-3 até o final do turno."
   },
   {
     "id": "unbreakable-formation",
@@ -17980,7 +18795,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "coloca marcador +1/+1 nesta criatura; suas criaturas ganham Vigilância, Indestrutível até o final do turno."
   },
   {
     "id": "deep-analysis",
@@ -18065,13 +18880,13 @@
     "img": "https://cards.scryfall.io/normal/front/7/4/74d189fc-48fe-40f5-ae56-34b4dfc068d0.jpg?1783915950",
     "art": "https://cards.scryfall.io/art_crop/front/7/4/74d189fc-48fe-40f5-ae56-34b4dfc068d0.jpg?1783915950",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "draw",
+      "amount": 2,
+      "millSelf": 3
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Compre 2 cartas. Triture 3 cartas."
   },
   {
     "id": "mirkwood-bats",
@@ -18122,7 +18937,7 @@
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar."
+    "oraclePt": "Voar.\nSempre que você criar uma ficha: causa 1 de dano ao oponente."
   },
   {
     "id": "one-ring-to-rule-them-all",
@@ -18163,12 +18978,19 @@
     "art": "https://cards.scryfall.io/art_crop/front/b/b/bb2dc2e0-f393-4442-818b-d3b860bfffd0.jpg?1783916298",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "etb": {
+        "ringTempts": true,
+        "millBoth": 2
+      },
+      "onUpkeep": {
+        "damageOpp": 3
+      }
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Ao entrar no campo: o Anel tenta você; cada jogador tritura 2 cartas.\nNo início do seu turno: causa 3 de dano ao oponente."
   },
   {
     "id": "the-one-ring",
@@ -18228,7 +19050,7 @@
     "keywordsPt": [
       "Indestrutível"
     ],
-    "oraclePt": "Indestrutível.\nAo entrar no campo de batalha: compre 2 cartas; ganhe +3 pontos de vida; você fica protegido contra todo dano até seu próximo turno."
+    "oraclePt": "Indestrutível.\nAo entrar no campo de batalha: compre 2 cartas; ganhe +3 PV; proteção total contra dano até seu próximo turno.\nNo início do seu turno: você perde 1 PV.\n• {T}: Compra 1 carta(s)."
   },
   {
     "id": "fumigate",
@@ -18276,7 +19098,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Destrói todas as criaturas no campo de batalha.\nvocê ganha +1 PV."
   },
   {
     "id": "l-rien-revealed",
@@ -18380,7 +19202,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Escolha um —\n• Devolve criatura à mão\n• Devolve criatura à mão\n• Compra 1 carta(s)"
   },
   {
     "id": "raise-the-palisade",
@@ -18467,12 +19289,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/6/1/61248b5d-3f4b-4329-a1af-7252443883a0.jpg?1783915940",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onLifeGain": {
+        "oppLoseEqualLife": true
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Sempre que você ganhar vida: o oponente perde essa mesma quantidade de pontos de vida."
   },
   {
     "id": "scourge-of-the-throne",
@@ -18526,7 +19351,7 @@
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar."
+    "oraclePt": "Voar.\nAo atacar: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "storm-of-saruman",
@@ -18569,14 +19394,14 @@
     "art": "https://cards.scryfall.io/art_crop/front/5/2/52884e67-c742-4799-9afd-55bc70b2cf40.jpg?1783916312",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [
       "Salvaguarda"
     ],
-    "oraclePt": "Salvaguarda.\nSuas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Salvaguarda {3}.\nSempre que você conjurar sua segunda mágica a cada turno, copie aquela mágica!"
   },
   {
     "id": "cavern-hoard-dragon",
@@ -18634,7 +19459,7 @@
       "Ímpeto",
       "Atropelar"
     ],
-    "oraclePt": "Voar, Ímpeto, Atropelar."
+    "oraclePt": "Voar, Ímpeto, Atropelar.\nAo causar dano de combate a um jogador: cria 1 ficha de Tesouro."
   },
   {
     "id": "dusk",
@@ -18732,7 +19557,7 @@
     },
     "typeLinePt": "Artefato Lendário",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "Ao entrar no campo: compre 1 carta; coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "elvish-mystic",
@@ -18817,11 +19642,14 @@
     "img": "https://cards.scryfall.io/normal/front/7/d/7ddfe382-3a80-45f3-a022-54739c4b69a6.jpg?1783939174",
     "art": "https://cards.scryfall.io/art_crop/front/7/d/7ddfe382-3a80-45f3-a022-54739c4b69a6.jpg?1783939174",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "onAttack": {
+        "tapOpp": 1
+      }
     },
     "typeLinePt": "Criatura — Goblin Furioso",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/1)."
+    "oraclePt": "Ao atacar: vira até 1 criatura inimiga."
   },
   {
     "id": "soulmender",
@@ -18878,7 +19706,7 @@
     },
     "typeLinePt": "Criatura — Humano Clérigo",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: você ganha +2 pontos de vida."
+    "oraclePt": "Ao entrar no campo: você ganha +2 PV.\n• {T}: Ganha +1 PV."
   },
   {
     "id": "ajani-s-pridemate",
@@ -18925,11 +19753,17 @@
           1,
           1
         ]
+      },
+      "onLifeGain": {
+        "buffSelf": [
+          1,
+          1
+        ]
       }
     },
     "typeLinePt": "Criatura — Felino Soldado",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: você ganha +2 pontos de vida; recebe +1/+1 permanente."
+    "oraclePt": "Ao entrar no campo: você ganha +2 PV; coloca marcador +1/+1 nesta criatura.\nSempre que você ganhar vida: coloca marcador +1/+1 nesta criatura."
   },
   {
     "id": "goblin-kaboomist",
@@ -18986,7 +19820,7 @@
     },
     "typeLinePt": "Criatura — Goblin Guerreiro",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/2)."
+    "oraclePt": "No início do seu turno: causa 1 de dano ao oponente; cria 1 ficha Mina Goblin 1/1 com Ímpeto."
   },
   {
     "id": "lightning-strike",
@@ -19032,7 +19866,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou oponente)."
   },
   {
     "id": "titanic-growth",
@@ -19209,37 +20043,28 @@
     "art": "https://cards.scryfall.io/art_crop/front/e/e/ee9c697e-d2c0-413b-9142-ecf5d7cf5322.jpg?1783939173",
     "effect": {
       "kind": "creature",
-      "onAttack": {
-        "token": {
-          "name": "Goblin",
-          "power": 1,
-          "toughness": 1,
-          "keywords": [
-            "Haste"
-          ]
-        },
-        "tempBuffSelf": [
-          1,
-          0
-        ]
-      },
-      "onUpkeep": {
+      "onCombatStart": {
         "token": {
           "name": "Goblin",
           "power": 1,
           "toughness": 1,
           "count": 1,
-          "tapped": false,
           "keywords": [
             "Haste"
           ],
           "color": "#ef4444"
         }
+      },
+      "onAttack": {
+        "tempBuffSelf": [
+          2,
+          0
+        ]
       }
     },
     "typeLinePt": "Criatura — Goblin Guerreiro",
     "keywordsPt": [],
-    "oraclePt": "Ao atacar: cria uma ficha Goblin 1/1 com Ímpeto."
+    "oraclePt": "No início do combate no seu turno: cria 1 ficha Goblin 1/1 com Ímpeto.\nAo atacar: recebe +2/+0 até o final do turno."
   },
   {
     "id": "rummaging-goblin",
@@ -19279,11 +20104,22 @@
     "img": "https://cards.scryfall.io/normal/front/b/6/b6f8f65b-022f-4599-a416-e82a6d45ceba.jpg?1783939170",
     "art": "https://cards.scryfall.io/art_crop/front/b/6/b6f8f65b-022f-4599-a416-e82a6d45ceba.jpg?1783939170",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{T}, Descartar 1: Comprar 1 carta",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "discardCost": 1,
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Criatura — Goblin Ladino",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (1/1)."
+    "oraclePt": "• {T}, Descartar 1: Comprar 1 carta."
   },
   {
     "id": "ajani-steadfast",
@@ -19503,7 +20339,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo."
   },
   {
     "id": "garruk-s-packleader",
@@ -19544,16 +20380,14 @@
     "art": "https://cards.scryfall.io/art_crop/front/b/9/b91725e5-9e36-461b-b523-8490418107f2.jpg?1783939144",
     "effect": {
       "kind": "creature",
-      "etb": {
-        "draw": 1
-      },
       "onOtherCreatureEtb": {
+        "minPower": 3,
         "draw": 1
       }
     },
     "typeLinePt": "Criatura — Fera",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo: compre 1 carta."
+    "oraclePt": "Sempre que outra criatura aliada entrar em campo: compre 1 carta."
   },
   {
     "id": "jace-s-ingenuity",
@@ -19761,7 +20595,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Escolha até 2 terrenos do seu grimório e coloque direto no campo de batalha. Depois embaralhe."
+    "oraclePt": "Escolha até 2 terrenos do seu grimório e coloque direto no campo de batalha."
   },
   {
     "id": "serra-angel",
@@ -19902,7 +20736,7 @@
     },
     "typeLinePt": "Criatura Artefato — Constructo",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (6/6)."
+    "oraclePt": "Quando esta permanente morrer: causa 6 de dano ao oponente."
   },
   {
     "id": "shivan-dragon",
@@ -19963,7 +20797,7 @@
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar."
+    "oraclePt": "Voar.\n• {1}: +1/+0 (turno)."
   },
   {
     "id": "soul-of-innistrad",
@@ -20015,7 +20849,7 @@
     "keywordsPt": [
       "Toque Mortífero"
     ],
-    "oraclePt": "Toque Mortífero.\nAo entrar no campo: drena 2 pontos de vida do oponente (ele perde 2 PV e você ganha +2 PV); compre 2 cartas."
+    "oraclePt": "Toque Mortífero.\nAo entrar no campo: drena 2 PV do oponente; compre 2 cartas."
   },
   {
     "id": "soul-of-new-phyrexia",
@@ -20077,7 +20911,7 @@
     "keywordsPt": [
       "Atropelar"
     ],
-    "oraclePt": "Atropelar.\nAo entrar no campo: todas as suas criaturas recebem +1/+1."
+    "oraclePt": "Atropelar.\nAo entrar no campo: coloca marcador +1/+1 em todas as suas criaturas.\n• {5}: Ganha Indestructible."
   },
   {
     "id": "soul-of-shandalar",
@@ -20138,7 +20972,7 @@
     "keywordsPt": [
       "Iniciativa"
     ],
-    "oraclePt": "Iniciativa.\nAo entrar no campo: causa 3 de dano ao oponente."
+    "oraclePt": "Iniciativa.\nAo entrar no campo: causa 3 de dano ao oponente.\n• {5}: 3 dano no oponente."
   },
   {
     "id": "soul-of-theros",
@@ -20206,7 +21040,7 @@
     "keywordsPt": [
       "Vigilância"
     ],
-    "oraclePt": "Vigilância.\nAo entrar no campo: você ganha +3 pontos de vida; todas as suas criaturas recebem +2/+2."
+    "oraclePt": "Vigilância.\nAo entrar no campo: você ganha +3 PV; coloca marcador +2/+2 em todas as suas criaturas.\n• {6}: Aliados ganham First strike, Lifelink."
   },
   {
     "id": "garruk-apex-predator",
@@ -20314,7 +21148,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Destrói TODAS as criaturas que o oponente controla."
+    "oraclePt": "Destrói todas as criaturas e planeswalkers que o oponente controla."
   },
   {
     "id": "ornithopter",
@@ -20404,7 +21238,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou oponente)."
   },
   {
     "id": "llanowar-elves",
@@ -20495,7 +21329,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 1 carta. Ganhe +1 ponto de vida."
+    "oraclePt": "Compre 1 carta. Ganhe +1 PV."
   },
   {
     "id": "sol-ring",
@@ -20717,7 +21551,7 @@
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar.\nAo entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "Voar.\nAo entrar no campo de batalha: compre 1 carta.\nAo atacar: compre 1 carta."
   },
   {
     "id": "thopter-spy-network",
@@ -20786,7 +21620,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar em campo, compre 1 carta.\nAo entrar em campo, cria uma ficha Tóptero 1/1."
+    "oraclePt": "Ao entrar em campo, compre 1 carta.\nAo entrar em campo, cria 1 ficha Tóptero 1/1 com Voar.\nAo causar dano de combate a um jogador: compre 1 carta.\nNo início do seu turno: cria 1 ficha Tóptero 1/1 com Voar."
   },
   {
     "id": "wrath-of-god",
@@ -20831,7 +21665,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Destrói TODAS as criaturas no campo de batalha."
+    "oraclePt": "Destrói todas as criaturas no campo de batalha."
   },
   {
     "id": "darksteel-colossus",
@@ -20918,23 +21752,27 @@
     "art": "https://cards.scryfall.io/art_crop/front/4/1/4148d7e8-6371-468c-858b-35254995409a.jpg?1783905337",
     "effect": {
       "kind": "multi",
+      "chooseCount": 1,
       "modes": [
         {
-          "draw": 1,
-          "label": "Compra 1 carta(s)"
+          "label": "Encontro — Comprar 1 carta adicional",
+          "draw": 1
         },
         {
+          "label": "Patrulha — Criatura aliada recebe +1/+0 e Iniciativa",
+          "tempBuffSelf": [
+            1,
+            0
+          ],
           "grantKeywordsSelf": [
             "First strike"
-          ],
-          "label": "Ganha First strike"
+          ]
         }
-      ],
-      "chooseCount": 1
+      ]
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Escolha um —\n• Encontro — Comprar 1 carta adicional\n• Patrulha — Criatura aliada recebe +1/+0 e Iniciativa"
   },
   {
     "id": "peter-parker-s-camera",
@@ -20971,11 +21809,25 @@
     "art": "https://cards.scryfall.io/art_crop/front/4/7/47875dff-c046-4cb0-b1e3-f926cbe25b59.jpg?1783905303",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "entersWithExtraCounters": 3,
+      "activated": [
+        {
+          "label": "{2}, {T}: Copiar efeito (+1/+1 aliado e comprar 1 carta)",
+          "cost": 2,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "buffAlly": [
+            1,
+            1
+          ],
+          "draw": 1
+        }
+      ]
     },
     "typeLinePt": "Artefato",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "• {2}, {T}: Copiar efeito (+1/+1 aliado e comprar 1 carta)."
   },
   {
     "id": "radioactive-spider",
@@ -21018,14 +21870,24 @@
     "img": "https://cards.scryfall.io/normal/front/f/2/f2d267f5-7f12-45f8-8fcb-e0ba3fbdeddc.jpg?1783905323",
     "art": "https://cards.scryfall.io/art_crop/front/f/2/f2d267f5-7f12-45f8-8fcb-e0ba3fbdeddc.jpg?1783905323",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "activated": [
+        {
+          "label": "{2}, Sacrificar: Buscar Herói Aranha no grimório",
+          "cost": 2,
+          "tap": false,
+          "sacSelf": true,
+          "oncePerTurn": false,
+          "tutor": "spider"
+        }
+      ]
     },
     "typeLinePt": "Criatura — Aranha",
     "keywordsPt": [
       "Alcance",
       "Toque Mortífero"
     ],
-    "oraclePt": "Alcance, Toque Mortífero."
+    "oraclePt": "Alcance, Toque Mortífero.\n• {2}, Sacrificar: Buscar Herói Aranha no grimório."
   },
   {
     "id": "secret-identity",
@@ -21066,26 +21928,30 @@
     "art": "https://cards.scryfall.io/art_crop/front/3/7/37a31d84-e87b-406e-9249-fae1b5e23e72.jpg?1783905350",
     "effect": {
       "kind": "multi",
+      "chooseCount": 1,
       "modes": [
         {
+          "label": "Ocultar — Criatura aliada ganha Resistência à Magia",
           "grantKeywordsSelf": [
             "Hexproof"
-          ],
-          "label": "Ganha Hexproof"
+          ]
         },
         {
+          "label": "Revelar — Criatura aliada ganha +2/+2, Voar e Vigilância",
+          "tempBuffSelf": [
+            2,
+            2
+          ],
           "grantKeywordsSelf": [
             "Flying",
             "Vigilance"
-          ],
-          "label": "Ganha Flying, Vigilance"
+          ]
         }
-      ],
-      "chooseCount": 1
+      ]
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Escolha um —\n• Ocultar — Criatura aliada ganha Resistência à Magia\n• Revelar — Criatura aliada ganha +2/+2, Voar e Vigilância"
   },
   {
     "id": "shock",
@@ -21131,7 +21997,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Causa 2 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Causa 2 de dano a qualquer alvo (criatura inimiga ou oponente)."
   },
   {
     "id": "costume-closet",
@@ -21172,11 +22038,24 @@
     "art": "https://cards.scryfall.io/art_crop/front/c/c/cc641f4a-ddbe-4f7d-bb55-eabf11f8b7fb.jpg?1783905363",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "entersWithExtraCounters": 2,
+      "activated": [
+        {
+          "label": "{T}: Colocar marcador +1/+1 em criatura aliada",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "buffAlly": [
+            1,
+            1
+          ]
+        }
+      ]
     },
     "typeLinePt": "Artefato",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "• {T}: Colocar marcador +1/+1 em criatura aliada."
   },
   {
     "id": "pumpkin-bombs",
@@ -21217,11 +22096,22 @@
     "art": "https://cards.scryfall.io/art_crop/front/6/e/6e9a83b6-2881-4ba3-96d4-0fd89110837d.jpg?1783905367",
     "effect": {
       "kind": "etbArtifact",
-      "draw": 1
+      "activated": [
+        {
+          "label": "{T}, Descartar 2: Comprar 3 cartas e causar 2 de dano",
+          "cost": 0,
+          "tap": true,
+          "sacSelf": false,
+          "oncePerTurn": false,
+          "discardCost": 2,
+          "draw": 3,
+          "damageOpp": 2
+        }
+      ]
     },
     "typeLinePt": "Artefato",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "• {T}, Descartar 2: Comprar 3 cartas e causar 2 de dano."
   },
   {
     "id": "romantic-rendezvous",
@@ -21262,11 +22152,12 @@
     "art": "https://cards.scryfall.io/art_crop/front/3/8/38120361-153f-414e-8a45-f86bb2e35a17.jpg?1783905333",
     "effect": {
       "kind": "draw",
+      "discardCost": 1,
       "amount": 2
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Descarte 1 carta: Compre 2 cartas."
   },
   {
     "id": "shadow-of-the-goblin",
@@ -21309,11 +22200,15 @@
       "kind": "enchantment",
       "teamPower": 1,
       "teamToughness": 0,
-      "etbDamageOpp": 2
+      "onUpkeep": {
+        "discardCost": 1,
+        "draw": 1,
+        "damageOpp": 1
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+0 enquanto este encantamento estiver em campo.\nAo entrar em campo, causa 2 de dano ao oponente."
+    "oraclePt": "Suas criaturas recebem +1/+0.\nNo início do seu turno: causa 1 de dano ao oponente; compre 1 carta."
   },
   {
     "id": "spectacular-tactics",
@@ -21356,14 +22251,14 @@
       "kind": "multi",
       "modes": [
         {
-          "buffSelf": [
+          "buffAlly": [
             1,
             1
           ],
           "grantKeywordsSelf": [
             "Hexproof"
           ],
-          "label": "+1/+1 marcador · Ganha Hexproof"
+          "label": "+1/+1 em criatura aliada · Ganha Hexproof"
         },
         {
           "destroyOpp": true,
@@ -21374,7 +22269,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Escolha um —\n• +1/+1 em criatura aliada · Ganha Hexproof\n• Destrói criatura inimiga"
   },
   {
     "id": "spider-manifestation",
@@ -21418,13 +22313,19 @@
     "img": "https://cards.scryfall.io/normal/front/9/9/99223677-b8a5-48f1-8009-e8475eada7db.jpg?1783905310",
     "art": "https://cards.scryfall.io/art_crop/front/9/9/99223677-b8a5-48f1-8009-e8475eada7db.jpg?1783905310",
     "effect": {
-      "kind": "creature"
+      "kind": "manaDork",
+      "produces": [
+        "R",
+        "G"
+      ],
+      "amount": 1,
+      "untapOnCmc4": true
     },
     "typeLinePt": "Criatura — Aranha Avatar",
     "keywordsPt": [
       "Alcance"
     ],
-    "oraclePt": "Alcance."
+    "oraclePt": "Alcance.\n{T}: Adiciona {R} ou {G}.\nSempre que você conjurar uma mágica com custo 4 ou maior, desvire esta criatura."
   },
   {
     "id": "spider-man-no-more",
@@ -21464,13 +22365,17 @@
     "img": "https://cards.scryfall.io/normal/front/7/2/72dbab11-96ed-43db-8b59-ceca47c8cd22.jpg?1783905348",
     "art": "https://cards.scryfall.io/art_crop/front/7/2/72dbab11-96ed-43db-8b59-ceca47c8cd22.jpg?1783905348",
     "effect": {
-      "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "kind": "curseAura",
+      "setBasePT": [
+        1,
+        1
+      ],
+      "forceDefender": true,
+      "stripAbilities": true
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Encantar criatura inimiga.\nA criatura encantada torna-se um Cidadão 1/1 com Defensor e perde todas as outras habilidades (não pode atacar)."
   },
   {
     "id": "spider-sense",
@@ -21609,7 +22514,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Destrói a criatura inimiga alvo."
   },
   {
     "id": "the-soul-stone",
@@ -21662,7 +22567,7 @@
     "keywordsPt": [
       "Indestrutível"
     ],
-    "oraclePt": "Indestrutível.\n{T}: Adiciona 1 mana de qualquer cor."
+    "oraclePt": "Indestrutível.\n{T}: Adiciona 1 mana de qualquer cor.\nNo início do seu turno: reanima uma criatura do seu cemitério."
   },
   {
     "id": "unstable-experiment",
@@ -21703,11 +22608,14 @@
     "art": "https://cards.scryfall.io/art_crop/front/b/e/be9d5985-0a39-4ee3-80de-30d17d08f404.jpg?1783905348",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 1,
+      "extra": {
+        "connive": true
+      }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Compre 1 carta.\nfaz Conluio (compra 1, descarta 1; se não for terreno, recebe marcador +1/+1)."
   },
   {
     "id": "amazing-acrobatics",
@@ -21748,21 +22656,21 @@
     "art": "https://cards.scryfall.io/art_crop/front/9/a/9a2f6d84-3d83-4f48-9906-11f681171930.jpg?1783905357",
     "effect": {
       "kind": "multi",
+      "chooseCount": 2,
       "modes": [
         {
-          "bounceOpp": true,
-          "label": "Devolve criatura à mão"
+          "label": "Anular/devolver ameaça inimiga para a mão",
+          "bounceOpp": true
         },
         {
-          "draw": 1,
-          "label": "Compra 1 carta(s)"
+          "label": "Virar até 2 criaturas inimigas",
+          "tapOpp": 2
         }
-      ],
-      "chooseCount": 2
+      ]
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Escolha dois —\n• Anular/devolver ameaça inimiga para a mão\n• Virar até 2 criaturas inimigas"
   },
   {
     "id": "hide-on-the-ceiling",
@@ -21802,13 +22710,11 @@
     "img": "https://cards.scryfall.io/normal/front/7/9/7977e448-01fa-4fa5-a275-0d6a1357b35c.jpg?1783905354",
     "art": "https://cards.scryfall.io/art_crop/front/7/9/7977e448-01fa-4fa5-a275-0d6a1357b35c.jpg?1783905354",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "flicker"
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Exila e retorna sua criatura aliada ao campo de batalha desvirada (reativando seus efeitos de entrada)."
   },
   {
     "id": "kapow",
@@ -21848,13 +22754,16 @@
     "img": "https://cards.scryfall.io/normal/front/c/e/cec575f6-43c9-41c6-a996-bb806bf82185.jpg?1783905326",
     "art": "https://cards.scryfall.io/art_crop/front/c/e/cec575f6-43c9-41c6-a996-bb806bf82185.jpg?1783905326",
     "effect": {
-      "kind": "damage",
-      "amount": 3,
-      "target": "any"
+      "kind": "bite",
+      "isFight": true,
+      "plusCounters": [
+        1,
+        1
+      ]
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Coloque um marcador +1/+1 na sua criatura mais forte. Sua criatura luta contra a criatura inimiga alvo."
   },
   {
     "id": "parker-luck",
@@ -21895,12 +22804,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/e/3/e375bcf0-7fcb-4fe4-a7e8-a4cbf9b23e3c.jpg?1783905343",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onEndStep": {
+        "parkerLuck": true
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "No início da sua etapa final: revela o topo dos grimórios: causa dano igual ao custo da sua carta ao oponente e coloca-a na sua mão."
   },
   {
     "id": "risky-research",
@@ -21941,11 +22853,13 @@
     "art": "https://cards.scryfall.io/art_crop/front/1/f/1f8aa705-6177-42e9-95cb-e7f880c186e3.jpg?1783905342",
     "effect": {
       "kind": "draw",
-      "amount": 2
+      "amount": 2,
+      "lifeLoss": 2,
+      "millSelf": 1
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Compre 2 cartas. Triture 1 carta. Você perde 2 PV."
   },
   {
     "id": "the-death-of-gwen-stacy",
@@ -21994,7 +22908,7 @@
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nAo entrar no campo: destrói a criatura inimiga alvo."
   },
   {
     "id": "web-up",
@@ -22043,7 +22957,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nAo entrar no campo: exila a permanente inimiga alvo."
   },
   {
     "id": "interdimensional-web-watch",
@@ -22079,12 +22993,16 @@
     "img": "https://cards.scryfall.io/normal/front/8/7/87a8e112-e72f-413f-88a3-e7ce72c2ec53.jpg?1783905305",
     "art": "https://cards.scryfall.io/art_crop/front/8/7/87a8e112-e72f-413f-88a3-e7ce72c2ec53.jpg?1783905305",
     "effect": {
-      "kind": "etbArtifact",
-      "draw": 1
+      "kind": "manaArtifact",
+      "amount": 2,
+      "color": "ANY",
+      "etb": {
+        "draw": 2
+      }
     },
     "typeLinePt": "Artefato",
     "keywordsPt": [],
-    "oraclePt": "Ao entrar no campo de batalha: compre 1 carta."
+    "oraclePt": "{T}: Adiciona 2 mana de qualquer cor.\nAo entrar no campo: compre 2 cartas."
   },
   {
     "id": "the-clone-saga",
@@ -22133,7 +23051,7 @@
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nAo causar dano de combate a um jogador: compre 1 carta."
   },
   {
     "id": "wall-crawl",
@@ -22193,7 +23111,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nAo entrar no campo: você ganha +1 PV; cria 1 ficha Aranha 2/1 com Alcance."
   },
   {
     "id": "with-great-power",
@@ -22233,13 +23151,14 @@
     "img": "https://cards.scryfall.io/normal/front/f/7/f717c096-e161-426e-a8d7-c93b117e16b9.jpg?1783905357",
     "art": "https://cards.scryfall.io/art_crop/front/f/7/f717c096-e161-426e-a8d7-c93b117e16b9.jpg?1783905357",
     "effect": {
-      "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "kind": "allyAura",
+      "power": 0,
+      "toughness": 0,
+      "scaleAttachments": true
     },
     "typeLinePt": "Encantamento — Aura",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Encantar criatura aliada: a criatura encantada recebe +2/+2 para cada Aura e Equipamento anexado a ela."
   },
   {
     "id": "maximum-carnage",
@@ -22289,7 +23208,7 @@
     },
     "typeLinePt": "Encantamento — Saga",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +2/+0 enquanto este encantamento estiver em campo.\nAo entrar em campo, causa 3 de dano ao oponente."
+    "oraclePt": "Suas criaturas recebem +2/+0.\nAo entrar em campo, causa 3 de dano ao oponente.\nNo início do seu turno: adiciona +3 mana."
   },
   {
     "id": "spider-verse",
@@ -22331,11 +23250,25 @@
     "effect": {
       "kind": "enchantment",
       "teamPower": 1,
-      "teamToughness": 1
+      "teamToughness": 1,
+      "onCastSpell": {
+        "oncePerTurn": true,
+        "token": {
+          "name": "Aranha do Multiverso",
+          "power": 2,
+          "toughness": 2,
+          "keywords": [
+            "Haste",
+            "Reach"
+          ],
+          "count": 1,
+          "color": "#ef4444"
+        }
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nSempre que você conjurar uma mágica: cria 1 ficha Aranha do Multiverso 2/2 com Ímpeto, Alcance."
   },
   {
     "id": "villainous-wrath",
@@ -22380,7 +23313,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Destrói todas as criaturas no campo de batalha."
   },
   {
     "id": "impostor-syndrome",
@@ -22437,7 +23370,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo.\nAo entrar em campo, compre 1 carta."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nAo entrar em campo, compre 1 carta.\nAo causar dano de combate a um jogador: cria 1 ficha Cópia de Impostor Syndr 2/2."
   },
   {
     "id": "behold-the-sinister-six",
@@ -22477,13 +23410,12 @@
     "img": "https://cards.scryfall.io/normal/front/1/9/1919bfec-1906-4178-ad32-d4589842e563.jpg?1783905348",
     "art": "https://cards.scryfall.io/art_crop/front/1/9/1919bfec-1906-4178-ad32-d4589842e563.jpg?1783905348",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "reanimate",
+      "massCount": 6
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Retorna até 6 criaturas com nomes diferentes do seu cemitério para o campo de batalha."
   },
   {
     "id": "web-of-life-and-destiny",
@@ -22524,12 +23456,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/3/b/3b3c609e-f7c9-4fe5-84d9-4f4c76020a4b.jpg?1783905321",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onCombatStart": {
+        "webOfLifeCheat": true
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "No início do combate no seu turno: olha as 5 cartas do topo do grimório e coloca uma criatura dentre elas direto no campo."
   },
   {
     "id": "brainstorm",
@@ -22660,13 +23595,11 @@
     "img": "https://cards.scryfall.io/normal/front/e/d/ed94c73e-25d3-43bb-bdaa-b05f9b972216.jpg?1783920791",
     "art": "https://cards.scryfall.io/art_crop/front/e/d/ed94c73e-25d3-43bb-bdaa-b05f9b972216.jpg?1783920791",
     "effect": {
-      "kind": "damage",
-      "amount": 3,
-      "target": "any"
+      "kind": "fog"
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Causa 3 de dano a qualquer alvo (criatura inimiga ou jogador oponente)."
+    "oraclePt": "Previne todo o dano de combate que seria causado neste turno."
   },
   {
     "id": "defile",
@@ -22708,12 +23641,12 @@
     "effect": {
       "kind": "multi",
       "extra": {
-        "weakenOpp": 1
+        "scaleWeakenOppSwamps": true
       }
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "a criatura inimiga alvo recebe -1/-1 para cada terreno/Pântano que você controla."
   },
   {
     "id": "and-they-shall-know-no-fear",
@@ -22755,6 +23688,10 @@
     "effect": {
       "kind": "multi",
       "extra": {
+        "tempBuffTeam": [
+          1,
+          0
+        ],
         "grantKeywordsTeam": [
           "Indestructible"
         ]
@@ -22762,7 +23699,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "suas criaturas recebem +1/+0 até o final do turno; suas criaturas ganham Indestrutível até o final do turno."
   },
   {
     "id": "explore",
@@ -22808,7 +23745,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Você pode baixar +1 terreno adicional da sua mão neste turno. Compre 1 carta."
+    "oraclePt": "Você pode baixar +1 terreno adicional neste turno. Compre 1 carta."
   },
   {
     "id": "bastion-protector",
@@ -22860,7 +23797,7 @@
     },
     "typeLinePt": "Criatura — Humano Soldado",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "Seus Comandantes recebem +2/+2 e têm Indestrutível."
   },
   {
     "id": "collective-effort",
@@ -22922,7 +23859,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Destrói a criatura alvo."
+    "oraclePt": "Escolha um ou mais —\n• Destruir criatura inimiga poderosa\n• Destruir artefato/encantamento\n• Colocar marcador +1/+1 em cada criatura aliada"
   },
   {
     "id": "fabricate",
@@ -22962,13 +23899,12 @@
     "img": "https://cards.scryfall.io/normal/front/3/a/3a45e3c3-6825-4cfa-88e0-e390cc06a747.jpg?1783920804",
     "art": "https://cards.scryfall.io/art_crop/front/3/a/3a45e3c3-6825-4cfa-88e0-e390cc06a747.jpg?1783920804",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "tutor",
+      "filter": "artifact"
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Procure em seu grimório por um card de Artefato, revele-o, coloque-o na sua mão e embaralhe."
   },
   {
     "id": "harrow",
@@ -23015,7 +23951,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Escolha até 2 terrenos do seu grimório e coloque direto no campo de batalha. Depois embaralhe."
+    "oraclePt": "Escolha até 2 terrenos do seu grimório e coloque direto no campo de batalha."
   },
   {
     "id": "out-of-the-tombs",
@@ -23056,12 +23992,15 @@
     "art": "https://cards.scryfall.io/art_crop/front/f/1/f1170bfa-9623-44c3-a15e-bd8c2627fe6e.jpg?1783920916",
     "effect": {
       "kind": "enchantment",
-      "teamPower": 1,
-      "teamToughness": 1
+      "teamPower": 0,
+      "teamToughness": 0,
+      "onUpkeep": {
+        "millSelf": 2
+      }
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "No início da sua manutenção, triture 2 cartas.\nSe você fosse comprar uma carta com o grimório vazio, em vez disso reanime uma criatura do seu cemitério para o campo de batalha!"
   },
   {
     "id": "sicarian-infiltrator",
@@ -23131,7 +24070,7 @@
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo.\nAo entrar no campo: compre 1 carta."
+    "oraclePt": "Lampejo.\nAo entrar no campo: compre 1 carta.\n• {2}: Esquadrão — Cria cópia ficha 1/2."
   },
   {
     "id": "aetherize",
@@ -23175,7 +24114,7 @@
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "Devolve TODAS as criaturas do oponente para a mão dele."
+    "oraclePt": "Devolve todas as criaturas do oponente para a mão dele."
   },
   {
     "id": "biotransference",
@@ -23234,7 +24173,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Suas criaturas recebem +1/+1.\nSempre que você conjurar uma mágica de artefato: você perde 1 PV; cria 1 ficha Necron Guerreiro 2/2."
   },
   {
     "id": "dread-return",
@@ -23281,7 +24220,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "reanima uma criatura do seu cemitério."
   },
   {
     "id": "entrapment-maneuver",
@@ -23322,19 +24261,11 @@
     "art": "https://cards.scryfall.io/art_crop/front/7/6/7643bb9a-49b3-4163-9b24-0fefffc69b56.jpg?1783920801",
     "effect": {
       "kind": "token",
-      "token": {
-        "name": "Soldado",
-        "power": 1,
-        "toughness": 1,
-        "count": 2,
-        "tapped": false,
-        "keywords": [],
-        "color": "#f8e7b9"
-      }
+      "dynamicTokens": "entrapment"
     },
     "typeLinePt": "Mágica Instantânea",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "O oponente sacrifica uma criatura atacante/ameaçadora e você cria fichas de Soldado 1/1 iguais à resistência dela."
   },
   {
     "id": "genestealer-locus",
@@ -23383,9 +24314,9 @@
         ]
       }
     },
-    "typeLinePt": "Criatura — Tyranid Humano",
+    "typeLinePt": "Criatura — Tirânide Humano",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (3/3)."
+    "oraclePt": "Ao atacar: recebe +0/+1 até o final do turno; coloca -1/-1 na maior criatura inimiga."
   },
   {
     "id": "mutilate",
@@ -23427,12 +24358,12 @@
     "effect": {
       "kind": "multi",
       "extra": {
-        "weakenOpp": 1
+        "massWeaken": "swamps"
       }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "todas as criaturas recebem -X/-X (pelos seus Pântanos) até o final do turno."
   },
   {
     "id": "reconnaissance-mission",
@@ -23481,7 +24412,7 @@
     },
     "typeLinePt": "Encantamento",
     "keywordsPt": [],
-    "oraclePt": "Suas criaturas recebem +1/+1 enquanto este encantamento estiver em campo."
+    "oraclePt": "Sempre que uma criatura sua causar dano de combate ao oponente: compre 1 carta."
   },
   {
     "id": "ultramarines-honour-guard",
@@ -23546,7 +24477,7 @@
     },
     "typeLinePt": "Criatura — Astartes Guerreiro",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (2/2)."
+    "oraclePt": "Outras criaturas que você controla recebem +1/+1.\n• {2}: Esquadrão — Cria cópia ficha 2/2."
   },
   {
     "id": "vanguard-suppressor",
@@ -23616,7 +24547,7 @@
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar."
+    "oraclePt": "Voar.\nAo causar dano de combate a um jogador: compre 1 carta.\n• {2}: Esquadrão — Cria cópia ficha 3/2."
   },
   {
     "id": "vexilus-praetor",
@@ -23659,14 +24590,23 @@
     "img": "https://cards.scryfall.io/normal/front/6/5/6584cc58-c88e-4cf6-9983-5e08fd8609c3.jpg?1783920939",
     "art": "https://cards.scryfall.io/art_crop/front/6/5/6584cc58-c88e-4cf6-9983-5e08fd8609c3.jpg?1783920939",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "staticBuff": {
+        "commanderOnly": true,
+        "teamPower": 0,
+        "teamToughness": 0,
+        "teamKeywords": [
+          "Hexproof",
+          "Indestructible"
+        ]
+      }
     },
     "typeLinePt": "Criatura — Custodes Guerreiro",
     "keywordsPt": [
       "Vigilância",
       "Lampejo"
     ],
-    "oraclePt": "Vigilância, Lampejo."
+    "oraclePt": "Vigilância, Lampejo.\nSeus Comandantes têm Resistência à Magia, Indestrutível."
   },
   {
     "id": "beacon-of-unrest",
@@ -23706,13 +24646,12 @@
     "img": "https://cards.scryfall.io/normal/front/e/3/e313ae8b-f77b-47a4-9202-305bf6deb3dc.jpg?1783920793",
     "art": "https://cards.scryfall.io/art_crop/front/e/3/e313ae8b-f77b-47a4-9202-305bf6deb3dc.jpg?1783920793",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "reanimate",
+      "anyGraveArtifactOrCreature": true
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Coloca um card de artefato ou criatura de um cemitério no campo de batalha sob seu controle."
   },
   {
     "id": "fell-the-mighty",
@@ -23753,11 +24692,11 @@
     "art": "https://cards.scryfall.io/art_crop/front/7/b/7b28bdec-927a-4737-9b55-d5565c5c69f2.jpg?1783920801",
     "effect": {
       "kind": "wipe",
-      "oneSided": false
+      "aboveWeakestAlly": true
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Destrói todas as criaturas com poder maior que o da sua criatura de menor poder."
   },
   {
     "id": "genestealer-patriarch",
@@ -23809,9 +24748,9 @@
         }
       }
     },
-    "typeLinePt": "Criatura — Tyranid",
+    "typeLinePt": "Criatura — Tirânide",
     "keywordsPt": [],
-    "oraclePt": "Criatura de combate (4/4)."
+    "oraclePt": "Sempre que outra criatura morrer: cria 1 ficha Cópia de Genestealer Pa 4/4."
   },
   {
     "id": "heralds-of-tzeentch",
@@ -23853,13 +24792,16 @@
     "img": "https://cards.scryfall.io/normal/front/0/a/0aeba983-c525-42d0-997d-1b678ea30d82.jpg?1783920937",
     "art": "https://cards.scryfall.io/art_crop/front/0/a/0aeba983-c525-42d0-997d-1b678ea30d82.jpg?1783920937",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "cascade": 4
+      }
     },
     "typeLinePt": "Criatura — Demônio",
     "keywordsPt": [
       "Voar"
     ],
-    "oraclePt": "Voar."
+    "oraclePt": "Voar.\nAo entrar no campo: Cascata — revela cartas do topo do grimório até encontrar uma mágica não de terreno de custo ≤ 4 e a conjura sem pagar seu custo de mana."
   },
   {
     "id": "living-death",
@@ -23904,7 +24846,7 @@
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Destrói todas as criaturas em campo e reanima a criatura mais forte do seu cemitério."
+    "oraclePt": "Destrói todas as criaturas em campo e reanima uma criatura do seu cemitério."
   },
   {
     "id": "sister-of-silence",
@@ -23946,13 +24888,17 @@
     "img": "https://cards.scryfall.io/normal/front/1/5/15d56042-db45-40dc-a197-e2b7a3e6ab06.jpg?1783920931",
     "art": "https://cards.scryfall.io/art_crop/front/1/5/15d56042-db45-40dc-a197-e2b7a3e6ab06.jpg?1783920931",
     "effect": {
-      "kind": "creature"
+      "kind": "creature",
+      "etb": {
+        "bounceOpp": true,
+        "draw": 1
+      }
     },
     "typeLinePt": "Criatura — Humano Cavaleiro",
     "keywordsPt": [
       "Lampejo"
     ],
-    "oraclePt": "Lampejo."
+    "oraclePt": "Lampejo.\nAo entrar no campo: compre 1 carta; devolve uma criatura inimiga para a mão do dono."
   },
   {
     "id": "their-name-is-death",
@@ -23992,13 +24938,12 @@
     "img": "https://cards.scryfall.io/normal/front/e/a/ea5ddc28-dfc1-4b96-b6e2-590fcb1f83ef.jpg?1783920903",
     "art": "https://cards.scryfall.io/art_crop/front/e/a/ea5ddc28-dfc1-4b96-b6e2-590fcb1f83ef.jpg?1783920903",
     "effect": {
-      "kind": "pump",
-      "power": 2,
-      "toughness": 2
+      "kind": "wipe",
+      "nonArtifactOnly": true
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Destrói todas as criaturas que não sejam artefatos."
   },
   {
     "id": "deploy-to-the-front",
@@ -24039,19 +24984,17 @@
     "art": "https://cards.scryfall.io/art_crop/front/a/a/aa5f9580-4ee8-49bc-9524-44072d6b3a8b.jpg?1783920801",
     "effect": {
       "kind": "token",
+      "dynamicTokens": "creaturesOnBoard",
       "token": {
         "name": "Soldado",
         "power": 1,
         "toughness": 1,
-        "count": 2,
-        "tapped": false,
-        "keywords": [],
         "color": "#f8e7b9"
       }
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "A criatura aliada alvo recebe +2/+2 até o final do turno."
+    "oraclePt": "Cria X fichas de Soldado 1/1, onde X é o número total de criaturas no campo de batalha."
   },
   {
     "id": "lord-of-change",
@@ -24096,7 +25039,7 @@
     "effect": {
       "kind": "creature",
       "etb": {
-        "draw": 1
+        "draw": 3
       }
     },
     "typeLinePt": "Criatura — Demônio",
@@ -24104,7 +25047,7 @@
       "Voar",
       "Salvaguarda"
     ],
-    "oraclePt": "Voar, Salvaguarda.\nAo entrar no campo: compre 1 carta."
+    "oraclePt": "Voar, Salvaguarda.\nAo entrar no campo: compre 3 cartas."
   },
   {
     "id": "decree-of-pain",
@@ -24144,12 +25087,12 @@
     "img": "https://cards.scryfall.io/normal/front/4/5/458b4f09-7c59-4e72-b37f-f1a69ec0fb05.jpg?1783920790",
     "art": "https://cards.scryfall.io/art_crop/front/4/5/458b4f09-7c59-4e72-b37f-f1a69ec0fb05.jpg?1783920790",
     "effect": {
-      "kind": "draw",
-      "amount": 2
+      "kind": "wipe",
+      "drawPerDestroyed": true
     },
     "typeLinePt": "Feitiço",
     "keywordsPt": [],
-    "oraclePt": "Compre 2 cartas."
+    "oraclePt": "Destrói todas as criaturas. Compre 1 carta para cada criatura destruída desta forma."
   }
 ];
 

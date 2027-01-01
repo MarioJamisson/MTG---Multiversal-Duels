@@ -287,6 +287,10 @@
           postRenderFX.push(function () {
             MtgGame.FX.showFloatingText('#portrait-p' + ev.owner, ev.type === 'permanentExiled' ? 'EXILADO!' : 'DESTRUÍDO!', 'destroy');
           });
+        } else if (ev.type === 'counterAdded') {
+          postRenderFX.push(function () {
+            MtgGame.FX.showFloatingText('[data-perm-uid="' + ev.uid + '"]', ev.label, ev.pAdd >= 0 ? 'heal' : 'damage');
+          });
         } else if (ev.type === 'draw' && ev.count > 0) {
           (ev.uids || []).forEach(function (u) { recentDrawnUids[u] = true; });
           postRenderFX.push(function () {
@@ -440,7 +444,7 @@
       const ef = cardDef.effect || {};
       if (ef.modes && ef.modes.length) return false;
       const k = ef.kind;
-      return k === 'damage' || k === 'destroy' || k === 'exile' || k === 'pump' || k === 'counterOrBounce';
+      return k === 'damage' || k === 'destroy' || k === 'exile' || k === 'pump' || k === 'counterOrBounce' || k === 'allyAura' || k === 'curseAura' || k === 'bite';
     }
 
     /* ---------- Blocos de UI ---------- */
@@ -549,11 +553,17 @@
         const isAttacking = state.combat.attackers.indexOf(perm.uid) !== -1;
         let isBlocking = false;
         Object.keys(state.combat.blocks).forEach(function (au) { if (state.combat.blocks[au].indexOf(perm.uid) !== -1) isBlocking = true; });
-        const equipNames = (perm.equipmentUids || []).map(function (eu) {
+        const equipList = (perm.equipmentUids || []).map(function (eu) {
           const eq = p.battlefield.find(function (x) { return x.uid === eu; });
           const ed = getCardDef(eq);
           return ed ? ed.name : '';
-        }).filter(Boolean).join(', ');
+        }).filter(Boolean);
+        if (Engine.getAttachedAuras) {
+          Engine.getAttachedAuras(state, ownerIdx, perm.uid).forEach(function (a) {
+            if (a.def && a.def.name) equipList.push(a.def.name);
+          });
+        }
+        const equipNames = equipList.join(', ');
 
         let playable = false, targetable = false;
         const selected = (pendingEquipUid === perm.uid || pendingBlockerUid === perm.uid || openPwUid === perm.uid);
@@ -561,14 +571,14 @@
         if (pendingCast) {
           const k = pendingCast.cardDef.effect && pendingCast.cardDef.effect.kind;
           if (def.type === 'Creature') {
-            if (k === 'pump' && isPlayer) targetable = true;
-            if ((k === 'damage' || k === 'destroy' || k === 'exile' || k === 'counterOrBounce') && !isPlayer && !Engine.hasKeyword(state, ownerIdx, perm, 'Hexproof')) targetable = true;
+            if ((k === 'pump' || k === 'allyAura') && isPlayer) targetable = true;
+            if ((k === 'damage' || k === 'destroy' || k === 'exile' || k === 'counterOrBounce' || k === 'curseAura' || k === 'bite') && !isPlayer && !Engine.hasKeyword(state, ownerIdx, perm, 'Hexproof')) targetable = true;
           }
         } else if (pendingEquipUid) {
           if (isPlayer && def.type === 'Creature') targetable = true;
         } else if (isPlayer && state.activePlayer === 0 && (state.phase === 'MAIN1' || state.phase === 'MAIN2')) {
           if (def.type === 'Equipment') {
-            const c = def.effect && def.effect.equipCost !== undefined ? def.effect.equipCost : 2;
+            const c = Engine.getEffectiveEquipCost ? Engine.getEffectiveEquipCost(state, 0, def) : (def.effect && def.effect.equipCost !== undefined ? def.effect.equipCost : 2);
             if (Engine.canAffordCost(state, 0, { generic: c })) playable = true;
           }
           if (def.type === 'Planeswalker' && !perm.pwUsedThisTurn) playable = true;
@@ -770,7 +780,7 @@
         if (minus) btns += '<button class="modal-mode-btn" ' + (canMinus ? '' : 'disabled') + ' data-pw-act="minus" data-pw-uid="' + perm.uid + '"><span class="mode-num">-</span><span class="mode-lbl">' + esc(minus.label) + '</span></button>';
       }
       if (def.type === 'Equipment') {
-        const eqC = def.effect.equipCost !== undefined ? def.effect.equipCost : 2;
+        const eqC = Engine.getEffectiveEquipCost ? Engine.getEffectiveEquipCost(state, 0, def) : (def.effect.equipCost !== undefined ? def.effect.equipCost : 2);
         const canEq = Engine.canAffordCost(state, 0, { generic: eqC });
         btns += '<button class="modal-mode-btn" ' + (canEq ? '' : 'disabled') + ' data-start-equip="' + perm.uid + '"><span class="mode-num">' + eqC + '</span><span class="mode-lbl">Equipar em uma criatura aliada (' + eqC + ' mana)</span></button>';
       }
@@ -1028,8 +1038,8 @@
               return;
             }
             if (dropTarget.type === 'creature') {
-              const validPump = (k === 'pump' && dropTarget.ownerIdx === 0);
-              const validOpp = ((k === 'damage' || k === 'destroy' || k === 'exile' || k === 'counterOrBounce') && dropTarget.ownerIdx === 1);
+              const validPump = ((k === 'pump' || k === 'allyAura') && dropTarget.ownerIdx === 0);
+              const validOpp = ((k === 'damage' || k === 'destroy' || k === 'exile' || k === 'counterOrBounce' || k === 'curseAura' || k === 'bite') && dropTarget.ownerIdx === 1);
               if (validPump || validOpp) {
                 MtgGame.Engine.castCard(state, 0, uid, { target: dropTarget });
                 const fx = processEventsAndSFX(); render(); runPostRenderFX(fx);
@@ -1037,8 +1047,8 @@
               }
             }
           }
-          if (k === 'pump' && !myC.length) { app.toast('Você precisa de uma criatura em campo.'); return; }
-          if ((k === 'destroy' || k === 'exile') && !oppC.length) { app.toast('Nenhuma criatura inimiga disponível como alvo.'); return; }
+          if ((k === 'pump' || k === 'allyAura' || k === 'bite') && !myC.length) { app.toast('Você precisa de uma criatura aliada em campo.'); return; }
+          if ((k === 'destroy' || k === 'exile' || k === 'curseAura' || k === 'bite') && !oppC.length) { app.toast('Nenhuma criatura inimiga disponível como alvo.'); return; }
           if (k === 'counterOrBounce' && !oppC.length) { MtgGame.Engine.castCard(state, 0, uid, {}); const fx = processEventsAndSFX(); render(); runPostRenderFX(fx); return; }
           pendingCast = { uid: uid, cardDef: def, fromCommandZone: false };
           pendingEquipUid = null; openPwUid = null;
@@ -1289,7 +1299,7 @@
               openPwUid = openPwUid === uid ? null : uid; MtgGame.SFX.click(); render(); return;
             }
             if (def.type === 'Equipment') {
-              const c = def.effect && def.effect.equipCost !== undefined ? def.effect.equipCost : 2;
+              const c = MtgGame.Engine.getEffectiveEquipCost ? MtgGame.Engine.getEffectiveEquipCost(state, 0, def) : (def.effect && def.effect.equipCost !== undefined ? def.effect.equipCost : 2);
               if (!MtgGame.Engine.canAffordCost(state, 0, { generic: c })) { app.toast('Equipar ' + def.name + ' custa ' + c + ' de mana.'); return; }
               pendingEquipUid = uid; openPwUid = null; MtgGame.SFX.click(); render();
               return;

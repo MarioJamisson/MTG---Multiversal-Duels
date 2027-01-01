@@ -56,12 +56,22 @@
       maxLandDropsThisTurn: 1,
       floatingMana: { W: 0, U: 0, B: 0, R: 0, G: 0, C: 0, ANY: 0 },
       shieldedThisTurn: false,
-      mulliganUsed: false
+      mulliganUsed: false,
+      cardsDrawnThisTurn: 0,
+      lifeGainedThisTurn: 0,
+      spellsCastThisTurn: 0,
+      creaturesDiedThisTurn: 0,
+      cardsMilledThisTurn: 0,
+      attackedThisTurn: false,
+      freeEquipsLeft: 0,
+      radCounters: 0,
+      energyCounters: 0,
+      ringLevel: 0
     };
   }
 
   function createGame(opts) {
-    const mode = opts.mode || 'standard'; // 'standard' | 'commander'
+    const mode = opts.mode || 'standard';
     const state = {
       mode: mode,
       interactiveHuman: !!opts.interactiveHuman,
@@ -71,14 +81,15 @@
       nextUid: 1,
       firstPlayer: opts.forceFirstPlayer !== undefined ? opts.forceFirstPlayer : (Math.random() < 0.5 ? 0 : 1),
       activePlayer: 0,
-      phase: 'MULLIGAN', // MULLIGAN, MAIN1, DECLARE_ATTACKERS, DECLARE_BLOCKERS, MAIN2, GAME_OVER
+      phase: 'MULLIGAN',
       mulliganActor: 0,
       winner: null,
       winReason: '',
+      fogThisTurn: false,
       players: [],
       combat: {
-        attackers: [], // array of attacker uids
-        blocks: {}     // { [attackerUid]: [blockerUid, ...] }
+        attackers: [],
+        blocks: {}
       },
       events: [],
       log: []
@@ -89,7 +100,6 @@
     state.activePlayer = state.firstPlayer;
     state.mulliganActor = state.firstPlayer;
 
-    // Initial draw 7 cards
     drawCards(state, 0, 7, true);
     drawCards(state, 1, 7, true);
 
@@ -108,6 +118,11 @@
     const drawn = [];
     for (let i = 0; i < count; i++) {
       if (p.library.length === 0) {
+        // Out of the Tombs replacement effect: reanimate a creature instead of decking out!
+        const hasOutOfTombs = p.battlefield.some(function (perm) { return perm.cardId === 'out-of-the-tombs'; });
+        if (hasOutOfTombs && MtgGame.CardEffects.reanimateTopCreature(state, playerIdx)) {
+          continue;
+        }
         state.winner = 1 - playerIdx;
         state.winReason = p.name + ' ficou sem cartas no grimório (Deck Out)!';
         state.phase = 'GAME_OVER';
@@ -126,6 +141,35 @@
         cardIds: drawn.map(function (c) { return c.cardId; }),
         uids: drawn.map(function (c) { return c.uid; })
       });
+
+      // Fire per-card draw triggers (Lyla, Holographic Assistant; Chasm Skulker; Lady Octopus; Orcish Bowmasters; Tataru Taru)
+      state._drawTriggerDepth = state._drawTriggerDepth || 0;
+      if (state._drawTriggerDepth < 6) {
+        state._drawTriggerDepth++;
+        for (let di = 0; di < drawn.length; di++) {
+          p.cardsDrawnThisTurn = (p.cardsDrawnThisTurn || 0) + 1;
+          p.battlefield.slice().forEach(function (perm) {
+            const pd = getCardDef(perm);
+            const trig = pd && pd.effect && pd.effect.onDrawCard;
+            if (!trig) return;
+            if (trig.maxPerTurn && p.cardsDrawnThisTurn > trig.maxPerTurn) return;
+            MtgGame.CardEffects.resolveTriggerBlock(state, playerIdx, perm, trig, pd.name);
+          });
+
+          const oppIdx = 1 - playerIdx;
+          const opp = state.players[oppIdx];
+          const isExtraOrOffTurn = (state.activePlayer !== playerIdx) || (p.cardsDrawnThisTurn > 1);
+          if (isExtraOrOffTurn) {
+            opp.battlefield.slice().forEach(function (perm) {
+              const pd = getCardDef(perm);
+              const oTrig = pd && pd.effect && pd.effect.onOppExtraDraw;
+              if (!oTrig) return;
+              MtgGame.CardEffects.resolveTriggerBlock(state, oppIdx, perm, oTrig, pd.name);
+            });
+          }
+        }
+        state._drawTriggerDepth--;
+      }
     }
     return drawn;
   }
@@ -139,7 +183,6 @@
       p.library = shuffle(p.library);
       drawCards(state, playerIdx, 7, true);
       MtgGame.CardEffects.log(state, p.name + ' fez Mulligan e comprou 7 novas cartas!', 'phase');
-      // After free mulligan, automatically keep or advance
     } else {
       MtgGame.CardEffects.log(state, p.name + ' manteve a mão inicial.', 'phase');
     }
@@ -156,13 +199,27 @@
     if (state.winner !== null) return;
     state.activePlayer = playerIdx;
     state.phase = 'MAIN1';
+    state.fogThisTurn = false;
     state.combat = { attackers: [], blocks: {} };
 
     const p = state.players[playerIdx];
     p.landDropsUsed = 0;
     p.maxLandDropsThisTurn = 1;
     p.shieldedThisTurn = false;
+    p.cardsDrawnThisTurn = 0;
+    p.lifeGainedThisTurn = 0;
+    p.spellsCastThisTurn = 0;
+    p.creaturesDiedThisTurn = 0;
+    p.cardsMilledThisTurn = 0;
+    p.attackedThisTurn = false;
     p.floatingMana = { W: 0, U: 0, B: 0, R: 0, G: 0, C: 0, ANY: 0 };
+
+    // Forge Anew grants 1 free equip per turn
+    const hasForgeAnew = p.battlefield.some(function (perm) {
+      const d = getCardDef(perm);
+      return d && d.effect && d.effect.freeFirstEquip;
+    });
+    p.freeEquipsLeft = hasForgeAnew ? 1 : 0;
 
     // Untap step
     p.lands.forEach(function (l) { l.tapped = false; });
@@ -177,12 +234,14 @@
     MtgGame.CardEffects.log(state, '━━ Turno ' + state.turn + ' — ' + p.name + ' ━━', 'phase');
     MtgGame.CardEffects.emit(state, 'turnStart', { activePlayer: playerIdx, turn: state.turn });
 
-    // First player skips draw on Turn 1 (standard rule; in Commander everyone draws!)
-    if (!isFirstTurnOfGame || state.mode === 'commander') {
+    // Wild Wasteland: skips normal draw step and draws 2 on upkeep
+    const hasWildWasteland = p.battlefield.some(function (perm) { return perm.cardId === 'wild-wasteland'; });
+
+    if ((!isFirstTurnOfGame || state.mode === 'commander') && !hasWildWasteland) {
       drawCards(state, playerIdx, 1, false);
     }
 
-    // Upkeep / Beginning of Main Phase triggers on permanents!
+    // Upkeep / Beginning of Main Phase triggers on permanents
     p.battlefield.slice().forEach(function (perm) {
       const pd = getCardDef(perm);
       if (pd && pd.effect && pd.effect.onUpkeep) {
@@ -190,19 +249,43 @@
       }
     });
 
+    // Fallout Radiation resolution at beginning of precombat main phase
+    if ((p.radCounters || 0) > 0 && state.winner === null) {
+      const rads = p.radCounters;
+      const milled = MtgGame.CardEffects.millCards(state, playerIdx, rads, 'Radiação', 1 - playerIdx);
+      let nonlands = 0;
+      milled.forEach(function (c) {
+        const d = MtgGame.CARDS_BY_ID[c.cardId];
+        if (d && d.type !== 'Land') nonlands++;
+      });
+      if (nonlands > 0) {
+        p.radCounters = Math.max(0, p.radCounters - nonlands);
+        p.life -= nonlands;
+        MtgGame.CardEffects.emit(state, 'playerDamage', { playerIdx: playerIdx, amount: nonlands, source: 'Radiação' });
+        MtgGame.CardEffects.log(state, 'Radiação: ' + p.name + ' perdeu ' + nonlands + ' PV (' + p.radCounters + ' rad restantes).', 'combat');
+      }
+    }
+
     checkWinCondition(state);
   }
 
-  // Compute all available untapped mana sources for a player
   function getAvailableManaSources(state, playerIdx) {
     const p = state.players[playerIdx];
     const sources = [];
 
-    p.lands.forEach(function (l) {
+    // Wild Growth adds extra {G} to your first untapped land!
+    let wildGrowthCount = 0;
+    p.battlefield.forEach(function (perm) {
+      const d = getCardDef(perm);
+      if (d && d.effect && d.effect.landExtraMana) wildGrowthCount += d.effect.landExtraMana;
+    });
+
+    p.lands.forEach(function (l, idx) {
       if (l.tapped) return;
       const d = MtgGame.CARDS_BY_ID[l.cardId];
       const produces = (d && d.effect && d.effect.produces) ? d.effect.produces : ['ANY'];
-      sources.push({ kind: 'land', obj: l, produces: produces, amount: 1 });
+      const extra = (idx === 0 && wildGrowthCount > 0) ? wildGrowthCount : 0;
+      sources.push({ kind: 'land', obj: l, produces: produces, amount: 1 + extra });
     });
 
     p.battlefield.forEach(function (perm) {
@@ -216,12 +299,17 @@
           produces: [d.effect.color || 'C'],
           amount: d.effect.amount || 1
         });
-      } else if (d.effect.kind === 'manaDork' && !perm.summoningSick) {
+      } else if (d.effect.kind === 'manaDork' && (!perm.summoningSick || hasKeyword(state, playerIdx, perm, 'Haste'))) {
+        let amt = d.effect.amount || 1;
+        if (d.effect.counterBoostMana && (perm.countersP || 0) > 0) {
+          amt = d.effect.counterBoostMana;
+        }
+        const cols = Array.isArray(d.effect.produces) ? d.effect.produces : [d.effect.color || 'G'];
         sources.push({
           kind: 'dork',
           obj: perm,
-          produces: [d.effect.color || 'G'],
-          amount: 1
+          produces: cols,
+          amount: amt
         });
       }
     });
@@ -238,10 +326,49 @@
   }
 
   function getEffectiveManaCost(state, playerIdx, cardDef, fromCommandZone) {
+    const p = state.players[playerIdx];
+    const opp = state.players[1 - playerIdx];
     const base = Object.assign({ W: 0, U: 0, B: 0, R: 0, G: 0, C: 0, generic: 0 }, cardDef.mana || {});
     if (fromCommandZone) {
-      const tax = state.players[playerIdx].commanderCasts * 2;
-      base.generic += tax;
+      base.generic += p.commanderCasts * 2;
+    }
+
+    let reduction = 0;
+    const tl = (cardDef.typeLine || '').toLowerCase();
+    const cols = cardDef.colors || [];
+
+    // Self-contained cost reductions
+    if (cardDef.id === 'blasphemous-act') {
+      const totalC = [0, 1].reduce(function (s, oi) {
+        return s + state.players[oi].battlefield.filter(function (x) { const d = getCardDef(x); return d && d.type === 'Creature'; }).length;
+      }, 0);
+      reduction += totalC;
+    } else if (cardDef.id === 'grim-reaper-s-sprint' && (p.creaturesDiedThisTurn || 0) > 0) {
+      reduction += 3;
+    } else if (cardDef.id === 'cavern-hoard-dragon') {
+      const oppArts = opp.battlefield.filter(function (x) {
+        const d = getCardDef(x);
+        return d && (d.type === 'Artifact' || d.type === 'Equipment');
+      }).length;
+      reduction += oppArts;
+    }
+
+    // Permanent static cost reducers (Crystals, Cid, Tombstone, Magnus the Red)
+    p.battlefield.forEach(function (perm) {
+      const d = getCardDef(perm);
+      const cr = d && d.effect && d.effect.costReduction;
+      if (!cr) return;
+      if (cr.color && cols.indexOf(cr.color) !== -1) reduction += (cr.amount || 1);
+      else if (cr.equipment && (cardDef.type === 'Equipment' || tl.indexOf('vehicle') !== -1)) reduction += (cr.amount || 1);
+      else if (cr.villain && tl.indexOf('villain') !== -1) reduction += (cr.amount || 1);
+      else if (cr.instSorcPerToken && (cardDef.type === 'Instant' || cardDef.type === 'Sorcery')) {
+        const tokCount = p.battlefield.filter(function (x) { return x.isToken && getCardDef(x) && getCardDef(x).type === 'Creature'; }).length;
+        reduction += tokCount;
+      }
+    });
+
+    if (reduction > 0) {
+      base.generic = Math.max(0, (base.generic || 0) - reduction);
     }
     return base;
   }
@@ -255,7 +382,6 @@
     const colors = ['W', 'U', 'B', 'R', 'G', 'C'];
     const need = Object.assign({ W: 0, U: 0, B: 0, R: 0, G: 0, C: 0, generic: 0 }, costObj);
 
-    // 1. Satisfy colored costs first (floating exact -> mono source -> dual source -> ANY source -> floating ANY)
     for (let ci = 0; ci < colors.length; ci++) {
       const col = colors[ci];
       let req = need[col] || 0;
@@ -265,7 +391,6 @@
           req--;
           continue;
         }
-        // Prefer mono-color source matching col
         let pick = -1;
         for (let i = 0; i < sources.length; i++) {
           if (usedIndices[i]) continue;
@@ -288,22 +413,20 @@
         if (pick !== -1) {
           usedIndices[pick] = true;
           req--;
-          // If source produces >1 (e.g. Sol Ring), extra goes to floating C
           if (sources[pick].amount > 1) {
-            floatPool.C = (floatPool.C || 0) + (sources[pick].amount - 1);
+            const extraCol = sources[pick].produces[0] || 'C';
+            floatPool[extraCol] = (floatPool[extraCol] || 0) + (sources[pick].amount - 1);
           }
         } else if ((floatPool.ANY || 0) > 0) {
           floatPool.ANY--;
           req--;
         } else {
-          return null; // Cannot pay colored cost
+          return null;
         }
       }
     }
 
-    // 2. Satisfy generic cost
     let gen = need.generic || 0;
-    // Use floating pool first (C first, then others)
     const floatOrder = ['C', 'W', 'U', 'B', 'R', 'G', 'ANY'];
     for (let fi = 0; fi < floatOrder.length && gen > 0; fi++) {
       const fk = floatOrder[fi];
@@ -313,7 +436,6 @@
       }
     }
 
-    // Tap remaining sources (prefer C / artifacts / non-ANY lands first)
     const remIndices = [];
     for (let i = 0; i < sources.length; i++) {
       if (!usedIndices[i]) remIndices.push(i);
@@ -398,71 +520,193 @@
     MtgGame.CardEffects.log(state, p.name + ' baixou terreno: ' + def.name + '.', 'mana');
     MtgGame.CardEffects.emit(state, 'landPlayed', { owner: playerIdx, uid: cardInst.uid, cardId: def.id });
 
-    // Landfall triggers on all permanents!
     MtgGame.CardEffects.triggerLandfall(state, playerIdx);
     return true;
   }
 
-  function putPermanentOnBattlefield(state, ownerIdx, cardInst) {
+  function getAttachedAuras(state, targetOwnerIdx, targetUid) {
+    const res = [];
+    [0, 1].forEach(function (oi) {
+      state.players[oi].battlefield.forEach(function (perm) {
+        if (perm.attachedToUid === targetUid && perm.attachedOwner === targetOwnerIdx) {
+          res.push({ auraPerm: perm, auraOwner: oi, def: getCardDef(perm) });
+        }
+      });
+    });
+    return res;
+  }
+
+  function putPermanentOnBattlefield(state, ownerIdx, cardInst, targetInfo) {
     const p = state.players[ownerIdx];
+    const oppIdx = 1 - ownerIdx;
+    const opp = state.players[oppIdx];
     const def = MtgGame.CARDS_BY_ID[cardInst.cardId];
-    const hasHaste = def && def.keywords && def.keywords.indexOf('Haste') !== -1;
+    const ef = def && def.effect ? def.effect : {};
+
+    // Check if opponent controls Spider-Woman, Stunning Savior or Authority of the Consuls
+    const entersTappedFromOpp = opp.battlefield.some(function (op) {
+      const od = getCardDef(op);
+      if (!od || !od.effect || !od.effect.oppPermanentsEnterTapped) return false;
+      if (od.effect.oppPermanentsEnterTapped === 'creatures') return def && def.type === 'Creature';
+      return def && (def.type === 'Creature' || def.type === 'Artifact' || def.type === 'Equipment');
+    });
+
     const perm = {
       uid: cardInst.uid,
       cardId: cardInst.cardId,
       owner: ownerIdx,
-      tapped: false,
-      summoningSick: def && def.type === 'Creature' ? !hasHaste : false,
+      tapped: entersTappedFromOpp,
+      summoningSick: def && def.type === 'Creature' ? true : false,
       damageMarked: 0,
-      countersP: 0,
-      countersT: 0,
+      countersP: ef.entersWithCounters || 0,
+      countersT: ef.entersWithCounters || 0,
+      extraCounters: ef.entersWithExtraCounters || 0,
       tempPower: 0,
       tempToughness: 0,
       tempKeywords: [],
       equipmentUids: [],
       equippedToUid: null,
+      attachedToUid: null,
+      attachedOwner: null,
       loyalty: def && def.type === 'Planeswalker' ? (def.loyalty || 4) : 0,
       pwUsedThisTurn: false,
       activatedUsed: {},
       isCommander: !!cardInst.isCommander,
       isToken: false,
       tokenData: null,
-      unblockableTurn: false
+      unblockableTurn: false,
+      isRingBearer: false
     };
     p.battlefield.push(perm);
 
-    // ETB effects (supports ALL permanent types + multi-ability blocks!)
-    const ef = def && def.effect ? def.effect : {};
+    // Clear summoning sickness if creature has Haste (natively or via static effect like Anger / Rising of the Day / Spider-Punk)
+    if (def && def.type === 'Creature' && hasKeyword(state, ownerIdx, perm, 'Haste')) {
+      perm.summoningSick = false;
+    }
+    // Spider-Punk Riot: Spiders enter with +1/+1 counter or Haste!
+    if (def && def.type === 'Creature') {
+      const hasSpiderPunk = p.battlefield.some(function (other) {
+        return other.cardId === 'spider-punk';
+      });
+      const isSpider = /spider/i.test(def.typeLine || '');
+      if (def.id === 'spider-punk' || (hasSpiderPunk && isSpider)) {
+        MtgGame.CardEffects.addPlusCounters(state, ownerIdx, perm, 1, 1, 'Spider-Punk (Riot)');
+        perm.summoningSick = false;
+      }
+    }
+
+    // Handle Aura attachments (curseAura on enemy creature, allyAura on ally creature)
+    if (ef.kind === 'curseAura') {
+      const enemyTarget = (targetInfo && targetInfo.uid && targetInfo.ownerIdx === oppIdx)
+        ? opp.battlefield.find(function (x) { return x.uid === targetInfo.uid; })
+        : MtgGame.CardEffects.pickStrongestEnemyCreature(state, oppIdx, false);
+      if (enemyTarget) {
+        perm.attachedToUid = enemyTarget.uid;
+        perm.attachedOwner = oppIdx;
+        MtgGame.CardEffects.log(state, def.name + ' encantou e neutralizou ' + getCardDef(enemyTarget).name + '!', 'spell');
+      }
+    } else if (ef.kind === 'allyAura') {
+      const allyTarget = (targetInfo && targetInfo.uid && targetInfo.ownerIdx === ownerIdx)
+        ? p.battlefield.find(function (x) { return x.uid === targetInfo.uid; })
+        : MtgGame.CardEffects.pickStrongestAllyCreature(state, ownerIdx);
+      if (allyTarget) {
+        perm.attachedToUid = allyTarget.uid;
+        perm.attachedOwner = ownerIdx;
+        if (ef.grantKeywords && ef.grantKeywords.indexOf('Haste') !== -1) {
+          allyTarget.summoningSick = false;
+        }
+        MtgGame.CardEffects.log(state, def.name + ' encantou ' + getCardDef(allyTarget).name + '!', 'play');
+      }
+      if (ef.untapTeamOnEtb) {
+        p.battlefield.forEach(function (c) {
+          const cd = getCardDef(c);
+          if (cd && cd.type === 'Creature') c.tapped = false;
+        });
+      }
+    }
+
+    // Handle Equipment ETB auto-attach (Hidden Footblade, Hookblade, Hunter's Bow, Assassin Gauntlet, Mithril Coat, Hidden Blade)
+    if (def && def.type === 'Equipment' && ef.etbAttachAlly) {
+      let host = null;
+      if (ef.preferLegendary) {
+        host = p.battlefield.find(function (x) {
+          const xd = getCardDef(x);
+          return xd && xd.type === 'Creature' && /legendary/i.test(xd.typeLine || '');
+        });
+      }
+      if (!host) host = MtgGame.CardEffects.pickStrongestAllyCreature(state, ownerIdx);
+      if (host) {
+        perm.equippedToUid = host.uid;
+        if (host.equipmentUids.indexOf(perm.uid) === -1) host.equipmentUids.push(perm.uid);
+        if (ef.grantKeywords && ef.grantKeywords.indexOf('Haste') !== -1) host.summoningSick = false;
+        (ef.etbTempKeywords || []).forEach(function (kw) {
+          if (host.tempKeywords.indexOf(kw) === -1) host.tempKeywords.push(kw);
+        });
+        MtgGame.CardEffects.log(state, def.name + ' se equipou ao entrar em ' + getCardDef(host).name + '!', 'play');
+        if (ef.etbBiteOpp) {
+          MtgGame.CardEffects.fightOrBite(state, ownerIdx, host, null, false, def.name);
+        }
+      }
+      if (ef.etbTapAllOpp) {
+        MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, perm, { tapAllOpp: true }, def.name);
+      }
+    }
+
+    // ETB effects
     if (ef.etb) {
-      MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, perm, ef.etb, def.name);
+      MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, perm, ef.etb, def.name, targetInfo);
     }
     if (ef.kind === 'etbArtifact') {
       if (ef.draw) drawCards(state, ownerIdx, ef.draw);
       if (ef.heal) MtgGame.CardEffects.healPlayer(state, ownerIdx, ef.heal, def.name);
-      if (ef.damageOpp) MtgGame.CardEffects.dealDamageToPlayer(state, 1 - ownerIdx, ef.damageOpp, def.name);
+      if (ef.damageOpp) MtgGame.CardEffects.dealDamageToPlayer(state, oppIdx, ef.damageOpp, def.name, ownerIdx);
       if (ef.shieldTurn) p.shieldedThisTurn = true;
       if (ef.token) MtgGame.CardEffects.createToken(state, ownerIdx, ef.token);
     } else if (ef.kind === 'enchantment') {
-      if (ef.etbDamageOpp) MtgGame.CardEffects.dealDamageToPlayer(state, 1 - ownerIdx, ef.etbDamageOpp, def.name);
+      if (ef.etbDamageOpp) MtgGame.CardEffects.dealDamageToPlayer(state, oppIdx, ef.etbDamageOpp, def.name, ownerIdx);
       if (ef.draw) drawCards(state, ownerIdx, ef.draw);
       if (ef.etbToken) MtgGame.CardEffects.createToken(state, ownerIdx, ef.etbToken);
       if (ef.etbDestroy) {
-        const t = MtgGame.CardEffects.pickStrongestEnemyCreature(state, 1 - ownerIdx, false);
-        if (t) destroyPermanent(state, 1 - ownerIdx, t.uid, false);
+        const t = MtgGame.CardEffects.pickStrongestEnemyCreature(state, oppIdx, false);
+        if (t) destroyPermanent(state, oppIdx, t.uid, false);
       }
     }
 
-    // Trigger "whenever another creature you control enters" (e.g. Samwise Gamgee, Garruk's Packleader, Ayula)
+    // Trigger "whenever another creature you control enters" (Samwise, Packleader, Aunt May, Ayula, Guardian Project, Mentor of the Meek, Prowler)
     if (def && def.type === 'Creature' && !state._inEtbTrigger) {
       state._inEtbTrigger = true;
+      const eStats = getCreatureStats(state, ownerIdx, perm);
       p.battlefield.slice().forEach(function (other) {
         if (other.uid === perm.uid) return;
         const od = getCardDef(other);
-        if (od && od.effect && od.effect.onOtherCreatureEtb) {
-          MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, other, od.effect.onOtherCreatureEtb, od.name);
+        const trig = od && od.effect && od.effect.onOtherCreatureEtb;
+        if (!trig) return;
+        if (trig.minPower && eStats.power < trig.minPower) return;
+        if (trig.maxPower && eStats.power > trig.maxPower) return;
+        if (trig.subtype && (def.typeLine || '').toLowerCase().indexOf(trig.subtype) === -1) return;
+        MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, other, trig, od.name, { enteringPerm: perm });
+      });
+      // Opponent triggers on enemy creature entering (e.g. Authority of the Consuls, Soul's Attendant)
+      opp.battlefield.slice().forEach(function (op) {
+        const od = getCardDef(op);
+        if (od && od.effect && od.effect.onOppCreatureEtb) {
+          MtgGame.CardEffects.resolveTriggerBlock(state, oppIdx, op, od.effect.onOppCreatureEtb, od.name);
         }
       });
       state._inEtbTrigger = false;
+    }
+
+    // Puresteel Paladin: "Whenever an Equipment you control enters, draw a card."
+    if (def && def.type === 'Equipment' && !state._inEqEtb) {
+      state._inEqEtb = true;
+      p.battlefield.slice().forEach(function (other) {
+        if (other.uid === perm.uid) return;
+        const od = getCardDef(other);
+        if (od && od.effect && od.effect.onEquipmentEtb) {
+          MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, other, od.effect.onEquipmentEtb, od.name);
+        }
+      });
+      state._inEqEtb = false;
     }
 
     return perm;
@@ -470,6 +714,7 @@
 
   function canCastCardNow(state, playerIdx, cardDef, fromCommandZone) {
     if (!cardDef || cardDef.type === 'Land') return false;
+    if (cardDef.id === 'spider-man-2099' && state.turn <= 3) return false;
     const isInstantSpeed = cardDef.type === 'Instant' || (cardDef.keywords && cardDef.keywords.indexOf('Flash') !== -1);
     const isMain = state.activePlayer === playerIdx && (state.phase === 'MAIN1' || state.phase === 'MAIN2');
     const isCombatReact = (state.phase === 'DECLARE_ATTACKERS' || state.phase === 'DECLARE_BLOCKERS') && isInstantSpeed;
@@ -495,6 +740,8 @@
     if (!payManaCost(state, playerIdx, cost)) return false;
 
     sourceArr.splice(idx, 1);
+    p.spellsCastThisTurn = (p.spellsCastThisTurn || 0) + 1;
+
     if (fromCmd) {
       p.commanderCasts += 1;
       MtgGame.CardEffects.emit(state, 'commanderCast', { owner: playerIdx, cardId: def.id, name: def.name, casts: p.commanderCasts });
@@ -503,33 +750,76 @@
       MtgGame.CardEffects.log(state, p.name + ' conjurou ' + def.name + ' (' + (def.manaCost || def.cmc) + ').', 'play');
     }
 
-    // Trigger "whenever you cast a spell / instant / sorcery / artifact" on existing permanents!
+    // Trigger "whenever you cast a spell / instant / sorcery / artifact / historic / 2nd spell" on existing permanents
     if (!state._inCastTrigger) {
       state._inCastTrigger = true;
       p.battlefield.slice().forEach(function (other) {
         const od = getCardDef(other);
-        const trig = od && od.effect && od.effect.onCastSpell;
+        if (!od || !od.effect) return;
+        // Spider-Manifestation: untap when casting MV >= 4
+        if (od.effect.untapOnCmc4 && (def.cmc || 0) >= 4) {
+          other.tapped = false;
+        }
+        const trig = od.effect.onCastSpell;
         if (!trig) return;
         const isInstSorc = def.type === 'Instant' || def.type === 'Sorcery';
         const isArt = def.type === 'Artifact' || def.type === 'Equipment';
+        const isHist = MtgGame.CardEffects.isHistoricDef(def);
         if (trig.onlyInstantSorcery && !isInstSorc) return;
         if (trig.onlyArtifact && !isArt) return;
+        if (trig.onlyHistoric && !isHist) return;
         if (trig.onlyNoncreature && def.type === 'Creature') return;
+        if (trig.secondSpellOnly && p.spellsCastThisTurn !== 2) return;
+        if (trig.oncePerTurn) {
+          if (other._castTrigTurn === state.turn) return;
+          other._castTrigTurn = state.turn;
+        }
         MtgGame.CardEffects.resolveTriggerBlock(state, playerIdx, other, trig, od.name);
+      });
+      // Opponent triggers on player casting spell (e.g. Sauron, the Dark Lord -> Amass Orcs 1!)
+      const oppIdx = 1 - playerIdx;
+      state.players[oppIdx].battlefield.slice().forEach(function (op) {
+        const od = getCardDef(op);
+        if (od && od.effect && od.effect.onOppCastSpell) {
+          MtgGame.CardEffects.resolveTriggerBlock(state, oppIdx, op, od.effect.onOppCastSpell, od.name);
+        }
       });
       state._inCastTrigger = false;
     }
 
     if (def.type === 'Instant' || def.type === 'Sorcery') {
       MtgGame.CardEffects.resolveSpellEffect(state, playerIdx, def, opts.target || null, opts.modeIndices || null);
-      p.graveyard.push(cardInst);
+      // Storm of Saruman copies your 2nd spell!
+      if (p.spellsCastThisTurn === 2 && p.battlefield.some(function (x) { return x.cardId === 'storm-of-saruman'; })) {
+        MtgGame.CardEffects.log(state, 'Storm of Saruman copiou ' + def.name + '!', 'spell');
+        MtgGame.CardEffects.resolveSpellEffect(state, playerIdx, def, opts.target || null, opts.modeIndices || null);
+      }
+      const oppHasRestInPeace = [0, 1].some(function (oi) {
+        return state.players[oi].battlefield.some(function (x) { return x.cardId === 'rest-in-peace'; });
+      });
+      if (oppHasRestInPeace) p.exile.push(cardInst);
+      else p.graveyard.push(cardInst);
     } else {
-      const perm = putPermanentOnBattlefield(state, playerIdx, cardInst);
+      const perm = putPermanentOnBattlefield(state, playerIdx, cardInst, opts.target || null);
       MtgGame.CardEffects.emit(state, 'permanentEntered', { owner: playerIdx, uid: perm.uid, cardId: def.id, type: def.type });
     }
 
     checkWinCondition(state);
     return true;
+  }
+
+  function getEffectiveEquipCost(state, playerIdx, eqDef) {
+    const p = state.players[playerIdx];
+    // Puresteel Paladin Metalcraft: Equip {0} if you control 3+ artifacts/equipments!
+    const hasMetalcraftFree = p.battlefield.some(function (perm) {
+      return perm.cardId === 'puresteel-paladin';
+    }) && p.battlefield.filter(function (perm) {
+      const d = getCardDef(perm);
+      return d && (d.type === 'Artifact' || d.type === 'Equipment');
+    }).length >= 3;
+    if (hasMetalcraftFree) return 0;
+    if ((p.freeEquipsLeft || 0) > 0) return 0;
+    return (eqDef.effect && eqDef.effect.equipCost !== undefined) ? eqDef.effect.equipCost : 2;
   }
 
   function equipToCreature(state, playerIdx, equipUid, creatureUid) {
@@ -542,10 +832,10 @@
     const crDef = getCardDef(cr);
     if (!eqDef || eqDef.type !== 'Equipment' || !crDef || crDef.type !== 'Creature') return false;
 
-    const eqCost = (eqDef.effect && eqDef.effect.equipCost !== undefined) ? eqDef.effect.equipCost : 2;
+    const eqCost = getEffectiveEquipCost(state, playerIdx, eqDef);
     if (!payManaCost(state, playerIdx, { generic: eqCost })) return false;
+    if (eqCost === 0 && (p.freeEquipsLeft || 0) > 0) p.freeEquipsLeft--;
 
-    // Detach from previous creature if any
     if (eq.equippedToUid) {
       const prev = p.battlefield.find(function (x) { return x.uid === eq.equippedToUid; });
       if (prev) prev.equipmentUids = prev.equipmentUids.filter(function (u) { return u !== eq.uid; });
@@ -553,8 +843,7 @@
     eq.equippedToUid = cr.uid;
     if (cr.equipmentUids.indexOf(eq.uid) === -1) cr.equipmentUids.push(eq.uid);
 
-    // If equipment grants Haste, clear summoning sickness
-    if (eqDef.effect && eqDef.effect.grantKeywords && eqDef.effect.grantKeywords.indexOf('Haste') !== -1) {
+    if (hasKeyword(state, playerIdx, cr, 'Haste')) {
       cr.summoningSick = false;
     }
 
@@ -566,17 +855,50 @@
   function hasKeyword(state, ownerIdx, perm, kw) {
     const def = getCardDef(perm);
     if (!def) return false;
-    if (def.keywords && def.keywords.indexOf(kw) !== -1) return true;
-    if (perm.tempKeywords && perm.tempKeywords.indexOf(kw) !== -1) return true;
     const p = state.players[ownerIdx];
+
+    // Check attached curseAuras (e.g. Spider-Man No More strips abilities and forces Defender!)
+    const auras = getAttachedAuras(state, ownerIdx, perm.uid);
+    let stripped = false;
+    for (let ai = 0; ai < auras.length; ai++) {
+      const ad = auras[ai].def;
+      const aef = ad && ad.effect;
+      if (!aef) continue;
+      if (aef.kind === 'curseAura') {
+        if (aef.forceDefender && kw === 'Defender') return true;
+        if (aef.stripAbilities) stripped = true;
+      } else if (aef.kind === 'allyAura') {
+        if (aef.grantKeywords && aef.grantKeywords.indexOf(kw) !== -1) return true;
+      }
+    }
+
+    if (!stripped && def.keywords && def.keywords.indexOf(kw) !== -1) return true;
+    if (perm.tempKeywords && perm.tempKeywords.indexOf(kw) !== -1) return true;
+
+    // Turn-active static keywords (Cid, Freeflier Pilot has Flying on your turn; Spartan Veteran has First strike on your turn)
+    if (!stripped && state.activePlayer === ownerIdx && def.effect && def.effect.yourTurnKeywords && def.effect.yourTurnKeywords.indexOf(kw) !== -1) {
+      return true;
+    }
+    // Agent Frank Horrigan has Indestructible if he attacked this turn
+    if (!stripped && def.id === 'agent-frank-horrigan' && kw === 'Indestructible' && p.attackedThisTurn) {
+      return true;
+    }
+
     for (let i = 0; i < (perm.equipmentUids || []).length; i++) {
       const eq = p.battlefield.find(function (x) { return x.uid === perm.equipmentUids[i]; });
       const eqDef = getCardDef(eq);
-      if (eqDef && eqDef.effect && eqDef.effect.grantKeywords && eqDef.effect.grantKeywords.indexOf(kw) !== -1) {
-        return true;
-      }
+      const eef = eqDef && eqDef.effect;
+      if (!eef) continue;
+      if (eef.grantKeywords && eef.grantKeywords.indexOf(kw) !== -1) return true;
+      if (eef.yourTurnGrantKeywords && state.activePlayer === ownerIdx && eef.yourTurnGrantKeywords.indexOf(kw) !== -1) return true;
+      if (eef.life30Bonus && p.life >= 30 && kw === 'Indestructible') return true;
     }
-    // Static anthem/lord keyword grants (e.g. Bastion Protector grants Commander Indestructible!)
+
+    // Anger in graveyard grants Haste if you control a land/Mountain!
+    if (kw === 'Haste' && p.lands.length > 0 && p.graveyard.some(function (c) { return c.cardId === 'anger'; })) {
+      return true;
+    }
+
     for (let j = 0; j < p.battlefield.length; j++) {
       const other = p.battlefield[j];
       const od = getCardDef(other);
@@ -584,33 +906,16 @@
       if (!sb || !sb.teamKeywords || sb.teamKeywords.indexOf(kw) === -1) continue;
       if (sb.excludeSelf && other.uid === perm.uid) continue;
       if (sb.commanderOnly && !perm.isCommander) continue;
+      if (sb.tokensOnly && !perm.isToken) continue;
+      if (sb.legendaryOnly && !/legendary/i.test(def.typeLine || '')) continue;
       return true;
     }
     return false;
   }
 
   function getCreatureKeywords(state, ownerIdx, perm) {
-    const set = {};
-    const def = getCardDef(perm);
-    if (def && def.keywords) def.keywords.forEach(function (k) { set[k] = true; });
-    if (perm.tempKeywords) perm.tempKeywords.forEach(function (k) { set[k] = true; });
-    const p = state.players[ownerIdx];
-    (perm.equipmentUids || []).forEach(function (eUid) {
-      const eq = p.battlefield.find(function (x) { return x.uid === eUid; });
-      const eqDef = getCardDef(eq);
-      if (eqDef && eqDef.effect && eqDef.effect.grantKeywords) {
-        eqDef.effect.grantKeywords.forEach(function (k) { set[k] = true; });
-      }
-    });
-    p.battlefield.forEach(function (other) {
-      const od = getCardDef(other);
-      const sb = od && od.effect && od.effect.staticBuff;
-      if (!sb || !sb.teamKeywords) return;
-      if (sb.excludeSelf && other.uid === perm.uid) return;
-      if (sb.commanderOnly && !perm.isCommander) return;
-      sb.teamKeywords.forEach(function (k) { set[k] = true; });
-    });
-    return Object.keys(set);
+    const all = ['Flying', 'Reach', 'First strike', 'Double strike', 'Trample', 'Lifelink', 'Deathtouch', 'Vigilance', 'Haste', 'Menace', 'Indestructible', 'Hexproof', 'Defender', 'Ward'];
+    return all.filter(function (kw) { return hasKeyword(state, ownerIdx, perm, kw); });
   }
 
   function getCreatureStats(state, ownerIdx, perm) {
@@ -618,27 +923,90 @@
     if (!def || def.type !== 'Creature') return { power: 0, toughness: 0 };
     const p = state.players[ownerIdx];
 
-    let pow = (def.power || 0) + (perm.countersP || 0) + (perm.tempPower || 0);
-    let tou = (def.toughness || 1) + (perm.countersT || 0) + (perm.tempToughness || 0);
+    let baseP = def.power || 0;
+    let baseT = def.toughness || 1;
 
-    // Nightmare scales with Swamps
-    if (def.id === 'nightmare') {
-      const sw = p.lands.length;
-      pow = Math.max(2, sw) + (perm.countersP || 0) + (perm.tempPower || 0);
-      tou = Math.max(2, sw) + (perm.countersT || 0) + (perm.tempToughness || 0);
+    // Dynamic base P/T creatures
+    if (def.id === 'nightmare' || def.id === 'sandman-shifting-scoundrel') {
+      const landCnt = Math.max(1, p.lands.length);
+      baseP = landCnt;
+      baseT = landCnt;
+    }
+
+    // Check attached Auras first (Spider-Man No More sets base P/T to 1/1; All That Glitters, Rancor, With Great Power add bonuses)
+    let auraP = 0;
+    let auraT = 0;
+    const auras = getAttachedAuras(state, ownerIdx, perm.uid);
+    auras.forEach(function (a) {
+      const aef = a.def && a.def.effect;
+      if (!aef) return;
+      if (aef.kind === 'curseAura' && aef.setBasePT) {
+        baseP = aef.setBasePT[0];
+        baseT = aef.setBasePT[1];
+      } else if (aef.kind === 'allyAura') {
+        auraP += aef.power || 0;
+        auraT += aef.toughness || 0;
+        if (aef.scaleArtifactsEnchantments) {
+          const aeCnt = p.battlefield.filter(function (x) {
+            const xd = getCardDef(x);
+            return xd && (xd.type === 'Artifact' || xd.type === 'Equipment' || xd.type === 'Enchantment');
+          }).length;
+          auraP += aeCnt;
+          auraT += aeCnt;
+        }
+        if (aef.scaleAttachments) {
+          const attCnt = (perm.equipmentUids ? perm.equipmentUids.length : 0) + auras.length;
+          auraP += attCnt * 2;
+          auraT += attCnt * 2;
+        }
+      }
+    });
+
+    let pow = baseP + auraP + (perm.countersP || 0) + (perm.tempPower || 0);
+    let tou = baseT + auraT + (perm.countersT || 0) + (perm.tempToughness || 0);
+
+    // Desmond Miles: +1/+0 for each other Assassin/creature you control and Assassin/creature card in your graveyard
+    if (def.id === 'desmond-miles') {
+      const otherAllies = p.battlefield.filter(function (x) {
+        const xd = getCardDef(x);
+        return x.uid !== perm.uid && xd && xd.type === 'Creature';
+      }).length;
+      const graveCre = p.graveyard.filter(function (c) {
+        const cd = MtgGame.CARDS_BY_ID[c.cardId];
+        return cd && cd.type === 'Creature';
+      }).length;
+      pow += otherAllies + graveCre;
+    }
+
+    // Ring-bearer bonus at Ring level >= 3
+    if (perm.isRingBearer && (p.ringLevel || 0) >= 2) {
+      pow += 1;
     }
 
     // Equipment bonuses
     (perm.equipmentUids || []).forEach(function (eUid) {
       const eq = p.battlefield.find(function (x) { return x.uid === eUid; });
       const eqDef = getCardDef(eq);
-      if (eqDef && eqDef.effect) {
-        pow += eqDef.effect.power || 0;
-        tou += eqDef.effect.toughness || 0;
+      const eef = eqDef && eqDef.effect;
+      if (eef) {
+        pow += eef.power || 0;
+        tou += eef.toughness || 0;
+        if (eef.scaleInstSorcGrave) {
+          const spellsInGrave = p.graveyard.filter(function (c) {
+            const cd = MtgGame.CARDS_BY_ID[c.cardId];
+            return cd && (cd.type === 'Instant' || cd.type === 'Sorcery');
+          }).length;
+          pow += spellsInGrave;
+        }
+        if (eef.life30Bonus && p.life >= 30) {
+          pow += 5;
+          tou += 5;
+        }
       }
     });
 
     // Global team enchantments & creature lords/staticBuff
+    const isLeg = /legendary/i.test(def.typeLine || '') || perm.isCommander;
     p.battlefield.forEach(function (other) {
       const od = getCardDef(other);
       if (!od || !od.effect) return;
@@ -650,12 +1018,38 @@
         const sb = od.effect.staticBuff;
         if (sb.excludeSelf && other.uid === perm.uid) return;
         if (sb.commanderOnly && !perm.isCommander) return;
+        if (sb.tokensOnly && !perm.isToken) return;
+        if (sb.legendaryOnly && !isLeg) return;
+        if (sb.subtype && (def.typeLine || '').toLowerCase().indexOf(sb.subtype) === -1) return;
         pow += sb.teamPower || 0;
         tou += sb.teamToughness || 0;
+        if (sb.extraLegendaryPower && isLeg) pow += sb.extraLegendaryPower;
       }
     });
 
-    return { power: Math.max(0, pow), toughness: Math.max(1, tou) };
+    return { power: Math.max(0, pow), toughness: tou };
+  }
+
+  function cleanupDetachedAuras(state, deadOwnerIdx, deadUid) {
+    [0, 1].forEach(function (oi) {
+      const pl = state.players[oi];
+      for (let i = pl.battlefield.length - 1; i >= 0; i--) {
+        const perm = pl.battlefield[i];
+        if (perm.attachedToUid === deadUid && perm.attachedOwner === deadOwnerIdx) {
+          pl.battlefield.splice(i, 1);
+          const ad = getCardDef(perm);
+          if (ad && ad.effect && ad.effect.onDies) {
+            MtgGame.CardEffects.resolveTriggerBlock(state, oi, null, ad.effect.onDies, ad.name);
+          }
+          if (ad && ad.effect && ad.effect.returnToHandOnGrave) {
+            pl.hand.push({ uid: perm.uid, cardId: perm.cardId, isCommander: false });
+            MtgGame.CardEffects.log(state, ad.name + ' retornou para a mão de ' + pl.name + '!', 'draw');
+          } else if (!perm.isToken) {
+            pl.graveyard.push({ uid: perm.uid, cardId: perm.cardId, isCommander: false });
+          }
+        }
+      }
+    });
   }
 
   function destroyPermanent(state, ownerIdx, uid, ignoreIndestructible) {
@@ -663,13 +1057,18 @@
     const idx = p.battlefield.findIndex(function (x) { return x.uid === uid; });
     if (idx === -1) return false;
     const perm = p.battlefield[idx];
-    if (!ignoreIndestructible && hasKeyword(state, ownerIdx, perm, 'Indestructible')) {
+    const statsNow = getCardDef(perm) && getCardDef(perm).type === 'Creature' ? getCreatureStats(state, ownerIdx, perm) : null;
+    if (!ignoreIndestructible && (!statsNow || statsNow.toughness > 0) && hasKeyword(state, ownerIdx, perm, 'Indestructible')) {
       MtgGame.CardEffects.log(state, getCardDef(perm).name + ' é Indestrutível e sobreviveu!', 'spell');
       return false;
     }
 
     p.battlefield.splice(idx, 1);
     const def = getCardDef(perm);
+    if (def && def.type === 'Creature') {
+      p.creaturesDiedThisTurn = (p.creaturesDiedThisTurn || 0) + 1;
+      state.players[1 - ownerIdx].creaturesDiedThisTurn = (state.players[1 - ownerIdx].creaturesDiedThisTurn || 0) + 1;
+    }
 
     // Detach any equipment attached to this creature
     (perm.equipmentUids || []).forEach(function (eUid) {
@@ -683,18 +1082,28 @@
       }
     });
 
-    // Remove from active combat if present
+    // Clean up any Auras attached to this permanent
+    cleanupDetachedAuras(state, ownerIdx, uid);
+
     state.combat.attackers = state.combat.attackers.filter(function (u) { return u !== uid; });
     delete state.combat.blocks[uid];
     Object.keys(state.combat.blocks).forEach(function (au) {
       state.combat.blocks[au] = state.combat.blocks[au].filter(function (bu) { return bu !== uid; });
     });
 
+    const hasRestInPeace = [0, 1].some(function (oi) {
+      return state.players[oi].battlefield.some(function (x) { return x.cardId === 'rest-in-peace'; });
+    });
+
     if (perm.isCommander && state.mode === 'commander') {
       p.commandZone.push({ uid: perm.uid, cardId: perm.cardId, isCommander: true });
       MtgGame.CardEffects.log(state, def.name + ' (Comandante) retornou à Zona de Comando!', 'commander');
+    } else if (def && def.effect && def.effect.returnToHandOnGrave && !hasRestInPeace) {
+      p.hand.push({ uid: perm.uid, cardId: perm.cardId, isCommander: false });
+      MtgGame.CardEffects.log(state, def.name + ' retornou do cemitério para a mão!', 'draw');
     } else if (!perm.isToken) {
-      p.graveyard.push({ uid: perm.uid, cardId: perm.cardId, isCommander: false });
+      if (hasRestInPeace) p.exile.push({ uid: perm.uid, cardId: perm.cardId, isCommander: false });
+      else p.graveyard.push({ uid: perm.uid, cardId: perm.cardId, isCommander: false });
       MtgGame.CardEffects.log(state, def.name + ' foi destruído(a).', 'combat');
     } else {
       MtgGame.CardEffects.log(state, 'Ficha ' + def.name + ' foi destruída.', 'combat');
@@ -702,22 +1111,48 @@
 
     MtgGame.CardEffects.emit(state, 'permanentDestroyed', { owner: ownerIdx, uid: uid, name: def ? def.name : '' });
 
-    // Trigger onDies (self) and onOtherDies (allies)
-    if (!state._inDiesTrigger) {
+    // Costume Closet: whenever a modified creature you control leaves the battlefield, put a +1/+1 counter on Costume Closet
+    const wasModified = (perm.countersP || 0) > 0 || (perm.equipmentUids && perm.equipmentUids.length > 0) || aurasCount(perm);
+    if (wasModified) {
+      p.battlefield.forEach(function (other) {
+        if (other.cardId === 'costume-closet') other.extraCounters = (other.extraCounters || 0) + 1;
+      });
+    }
+
+    // Trigger onDies (self) and onOtherDies (allies & opponents like Morbid Opportunist / Sephiroth)
+    if (!state._inDiesTrigger && !hasRestInPeace) {
       state._inDiesTrigger = true;
       if (def && def.effect && def.effect.onDies) {
-        MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, null, def.effect.onDies, def.name);
-      }
-      p.battlefield.slice().forEach(function (other) {
-        const od = getCardDef(other);
-        if (od && od.effect && od.effect.onOtherDies) {
-          MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, other, od.effect.onOtherDies, od.name);
+        // Chasm Skulker creates X 1/1 Squids where X = its +1/+1 counters!
+        if (def.id === 'chasm-skulker') {
+          const sqCnt = Math.max(1, Math.min(6, perm.countersP || 1));
+          MtgGame.CardEffects.createToken(state, ownerIdx, { name: 'Lula', power: 1, toughness: 1, count: sqCnt, color: '#38bdf8' });
+        } else {
+          MtgGame.CardEffects.resolveTriggerBlock(state, ownerIdx, null, def.effect.onDies, def.name);
         }
+      }
+      [0, 1].forEach(function (oi) {
+        state.players[oi].battlefield.slice().forEach(function (other) {
+          const od = getCardDef(other);
+          const trig = od && od.effect && od.effect.onOtherDies;
+          if (!trig) return;
+          if (trig.allyOnly && oi !== ownerIdx) return;
+          if (trig.nontokenOnly && perm.isToken) return;
+          if (trig.oncePerTurn) {
+            if (other._diesTrigTurn === state.turn) return;
+            other._diesTrigTurn = state.turn;
+          }
+          MtgGame.CardEffects.resolveTriggerBlock(state, oi, other, trig, od.name);
+        });
       });
       state._inDiesTrigger = false;
     }
 
     return true;
+  }
+
+  function aurasCount(perm) {
+    return !!(perm && perm._hadAura);
   }
 
   function exilePermanent(state, ownerIdx, uid) {
@@ -731,6 +1166,7 @@
       const eq = p.battlefield.find(function (x) { return x.uid === eUid; });
       if (eq) eq.equippedToUid = null;
     });
+    cleanupDetachedAuras(state, ownerIdx, uid);
 
     state.combat.attackers = state.combat.attackers.filter(function (u) { return u !== uid; });
     delete state.combat.blocks[uid];
@@ -756,10 +1192,14 @@
       const eq = p.battlefield.find(function (x) { return x.uid === eUid; });
       if (eq) eq.equippedToUid = null;
     });
+    cleanupDetachedAuras(state, ownerIdx, uid);
+
     state.combat.attackers = state.combat.attackers.filter(function (u) { return u !== uid; });
     delete state.combat.blocks[uid];
 
-    if (!perm.isToken) {
+    if (perm.isCommander && state.mode === 'commander') {
+      p.commandZone.push({ uid: perm.uid, cardId: perm.cardId, isCommander: true });
+    } else if (!perm.isToken) {
       p.hand.push({ uid: perm.uid, cardId: perm.cardId, isCommander: perm.isCommander });
     }
     return true;
@@ -776,6 +1216,7 @@
 
   function canCreatureBlock(state, defIdx, blockerPerm, atkIdx, attackerPerm) {
     const bDef = getCardDef(blockerPerm);
+    const aDef = getCardDef(attackerPerm);
     if (!bDef || bDef.type !== 'Creature' || blockerPerm.tapped) return false;
     if (attackerPerm.unblockableTurn) return false;
     if (hasKeyword(state, atkIdx, attackerPerm, 'Flying')) {
@@ -783,13 +1224,42 @@
         return false;
       }
     }
+    // Sandman, Shifting Scoundrel: can't be blocked by creatures with power 2 or less!
+    if (aDef && aDef.id === 'sandman-shifting-scoundrel') {
+      if (getCreatureStats(state, defIdx, blockerPerm).power <= 2) return false;
+    }
+    // The Balrog, Durin's Bane: can't be blocked except by legendary creatures!
+    if (aDef && aDef.id === 'the-balrog-durin-s-bane') {
+      if (!/legendary/i.test(bDef.typeLine || '') && !blockerPerm.isCommander) return false;
+    }
+    // Ring-bearer: can't be blocked by creatures with greater power!
+    if (attackerPerm.isRingBearer) {
+      const aPow = getCreatureStats(state, atkIdx, attackerPerm).power;
+      const bPow = getCreatureStats(state, defIdx, blockerPerm).power;
+      if (bPow > aPow) return false;
+    }
+    // Cover of Darkness (Fear): can't be blocked except by artifact or black creatures!
+    if (state.players[atkIdx].battlefield.some(function (x) { return x.cardId === 'cover-of-darkness'; })) {
+      const isBlackOrArt = ((bDef.colors || []).indexOf('B') !== -1) || /artifact/i.test(bDef.typeLine || '');
+      if (!isBlackOrArt) return false;
+    }
     return true;
   }
 
   function enterCombat(state) {
     if (state.phase !== 'MAIN1') return false;
     const atkIdx = state.activePlayer;
-    const eligible = state.players[atkIdx].battlefield.filter(function (p) {
+    const atkPlayer = state.players[atkIdx];
+
+    // Fire "At the beginning of combat on your turn" BEFORE checking eligible attackers so Haste tokens/buffs can attack!
+    atkPlayer.battlefield.slice().forEach(function (perm) {
+      const pd = getCardDef(perm);
+      if (pd && pd.effect && pd.effect.onCombatStart) {
+        MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, perm, pd.effect.onCombatStart, pd.name);
+      }
+    });
+
+    const eligible = atkPlayer.battlefield.filter(function (p) {
       return canCreatureAttack(state, atkIdx, p);
     });
     if (eligible.length === 0) {
@@ -817,18 +1287,31 @@
   function confirmAttackers(state) {
     if (state.phase !== 'DECLARE_ATTACKERS') return false;
     const atkIdx = state.activePlayer;
+    const defIdx = 1 - atkIdx;
     const atkPlayer = state.players[atkIdx];
+    const defPlayer = state.players[defIdx];
 
     if (state.combat.attackers.length === 0) {
       state.phase = 'MAIN2';
       return true;
     }
 
-    // Tap attackers (unless Vigilance) and fire onAttack triggers (creature + attached equipment)!
+    atkPlayer.attackedThisTurn = true;
+    const hasReconnaissance = atkPlayer.battlefield.some(function (x) { return x.cardId === 'reconnaissance'; });
+
     state.combat.attackers.slice().forEach(function (uid) {
       const perm = atkPlayer.battlefield.find(function (x) { return x.uid === uid; });
       if (!perm) return;
-      if (!hasKeyword(state, atkIdx, perm, 'Vigilance')) perm.tapped = true;
+      if (!hasKeyword(state, atkIdx, perm, 'Vigilance') && !hasReconnaissance) {
+        perm.tapped = true;
+        // Spider-Gwen, Free Spirit: "Whenever Spider-Gwen becomes tapped, you may discard a card. If you do, draw a card."
+        if (perm.cardId === 'spider-gwen-free-spirit' && atkPlayer.hand.length > 0) {
+          MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, perm, { discardCost: 1, draw: 1 }, 'Spider-Gwen, Free Spirit');
+        }
+      }
+      if (perm.isRingBearer && (atkPlayer.ringLevel || 0) >= 2 && atkPlayer.hand.length > 0) {
+        MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, perm, { loot: [1, 1] }, 'O Um Anel');
+      }
       const def = getCardDef(perm);
       if (def && def.effect && def.effect.onAttack) {
         MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, perm, def.effect.onAttack, def.name);
@@ -840,9 +1323,25 @@
           MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, perm, eqDef.effect.onAttack, eqDef.name);
         }
       });
+      getAttachedAuras(state, atkIdx, perm.uid).forEach(function (a) {
+        if (a.def && a.def.effect && a.def.effect.onAttack) {
+          MtgGame.CardEffects.resolveTriggerBlock(state, a.auraOwner, perm, a.def.effect.onAttack, a.def.name);
+        }
+      });
+
+      // Palazzo Archers on defender side shoots attacking Flyers!
+      if (hasKeyword(state, atkIdx, perm, 'Flying')) {
+        defPlayer.battlefield.slice().forEach(function (arch) {
+          if (arch.cardId === 'palazzo-archers') {
+            const archPow = getCreatureStats(state, defIdx, arch).power;
+            if (archPow > 0) {
+              MtgGame.CardEffects.dealDamageToCreature(state, atkIdx, perm, archPow, 'Palazzo Archers', defIdx, false);
+            }
+          }
+        });
+      }
     });
 
-    // Trigger "whenever you attack" permanents (e.g. Caesar, Battle Cry, etc.)
     atkPlayer.battlefield.slice().forEach(function (perm) {
       const pd = getCardDef(perm);
       if (pd && pd.effect && pd.effect.onTeamAttack) {
@@ -865,12 +1364,11 @@
     const atkIdx = state.activePlayer;
     const defIdx = 1 - atkIdx;
 
-    // Remove blocker from any previous assignment
     Object.keys(state.combat.blocks).forEach(function (au) {
       state.combat.blocks[au] = state.combat.blocks[au].filter(function (bu) { return bu !== blockerUid; });
     });
 
-    if (!attackerUid) return true; // Unassign
+    if (!attackerUid) return true;
 
     const atkPerm = state.players[atkIdx].battlefield.find(function (x) { return x.uid === attackerUid; });
     const blkPerm = state.players[defIdx].battlefield.find(function (x) { return x.uid === blockerUid; });
@@ -883,6 +1381,38 @@
     return true;
   }
 
+  function fireCombatHitTriggers(state, atkIdx, aPerm, damageDealt) {
+    const atkPlayer = state.players[atkIdx];
+    const hitCtx = { combatDamageDealt: damageDealt };
+    const aDef = getCardDef(aPerm);
+    if (aDef && aDef.effect && aDef.effect.onCombatDamage) {
+      MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, aPerm, aDef.effect.onCombatDamage, aDef.name, hitCtx);
+    }
+    (aPerm.equipmentUids || []).forEach(function (eUid) {
+      const eq = atkPlayer.battlefield.find(function (x) { return x.uid === eUid; });
+      const eqD = getCardDef(eq);
+      if (!eqD || !eqD.effect) return;
+      if (eqD.effect.drawOnHit && !eqD.effect.onCombatDamage) {
+        drawCards(state, atkIdx, 1);
+        MtgGame.CardEffects.log(state, eqD.name + ' ativou ao causar dano: +1 carta!', 'draw');
+      }
+      if (eqD.effect.onCombatDamage) {
+        MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, aPerm, eqD.effect.onCombatDamage, eqD.name, hitCtx);
+      }
+    });
+    getAttachedAuras(state, atkIdx, aPerm.uid).forEach(function (a) {
+      if (a.def && a.def.effect && a.def.effect.onCombatDamage) {
+        MtgGame.CardEffects.resolveTriggerBlock(state, a.auraOwner, aPerm, a.def.effect.onCombatDamage, a.def.name, hitCtx);
+      }
+    });
+    atkPlayer.battlefield.slice().forEach(function (other) {
+      const od = getCardDef(other);
+      if (od && od.effect && od.effect.onTeamCombatDamage) {
+        MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, other, od.effect.onTeamCombatDamage, od.name, hitCtx);
+      }
+    });
+  }
+
   function resolveCombatDamage(state) {
     if (state.phase !== 'DECLARE_BLOCKERS') return false;
     const atkIdx = state.activePlayer;
@@ -890,7 +1420,13 @@
     const atkPlayer = state.players[atkIdx];
     const defPlayer = state.players[defIdx];
 
-    // Enforce Menace (if an attacker with Menace only has 1 blocker, that block is invalid!)
+    if (state.fogThisTurn && !atkPlayer.battlefield.some(function (x) { return x.cardId === 'spider-punk'; })) {
+      MtgGame.CardEffects.log(state, 'Todo o dano de combate foi prevenido neste turno!', 'spell');
+      state.combat = { attackers: [], blocks: {} };
+      state.phase = 'MAIN2';
+      return true;
+    }
+
     state.combat.attackers.forEach(function (aUid) {
       const aPerm = atkPlayer.battlefield.find(function (x) { return x.uid === aUid; });
       if (!aPerm) return;
@@ -923,7 +1459,6 @@
         const blockerUids = (state.combat.blocks[aUid] || []).filter(function (bu) { return !deadSet[defIdx][bu]; });
 
         if (blockerUids.length === 0) {
-          // Unblocked -> hits defending player!
           if (aHitsThisStep && aStats.power > 0) {
             if (!defPlayer.shieldedThisTurn) {
               defPlayer.life -= aStats.power;
@@ -939,33 +1474,10 @@
               }
               MtgGame.CardEffects.emit(state, 'combatHitPlayer', { attackerUid: aUid, targetIdx: defIdx, amount: aStats.power, isCommander: aPerm.isCommander });
               if (aLifelink) MtgGame.CardEffects.healPlayer(state, atkIdx, aStats.power, getCardDef(aPerm).name);
-
-              // Trigger onCombatDamage (attacker + attached equipment + team enchantments like Reconnaissance Mission!)
-              const aDef = getCardDef(aPerm);
-              if (aDef && aDef.effect && aDef.effect.onCombatDamage) {
-                MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, aPerm, aDef.effect.onCombatDamage, aDef.name);
-              }
-              (aPerm.equipmentUids || []).forEach(function (eUid) {
-                const eq = atkPlayer.battlefield.find(function (x) { return x.uid === eUid; });
-                const eqD = getCardDef(eq);
-                if (eqD && eqD.effect && eqD.effect.drawOnHit) {
-                  drawCards(state, atkIdx, 1);
-                  MtgGame.CardEffects.log(state, eqD.name + ' ativou ao causar dano: +1 carta!', 'draw');
-                }
-                if (eqD && eqD.effect && eqD.effect.onCombatDamage) {
-                  MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, aPerm, eqD.effect.onCombatDamage, eqD.name);
-                }
-              });
-              atkPlayer.battlefield.slice().forEach(function (other) {
-                const od = getCardDef(other);
-                if (od && od.effect && od.effect.onTeamCombatDamage) {
-                  MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, other, od.effect.onTeamCombatDamage, od.name);
-                }
-              });
+              fireCombatHitTriggers(state, atkIdx, aPerm, aStats.power);
             }
           }
         } else {
-          // Blocked combat!
           let remainingDmg = aHitsThisStep ? aStats.power : 0;
           blockerUids.forEach(function (bUid) {
             const bPerm = defPlayer.battlefield.find(function (x) { return x.uid === bUid; });
@@ -977,7 +1489,6 @@
             const bLifelink = hasKeyword(state, defIdx, bPerm, 'Lifelink');
             const bDeathtouch = hasKeyword(state, defIdx, bPerm, 'Deathtouch');
 
-            // Attacker deals damage to blocker
             if (remainingDmg > 0) {
               const lethalNeed = aDeathtouch ? 1 : Math.max(0, bStats.toughness - bPerm.damageMarked);
               const dealt = Math.min(remainingDmg, Math.max(1, lethalNeed));
@@ -989,7 +1500,6 @@
               }
             }
 
-            // Blocker deals damage back to attacker
             if (bHitsThisStep && bStats.power > 0) {
               aPerm.damageMarked += bStats.power;
               if (bLifelink) MtgGame.CardEffects.healPlayer(state, defIdx, bStats.power, getCardDef(bPerm).name);
@@ -999,7 +1509,6 @@
             }
           });
 
-          // Trample excess damage spills over to defending player!
           if (aTrample && remainingDmg > 0 && !defPlayer.shieldedThisTurn) {
             defPlayer.life -= remainingDmg;
             if (aPerm.isCommander && state.mode === 'commander') {
@@ -1007,21 +1516,11 @@
             }
             MtgGame.CardEffects.log(state, 'Atropelar (Trample)! ' + getCardDef(aPerm).name + ' atravessou ' + remainingDmg + ' de dano em ' + defPlayer.name + '!', 'combat');
             if (aLifelink) MtgGame.CardEffects.healPlayer(state, atkIdx, remainingDmg, getCardDef(aPerm).name);
-            const aDefT = getCardDef(aPerm);
-            if (aDefT && aDefT.effect && aDefT.effect.onCombatDamage) {
-              MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, aPerm, aDefT.effect.onCombatDamage, aDefT.name);
-            }
-            atkPlayer.battlefield.slice().forEach(function (other) {
-              const od = getCardDef(other);
-              if (od && od.effect && od.effect.onTeamCombatDamage) {
-                MtgGame.CardEffects.resolveTriggerBlock(state, atkIdx, other, od.effect.onTeamCombatDamage, od.name);
-              }
-            });
+            fireCombatHitTriggers(state, atkIdx, aPerm, remainingDmg);
           }
         }
       });
 
-      // Destroy creatures killed in FIRST strike step before REGULAR step
       [0, 1].forEach(function (oi) {
         Object.keys(deadSet[oi]).forEach(function (uid) {
           destroyPermanent(state, oi, uid, false);
@@ -1039,7 +1538,20 @@
 
   function endTurn(state) {
     if (state.winner !== null) return false;
-    // Clear damage & end-of-turn buffs on all permanents
+    const actP = state.players[state.activePlayer];
+
+    // Fire End Step triggers BEFORE clearing turn tracking (Celestine, the Living Saint; Parker Luck; Edward Kenway; Rose; Spider-Man 2099; The Animus)
+    actP.battlefield.slice().forEach(function (perm) {
+      const pd = getCardDef(perm);
+      const trig = pd && pd.effect && pd.effect.onEndStep;
+      if (!trig) return;
+      if (trig.requireAttacked && !actP.attackedThisTurn) return;
+      MtgGame.CardEffects.resolveTriggerBlock(state, state.activePlayer, perm, trig, pd.name);
+    });
+
+    checkWinCondition(state);
+    if (state.winner !== null) return true;
+
     [0, 1].forEach(function (oi) {
       const p = state.players[oi];
       p.floatingMana = { W: 0, U: 0, B: 0, R: 0, G: 0, C: 0, ANY: 0 };
@@ -1050,11 +1562,9 @@
         perm.tempKeywords = [];
         perm.unblockableTurn = false;
       });
-      // Hand size limit 7 on end step for active player
       if (oi === state.activePlayer) {
         while (p.hand.length > 8) {
-          const disc = p.hand.pop();
-          p.graveyard.push(disc);
+          MtgGame.CardEffects.discardCards(state, oi, 1, 'Limite de Mão');
         }
       }
     });
@@ -1125,6 +1635,7 @@
     if (ab.tap && perm.tapped) return false;
     if (ab.tap && def.type === 'Creature' && perm.summoningSick && !hasKeyword(state, ownerIdx, perm, 'Haste')) return false;
     if (ab.oncePerTurn && perm.activatedUsed && perm.activatedUsed[abIdx]) return false;
+    if (ab.discardCost && state.players[ownerIdx].hand.length < ab.discardCost) return false;
     const costObj = typeof ab.cost === 'object' ? ab.cost : { generic: ab.cost || 0 };
     return canAffordCost(state, ownerIdx, costObj);
   }
@@ -1150,6 +1661,8 @@
     getAvailableManaSources: getAvailableManaSources,
     getTotalAvailableMana: getTotalAvailableMana,
     getEffectiveManaCost: getEffectiveManaCost,
+    getEffectiveEquipCost: getEffectiveEquipCost,
+    getAttachedAuras: getAttachedAuras,
     canAffordCost: canAffordCost,
     payManaCost: payManaCost,
     tapLandManually: tapLandManually,
