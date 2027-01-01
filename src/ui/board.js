@@ -172,12 +172,13 @@
         const isOpp = ev.owner === 1 || ev.activePlayer === 1;
 
         if (ev.type === 'turnStart') {
+          MtgGame.SFX.turnStart();
           const who = ev.activePlayer === 0 ? 'SEU TURNO' : ('TURNO DE ' + state.players[1].name.toUpperCase());
           MtgGame.FX.showSplashBanner(who, 'Turno ' + ev.turn, 'turn', Math.round(780 * speedMult));
           lastActionDelay = Math.max(lastActionDelay, Math.round(1050 * speedMult));
         } else if (ev.type === 'landPlayed') {
           recentLandUids[ev.uid] = true;
-          MtgGame.SFX.manaTap();
+          MtgGame.SFX.landPlay();
           if (ev.owner === 1 && ev.cardId) {
             MtgGame.FX.showCardReveal(ev.cardId, state.players[1].name + ' baixou terreno', null, {
               isOpponent: true, icon: 'star-formation', durationMs: Math.round(1150 * speedMult)
@@ -199,7 +200,13 @@
           lastActionDelay = Math.max(lastActionDelay, Math.round(1600 * speedMult));
         } else if (ev.type === 'permanentEntered') {
           recentEnteredUids[ev.uid] = true;
-          MtgGame.SFX.cardPlay();
+          const enteredCard = ev.cardId ? MtgGame.CARDS_BY_ID[ev.cardId] : null;
+          const isCreatureEnter = enteredCard && enteredCard.typeLine && enteredCard.typeLine.indexOf('Creature') !== -1;
+          if (isCreatureEnter) {
+            MtgGame.SFX.creaturePlay();
+          } else {
+            MtgGame.SFX.cardPlay();
+          }
           if (ev.owner === 1) {
             if (matchCfg.rival.quotes.play) rivalQuote = matchCfg.rival.quotes.play;
             const kindLabel = ev.type === 'Planeswalker' ? 'Planeswalker Inimigo!' : (ev.type === 'Equipment' ? 'Equipamento Inimigo' : (ev.type === 'Creature' ? 'Oponente invocou criatura' : 'Oponente conjurou'));
@@ -211,7 +218,7 @@
             lastActionDelay = Math.max(lastActionDelay, Math.round(1500 * speedMult));
           }
         } else if (ev.type === 'equipped') {
-          MtgGame.SFX.cardPlay();
+          MtgGame.SFX.equip();
           if (ev.owner === 1 && ev.cardId) {
             MtgGame.FX.showCardReveal(ev.cardId, 'Oponente equipou em ' + ev.creatureName, null, {
               isOpponent: true, icon: 'sword-brandish', color: '#38bdf8', durationMs: Math.round(1250 * speedMult)
@@ -280,18 +287,22 @@
             MtgGame.FX.showFloatingText('#portrait-p' + ev.playerIdx, '+' + ev.amount + ' PV', 'heal');
           });
         } else if (ev.type === 'creatureDamage') {
+          MtgGame.SFX.creatureHit();
           postRenderFX.push(function () {
             MtgGame.FX.showFloatingText('[data-perm-uid="' + ev.uid + '"]', '-' + ev.amount, 'damage');
           });
         } else if (ev.type === 'permanentDestroyed' || ev.type === 'permanentExiled') {
+          MtgGame.SFX.destroy();
           postRenderFX.push(function () {
             MtgGame.FX.showFloatingText('#portrait-p' + ev.owner, ev.type === 'permanentExiled' ? 'EXILADO!' : 'DESTRUÍDO!', 'destroy');
           });
         } else if (ev.type === 'counterAdded') {
+          MtgGame.SFX.counter(ev.pAdd >= 0);
           postRenderFX.push(function () {
             MtgGame.FX.showFloatingText('[data-perm-uid="' + ev.uid + '"]', ev.label, ev.pAdd >= 0 ? 'heal' : 'damage');
           });
         } else if (ev.type === 'draw' && ev.count > 0) {
+          MtgGame.SFX.cardDraw();
           (ev.uids || []).forEach(function (u) { recentDrawnUids[u] = true; });
           postRenderFX.push(function () {
             MtgGame.FX.animateCardDraw(ev.owner, ev.cardIds || []);
@@ -299,7 +310,7 @@
           });
         } else if (ev.type === 'tokenCreated') {
           recentEnteredUids[ev.uid] = true;
-          MtgGame.SFX.cardPlay();
+          MtgGame.SFX.token();
           postRenderFX.push(function () {
             MtgGame.FX.showFloatingText('#portrait-p' + ev.owner, '+FICHA: ' + ev.name, 'draw');
           });
